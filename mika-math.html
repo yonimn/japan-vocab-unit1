@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-storage-key="kodkod-mika-math-26-11">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרגול חשבון וגאומטריה למיקה</title>
+<style>:root { --accent: #e35d6a; --accent-2: #f4a261; }
+:root {
+  --ink: #2b3350;
+  --muted: #5c6585;
+  --paper: #fffaf3;
+  --card: #ffffff;
+  --coral: #ff6b6b;
+  --gold: #f4a261;
+  --teal: #2a9d8f;
+  --indigo: #3d4e8a;
+  --sky: #7eb8da;
+  --ok: #2a9d8f;
+  --bad: #e76f51;
+  --ok-bg: #d8f3ee;
+  --bad-bg: #ffe1d8;
+  --accent: #3d4e8a;
+  --accent-2: #f4a261;
+  --shadow: 0 12px 30px rgba(43, 51, 80, 0.12);
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", "Arial Hebrew", "David", "Tahoma", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #ffe3d3 0%, transparent 55%),
+    radial-gradient(900px 500px at 110% 0%, #d7f3ee 0%, transparent 50%),
+    linear-gradient(180deg, #fff6eb 0%, #f3f0ff 100%);
+  min-height: 100vh;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 16px 14px 80px; }
+header.hero {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+header.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 10px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--teal));
+}
+h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.3; }
+.sub { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+.tip {
+  background: #fff3cd;
+  border: 2px solid #f4c56d;
+  color: #5a430e;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.stat {
+  background: #f6f3ff;
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-width: 86px;
+  text-align: center;
+  flex: 1;
+}
+.stat b { display: block; font-size: 1.25rem; color: var(--accent); }
+.stat span { font-size: 0.75rem; color: var(--muted); }
+nav.toc {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,250,243,0.92);
+  backdrop-filter: blur(8px);
+  margin: 0 -14px 16px;
+  padding: 8px 14px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+nav.toc a, .btn, button {
+  font: inherit;
+  cursor: pointer;
+}
+nav.toc a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid #e4e7f2;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(43,51,80,0.06);
+}
+nav.toc a:hover, nav.toc a:focus { border-color: var(--accent); color: var(--accent); }
+section.block {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 16px 22px;
+  margin-bottom: 16px;
+}
+section.block h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+.explain, .example, .ex {
+  margin: 12px 0;
+}
+.explain p { margin: 0 0 8px; }
+.explain ol, .explain ul { margin: 6px 0 10px; padding-right: 22px; }
+.explain li { margin: 4px 0; }
+.example {
+  background: #f4f8ff;
+  border: 2px solid #d5e2f7;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.example h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--indigo);
+}
+.work {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+.work .ltr, .arith {
+  direction: ltr;
+  text-align: left;
+  font-family: "Consolas", "Courier New", "Segoe UI", monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  white-space: pre;
+  margin: 0;
+}
+.f {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  font-weight: 800;
+  line-height: 1;
+}
+.f .n, .f .d { padding: 1px 0.28em; line-height: 1.15; }
+.f .n { border-bottom: 2.5px solid currentColor; }
+.mixed { white-space: nowrap; }
+.geo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 12px 0;
+}
+.geo-card {
+  text-align: center;
+  background: #f7fbff;
+  border: 2px solid #dce7f5;
+  border-radius: 16px;
+  padding: 8px 10px 10px;
+  min-width: 140px;
+  flex: 1 1 140px;
+  max-width: 240px;
+}
+.geo-card figcaption {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+svg.geo { width: 100%; height: auto; max-width: 200px; display: block; margin: 0 auto; }
+table.counts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 10px 0 4px;
+}
+table.counts th, table.counts td {
+  border: 1px solid #d9deee;
+  padding: 8px 6px;
+  text-align: center;
+}
+table.counts th { background: #eef1f8; }
+table.counts caption {
+  caption-side: bottom;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-top: 6px;
+  text-align: right;
+}
+.formula {
+  background: #eefaf6;
+  border: 2px dashed var(--teal);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.98rem;
+}
+.ex {
+  border-top: 1px dashed #e0e4f0;
+  padding-top: 14px;
+}
+.ex-q {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.ex-q .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+.row-ans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.row-ans input[type="text"] {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.15rem;
+  width: min(220px, 62vw);
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 3px solid #d9deee;
+  border-radius: 14px;
+  text-align: center;
+  direction: ltr;
+  background: #fff;
+}
+.row-ans input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(61, 78, 138, 0.28);
+}
+.row-ans input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.row-ans input.bad { border-color: var(--bad); background: var(--bad-bg); }
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-weight: 800;
+  min-height: 48px;
+  background: var(--accent);
+  color: #fff;
+}
+.btn.ghost { background: #eceff7; color: var(--ink); }
+.btn.gold { background: var(--gold); color: #4a2c0a; }
+.btn.ok { background: var(--ok); }
+.btn:active { transform: scale(0.98); }
+.feedback {
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.feedback.ok { color: #1b6b5a; }
+.feedback.bad { color: #9b2f16; }
+.feedback .ans { direction: ltr; unicode-bidi: isolate; font-weight: 800; }
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+footer.note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 8px 8px 24px;
+}
+#mock-score {
+  display: none;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f6f3ff;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+#mock-score.show { display: block; }
+#mock-score .big { font-size: 2rem; color: var(--accent); display: block; margin: 6px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 420px) {
+  h1 { font-size: 1.45rem; }
+  .ex-q { font-size: 1.12rem; }
+  .row-ans input[type="text"] { width: 100%; }
+  .row-ans { flex-direction: column; align-items: stretch; }
+}
+@media print {
+  nav.toc { position: static; }
+  .btn, .actions-bar { display: none; }
+  section.block { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+
+
+.math {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-weight: 800;
+}
+.math-inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+.math-block {
+  display: block;
+  text-align: center;
+  font-size: 1.2em;
+  margin: 8px 0 10px;
+  padding: 6px 8px;
+  letter-spacing: 0.01em;
+}
+.ex-q .math-block { font-size: 1.28em; margin-top: 10px; }
+.example h3 .math-block { font-size: 1.05em; font-weight: 800; }
+.geo-card { overflow: visible; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>שלום מיקה! 🧮</h1>
+<p class="sub">תרגול לקראת מבחן החשבון והגאומטריה · יום חמישי 26.11.2026<br>לפי הנושאים של שרון ונוי, צוות המתמטיקה שכבה ו׳</p>
+<p class="tip">עברי נושא־נושא, ואחר כך עשי את מבחן הדמה. יש כאן גם קצת דגש על שברים, כמו בעמודים 80–82 בחוברת. כתבי את התשובה ולחצי «בדיקה». ההתקדמות נשמרת בטלפון.</p>
+<div class="stats">
+<div class="stat"><b id="stat-ok">0</b><span>תשובות נכונות</span></div>
+<div class="stat"><b id="stat-done">0</b><span>תרגילים שסיימת</span></div>
+<div class="stat"><b id="stat-total">0</b><span>תרגילי תרגול (בלי המבחן)</span></div>
+</div>
+<div class="actions-bar">
+<button type="button" class="btn ghost" data-act="reset-all">איפוס התקדמות</button>
+</div>
+</header>
+<nav class="toc" aria-label="נושאים">
+<a href="#t1">1. מספרים טבעיים</a>
+<a href="#t2">2. חיבור וחיסור שברים</a>
+<a href="#t3">3. כפל שברים</a>
+<a href="#t4">4. עשרוניים +/−</a>
+<a href="#t5">5. כפל ב־10, 100, 1,000</a>
+<a href="#t6">6. גאומטריה</a>
+<a href="#t7">מבחן דמה</a>
+</nav>
+<section class="block" id="t1"><h2>1. ארבע פעולות במספרים טבעיים</h2>
+
+<div class="explain">
+  <p>במספרים טבעיים אנחנו עושים ארבע פעולות: חיבור, חיסור, כפל וחילוק. חשוב מאוד לזכור את <strong>סדר הפעולות</strong>:</p>
+  <ol>
+    <li>קודם כל מה שבתוך <strong>הסוגריים</strong>.</li>
+    <li>אחר כך <strong>כפל וחילוק</strong>, משמאל לימין.</li>
+    <li>בסוף <strong>חיבור וחיסור</strong>, משמאל לימין.</li>
+  </ol>
+  <p>למשל, קודם כופלים ואחר כך חיבורים (התוצאה היא 23, לא 35):</p>
+  <span class="math math-block" dir="ltr">3 + 4 × 5 = 3 + 20 = 23</span>
+</div>
+<div class="example">
+  <h3>דוגמה 1 — כפל ארוך</h3>
+  <span class="math math-block" dir="ltr">47 × 23</span>
+  <div class="work"><pre class="arith">    47
+  × 23
+  ------
+    141     ←  47 × 3
+    940     ←  47 × 20
+  ------
+   1081</pre></div>
+  <p>לכן:</p>
+  <span class="math math-block" dir="ltr">47 × 23 = 1,081</span>
+</div>
+<div class="example">
+  <h3>דוגמה 2 — חילוק וסדר פעולות</h3>
+  <p>איך מחלקים את התרגיל הבא?</p>
+  <span class="math math-block" dir="ltr">768 ÷ 24</span>
+  <span class="math math-block" dir="ltr">24 × 30 = 720</span>
+  <p>נשאר 48, ו־24 כפול 2 שווה 48. לכן:</p>
+  <span class="math math-block" dir="ltr">768 ÷ 24 = 32</span>
+  <p>ועוד דוגמה לסדר פעולות:</p>
+  <span class="math math-block" dir="ltr">20 − 4 × 3 + 2 = 20 − 12 + 2 = 10</span>
+</div>
+
+<article class="ex" id="mika-t1-q1" data-answer="352" data-section="t1">
+  <p class="ex-q"><span class="num">1</span>חשבי: <span class="math math-block" dir="ltr">47 + 286 + 19</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q1-in">תשובה</label>
+    <input id="mika-t1-q1-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q2" data-answer="346" data-section="t1">
+  <p class="ex-q"><span class="num">2</span>חשבי: <span class="math math-block" dir="ltr">803 − 457</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q2-in">תשובה</label>
+    <input id="mika-t1-q2-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q3" data-answer="864" data-section="t1">
+  <p class="ex-q"><span class="num">3</span>חשבי: <span class="math math-block" dir="ltr">36 × 24</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q3-in">תשובה</label>
+    <input id="mika-t1-q3-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q4" data-answer="78" data-section="t1">
+  <p class="ex-q"><span class="num">4</span>חשבי: <span class="math math-block" dir="ltr">624 ÷ 8</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q4-in">תשובה</label>
+    <input id="mika-t1-q4-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q5" data-answer="57" data-section="t1">
+  <p class="ex-q"><span class="num">5</span>חשבי (שימי לב לסדר הפעולות): <span class="math math-block" dir="ltr">15 + 7 × 6</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q5-in">תשובה</label>
+    <input id="mika-t1-q5-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q6" data-answer="132" data-section="t1">
+  <p class="ex-q"><span class="num">6</span>חשבי: <span class="math math-block" dir="ltr">(15 + 7) × 6</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q6-in">תשובה</label>
+    <input id="mika-t1-q6-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q7" data-answer="2000" data-section="t1">
+  <p class="ex-q"><span class="num">7</span>חשבי: <span class="math math-block" dir="ltr">125 × 16</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q7-in">תשובה</label>
+    <input id="mika-t1-q7-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q8" data-answer="243" data-section="t1">
+  <p class="ex-q"><span class="num">8</span>חשבי: <span class="math math-block" dir="ltr">1,458 ÷ 6</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q8-in">תשובה</label>
+    <input id="mika-t1-q8-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q9" data-answer="24" data-section="t1">
+  <p class="ex-q"><span class="num">9</span>חשבי: <span class="math math-block" dir="ltr">50 − 8 × 4 + 6</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q9-in">תשובה</label>
+    <input id="mika-t1-q9-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t1-q10" data-answer="55" data-section="t1">
+  <p class="ex-q"><span class="num">10</span>חשבי: <span class="math math-block" dir="ltr">7 × (12 − 5) + 18 ÷ 3</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t1-q10-in">תשובה</label>
+    <input id="mika-t1-q10-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<div class="actions-bar">
+  <button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים בנושא</button>
+  <button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button>
+</div>
+</section>
+<section class="block" id="t2"><h2>2. חיבור וחיסור שברים פשוטים</h2>
+
+<div class="explain">
+  <p>כש<strong>חברים או מחסרים שברים</strong>, צריך <strong>מכנה משותף</strong> — אותו מספר למטה.</p>
+  <ul>
+    <li>אם המכנים שונים, מגדילים את השברים עד שהמכנה זהה.</li>
+    <li>אחרי החיבור או החיסור, <strong>מצמצמים</strong> אם אפשר.</li>
+    <li>מספר מעורב אפשר להפוך לשבר, ואז לחבר או לחסר. למשל:</li>
+  </ul>
+  <span class="math math-block" dir="ltr"><span class="mixed">2&nbsp;<span class="f"><span class="n">1</span><span class="d">3</span></span></span> = <span class="f"><span class="n">7</span><span class="d">3</span></span></span>
+</div>
+<div class="example">
+  <h3>דוגמה 1 — מכנה משותף</h3>
+  <span class="math math-block" dir="ltr"><span class="f"><span class="n">1</span><span class="d">3</span></span> + <span class="f"><span class="n">1</span><span class="d">4</span></span></span>
+  <p>המכנה המשותף הוא 12, כי מגדילים כך:</p>
+  <span class="math math-block" dir="ltr"><span class="f"><span class="n">1</span><span class="d">3</span></span> = <span class="f"><span class="n">4</span><span class="d">12</span></span></span>
+  <span class="math math-block" dir="ltr"><span class="f"><span class="n">1</span><span class="d">4</span></span> = <span class="f"><span class="n">3</span><span class="d">12</span></span></span>
+  <p>ולכן הסכום הוא:</p>
+  <span class="math math-block" dir="ltr"><span class="f"><span class="n">7</span><span class="d">12</span></span></span>
+</div>
+<div class="example">
+  <h3>דוגמה 2 — מספרים מעורבים</h3>
+  <span class="math math-block" dir="ltr"><span class="mixed">2&nbsp;<span class="f"><span class="n">1</span><span class="d">2</span></span></span> + <span class="mixed">1&nbsp;<span class="f"><span class="n">3</span><span class="d">4</span></span></span> = <span class="f"><span class="n">5</span><span class="d">2</span></span> + <span class="f"><span class="n">7</span><span class="d">4</span></span> = <span class="f"><span class="n">10</span><span class="d">4</span></span> + <span class="f"><span class="n">7</span><span class="d">4</span></span> = <span class="f"><span class="n">17</span><span class="d">4</span></span> = <span class="mixed">4&nbsp;<span class="f"><span class="n">1</span><span class="d">4</span></span></span></span>
+</div>
+
+<article class="ex" id="mika-t2-q1" data-answer="1/2" data-section="t2">
+  <p class="ex-q"><span class="num">1</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">1</span><span class="d">4</span></span> + <span class="f"><span class="n">1</span><span class="d">4</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q1-in">תשובה</label>
+    <input id="mika-t2-q1-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q2" data-answer="1/2" data-section="t2">
+  <p class="ex-q"><span class="num">2</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">1</span><span class="d">3</span></span> + <span class="f"><span class="n">1</span><span class="d">6</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q2-in">תשובה</label>
+    <input id="mika-t2-q2-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q3" data-answer="1/2" data-section="t2">
+  <p class="ex-q"><span class="num">3</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">2</span><span class="d">5</span></span> + <span class="f"><span class="n">1</span><span class="d">10</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q3-in">תשובה</label>
+    <input id="mika-t2-q3-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q4" data-answer="1/2" data-section="t2">
+  <p class="ex-q"><span class="num">4</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">3</span><span class="d">4</span></span> − <span class="f"><span class="n">1</span><span class="d">4</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q4-in">תשובה</label>
+    <input id="mika-t2-q4-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q5" data-answer="1/2" data-section="t2">
+  <p class="ex-q"><span class="num">5</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">5</span><span class="d">6</span></span> − <span class="f"><span class="n">1</span><span class="d">3</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q5-in">תשובה</label>
+    <input id="mika-t2-q5-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q6" data-answer="3 3/4" data-section="t2">
+  <p class="ex-q"><span class="num">6</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">1&nbsp;<span class="f"><span class="n">1</span><span class="d">2</span></span></span> + <span class="mixed">2&nbsp;<span class="f"><span class="n">1</span><span class="d">4</span></span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q6-in">תשובה</label>
+    <input id="mika-t2-q6-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q7" data-answer="1 4/5" data-section="t2">
+  <p class="ex-q"><span class="num">7</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">3&nbsp;<span class="f"><span class="n">1</span><span class="d">5</span></span></span> − <span class="mixed">1&nbsp;<span class="f"><span class="n">2</span><span class="d">5</span></span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q7-in">תשובה</label>
+    <input id="mika-t2-q7-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q8" data-answer="1 1/2" data-section="t2">
+  <p class="ex-q"><span class="num">8</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">2</span><span class="d">3</span></span> + <span class="f"><span class="n">5</span><span class="d">6</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q8-in">תשובה</label>
+    <input id="mika-t2-q8-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q9" data-answer="1 1/2" data-section="t2">
+  <p class="ex-q"><span class="num">9</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">4&nbsp;<span class="f"><span class="n">1</span><span class="d">3</span></span></span> − <span class="mixed">2&nbsp;<span class="f"><span class="n">5</span><span class="d">6</span></span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q9-in">תשובה</label>
+    <input id="mika-t2-q9-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t2-q10" data-answer="5/8" data-section="t2">
+  <p class="ex-q"><span class="num">10</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">7</span><span class="d">8</span></span> − <span class="f"><span class="n">1</span><span class="d">2</span></span> + <span class="f"><span class="n">1</span><span class="d">4</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t2-q10-in">תשובה</label>
+    <input id="mika-t2-q10-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<div class="actions-bar">
+  <button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים בנושא</button>
+  <button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button>
+</div>
+</section>
+<section class="block" id="t3"><h2>3. כפל שברים פשוטים</h2>
+
+<div class="explain">
+  <p>ב<strong>כפל שברים אין צורך במכנה משותף</strong>! כופלים מונה במונה, ומכנה במכנה.</p>
+  <ul>
+    <li>שבר כפול מספר שלם: כותבים את השלם כשבר (את 5 כותבים <span class="math math-inline" dir="ltr"><span class="f"><span class="n">5</span><span class="d">1</span></span></span>) וכופלים.</li>
+    <li>מספר מעורב: הופכים קודם לשבר, ואז כופלים.</li>
+    <li>אפשר לצמצם לפני הכפל, כדי להקל.</li>
+  </ul>
+</div>
+<div class="example">
+  <h3>דוגמה 1 — שבר כפול שלם, ושבר כפול שבר</h3>
+  <span class="math math-block" dir="ltr"><span class="f"><span class="n">2</span><span class="d">3</span></span> × 6 = <span class="f"><span class="n">2</span><span class="d">3</span></span> × <span class="f"><span class="n">6</span><span class="d">1</span></span> = <span class="f"><span class="n">12</span><span class="d">3</span></span> = 4</span>
+  <span class="math math-block" dir="ltr"><span class="f"><span class="n">3</span><span class="d">4</span></span> × <span class="f"><span class="n">2</span><span class="d">9</span></span> = <span class="f"><span class="n">6</span><span class="d">36</span></span> = <span class="f"><span class="n">1</span><span class="d">6</span></span></span>
+</div>
+<div class="example">
+  <h3>דוגמה 2 — מספרים מעורבים</h3>
+  <span class="math math-block" dir="ltr"><span class="mixed">1&nbsp;<span class="f"><span class="n">1</span><span class="d">2</span></span></span> × <span class="f"><span class="n">2</span><span class="d">5</span></span> = <span class="f"><span class="n">3</span><span class="d">2</span></span> × <span class="f"><span class="n">2</span><span class="d">5</span></span> = <span class="f"><span class="n">6</span><span class="d">10</span></span> = <span class="f"><span class="n">3</span><span class="d">5</span></span></span>
+</div>
+
+<article class="ex" id="mika-t3-q1" data-answer="2" data-section="t3">
+  <p class="ex-q"><span class="num">1</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">1</span><span class="d">4</span></span> × 8</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q1-in">תשובה</label>
+    <input id="mika-t3-q1-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q2" data-answer="6" data-section="t3">
+  <p class="ex-q"><span class="num">2</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">2</span><span class="d">3</span></span> × 9</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q2-in">תשובה</label>
+    <input id="mika-t3-q2-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q3" data-answer="1/6" data-section="t3">
+  <p class="ex-q"><span class="num">3</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">1</span><span class="d">2</span></span> × <span class="f"><span class="n">1</span><span class="d">3</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q3-in">תשובה</label>
+    <input id="mika-t3-q3-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q4" data-answer="3/10" data-section="t3">
+  <p class="ex-q"><span class="num">4</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">3</span><span class="d">4</span></span> × <span class="f"><span class="n">2</span><span class="d">5</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q4-in">תשובה</label>
+    <input id="mika-t3-q4-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q5" data-answer="1/4" data-section="t3">
+  <p class="ex-q"><span class="num">5</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">5</span><span class="d">6</span></span> × <span class="f"><span class="n">3</span><span class="d">10</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q5-in">תשובה</label>
+    <input id="mika-t3-q5-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q6" data-answer="10" data-section="t3">
+  <p class="ex-q"><span class="num">6</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">2&nbsp;<span class="f"><span class="n">1</span><span class="d">2</span></span></span> × 4</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q6-in">תשובה</label>
+    <input id="mika-t3-q6-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q7" data-answer="2/3" data-section="t3">
+  <p class="ex-q"><span class="num">7</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">1&nbsp;<span class="f"><span class="n">1</span><span class="d">3</span></span></span> × <span class="f"><span class="n">1</span><span class="d">2</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q7-in">תשובה</label>
+    <input id="mika-t3-q7-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q8" data-answer="3" data-section="t3">
+  <p class="ex-q"><span class="num">8</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">2&nbsp;<span class="f"><span class="n">1</span><span class="d">4</span></span></span> × <span class="mixed">1&nbsp;<span class="f"><span class="n">1</span><span class="d">3</span></span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q8-in">תשובה</label>
+    <input id="mika-t3-q8-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q9" data-answer="6" data-section="t3">
+  <p class="ex-q"><span class="num">9</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">3</span><span class="d">8</span></span> × 16</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q9-in">תשובה</label>
+    <input id="mika-t3-q9-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t3-q10" data-answer="3 1/2" data-section="t3">
+  <p class="ex-q"><span class="num">10</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">1&nbsp;<span class="f"><span class="n">2</span><span class="d">5</span></span></span> × <span class="mixed">2&nbsp;<span class="f"><span class="n">1</span><span class="d">2</span></span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t3-q10-in">תשובה</label>
+    <input id="mika-t3-q10-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<div class="actions-bar">
+  <button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים בנושא</button>
+  <button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button>
+</div>
+</section>
+<section class="block" id="t4"><h2>4. חיבור וחיסור מספרים עשרוניים</h2>
+
+<div class="explain">
+  <p>כשחברים או מחסרים <strong>מספרים עשרוניים</strong>, מיישרים את <strong>הנקודה העשרונית</strong> — אחת מתחת לשנייה.</p>
+  <ul>
+    <li>אפשר להוסיף אפסים, כדי שיהיה אותו מספר ספרות אחרי הנקודה.</li>
+    <li>אחר כך מחברים או מחסרים כמו מספרים רגילים, ומורידים את הנקודה באותו מקום.</li>
+  </ul>
+</div>
+<div class="example">
+  <h3>דוגמה 1 — חיבור עם יישור נקודה</h3>
+  <div class="work"><pre class="arith">   4.70
++  3.85
+  ------
+   8.55</pre></div>
+  <p>הוספנו אפס ל־4.7 כדי שיהיו שתי ספרות אחרי הנקודה. הסכום הוא 8.55.</p>
+</div>
+<div class="example">
+  <h3>דוגמה 2 — חיסור</h3>
+  <div class="work"><pre class="arith">   6.30
+−  2.45
+  ------
+   3.85</pre></div>
+  <span class="math math-block" dir="ltr">6.3 − 2.45 = 3.85</span>
+</div>
+
+<article class="ex" id="mika-t4-q1" data-answer="5.9" data-section="t4">
+  <p class="ex-q"><span class="num">1</span>חשבי: <span class="math math-block" dir="ltr">3.4 + 2.5</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q1-in">תשובה</label>
+    <input id="mika-t4-q1-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q2" data-answer="5.5" data-section="t4">
+  <p class="ex-q"><span class="num">2</span>חשבי: <span class="math math-block" dir="ltr">7.8 − 2.3</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q2-in">תשובה</label>
+    <input id="mika-t4-q2-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q3" data-answer="16.05" data-section="t4">
+  <p class="ex-q"><span class="num">3</span>חשבי: <span class="math math-block" dir="ltr">12.45 + 3.6</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q3-in">תשובה</label>
+    <input id="mika-t4-q3-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q4" data-answer="6.55" data-section="t4">
+  <p class="ex-q"><span class="num">4</span>חשבי: <span class="math math-block" dir="ltr">8.3 − 1.75</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q4-in">תשובה</label>
+    <input id="mika-t4-q4-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q5" data-answer="1" data-section="t4">
+  <p class="ex-q"><span class="num">5</span>חשבי: <span class="math math-block" dir="ltr">0.7 + 0.25 + 0.05</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q5-in">תשובה</label>
+    <input id="mika-t4-q5-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q6" data-answer="6.66" data-section="t4">
+  <p class="ex-q"><span class="num">6</span>חשבי: <span class="math math-block" dir="ltr">15.06 − 8.4</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q6-in">תשובה</label>
+    <input id="mika-t4-q6-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q7" data-answer="5.05" data-section="t4">
+  <p class="ex-q"><span class="num">7</span>חשבי: <span class="math math-block" dir="ltr">2.5 + 3.75 − 1.2</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q7-in">תשובה</label>
+    <input id="mika-t4-q7-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q8" data-answer="5.41" data-section="t4">
+  <p class="ex-q"><span class="num">8</span>חשבי: <span class="math math-block" dir="ltr">9.01 − 3.6</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q8-in">תשובה</label>
+    <input id="mika-t4-q8-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q9" data-answer="2" data-section="t4">
+  <p class="ex-q"><span class="num">9</span>חשבי: <span class="math math-block" dir="ltr">0.08 + 1.92</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q9-in">תשובה</label>
+    <input id="mika-t4-q9-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t4-q10" data-answer="6.75" data-section="t4">
+  <p class="ex-q"><span class="num">10</span>חשבי: <span class="math math-block" dir="ltr">20.5 − 13.75</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t4-q10-in">תשובה</label>
+    <input id="mika-t4-q10-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<div class="actions-bar">
+  <button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים בנושא</button>
+  <button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button>
+</div>
+</section>
+<section class="block" id="t5"><h2>5. כפל מספרים עשרוניים ב־10, 100 ו־1,000</h2>
+
+<div class="explain">
+  <p>כשכופלים מספר עשרוני ב־10, ב־100 או ב־1,000, <strong>הנקודה זזה ימינה</strong>:</p>
+  <ul>
+    <li>כפל ב־10 — הנקודה זזה <strong>צעד אחד</strong> ימינה</li>
+    <li>כפל ב־100 — הנקודה זזה <strong>שני צעדים</strong> ימינה</li>
+    <li>כפל ב־1,000 — הנקודה זזה <strong>שלושה צעדים</strong> ימינה</li>
+  </ul>
+  <p>אם אין מספיק ספרות, מוסיפים אפסים. למשל:</p>
+  <span class="math math-block" dir="ltr">3.4 × 100 = 340</span>
+</div>
+<div class="example">
+  <h3>דוגמה — אותו מספר, שלושה כפלים</h3>
+  <span class="math math-block" dir="ltr">2.45 × 10 = 24.5</span>
+  <span class="math math-block" dir="ltr">2.45 × 100 = 245</span>
+  <span class="math math-block" dir="ltr">2.45 × 1,000 = 2,450</span>
+</div>
+
+<article class="ex" id="mika-t5-q1" data-answer="34" data-section="t5">
+  <p class="ex-q"><span class="num">1</span>חשבי: <span class="math math-block" dir="ltr">3.4 × 10</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q1-in">תשובה</label>
+    <input id="mika-t5-q1-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q2" data-answer="340" data-section="t5">
+  <p class="ex-q"><span class="num">2</span>חשבי: <span class="math math-block" dir="ltr">3.4 × 100</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q2-in">תשובה</label>
+    <input id="mika-t5-q2-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q3" data-answer="3400" data-section="t5">
+  <p class="ex-q"><span class="num">3</span>חשבי: <span class="math math-block" dir="ltr">3.4 × 1,000</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q3-in">תשובה</label>
+    <input id="mika-t5-q3-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q4" data-answer="5.6" data-section="t5">
+  <p class="ex-q"><span class="num">4</span>חשבי: <span class="math math-block" dir="ltr">0.56 × 10</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q4-in">תשובה</label>
+    <input id="mika-t5-q4-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q5" data-answer="56" data-section="t5">
+  <p class="ex-q"><span class="num">5</span>חשבי: <span class="math math-block" dir="ltr">0.56 × 100</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q5-in">תשובה</label>
+    <input id="mika-t5-q5-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q6" data-answer="560" data-section="t5">
+  <p class="ex-q"><span class="num">6</span>חשבי: <span class="math math-block" dir="ltr">0.56 × 1,000</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q6-in">תשובה</label>
+    <input id="mika-t5-q6-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q7" data-answer="120.7" data-section="t5">
+  <p class="ex-q"><span class="num">7</span>חשבי: <span class="math math-block" dir="ltr">12.07 × 10</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q7-in">תשובה</label>
+    <input id="mika-t5-q7-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q8" data-answer="1207" data-section="t5">
+  <p class="ex-q"><span class="num">8</span>חשבי: <span class="math math-block" dir="ltr">12.07 × 100</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q8-in">תשובה</label>
+    <input id="mika-t5-q8-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q9" data-answer="0.8" data-section="t5">
+  <p class="ex-q"><span class="num">9</span>חשבי: <span class="math math-block" dir="ltr">0.008 × 100</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q9-in">תשובה</label>
+    <input id="mika-t5-q9-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t5-q10" data-answer="7500" data-section="t5">
+  <p class="ex-q"><span class="num">10</span>חשבי: <span class="math math-block" dir="ltr">7.5 × 1,000</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t5-q10-in">תשובה</label>
+    <input id="mika-t5-q10-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<div class="actions-bar">
+  <button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים בנושא</button>
+  <button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button>
+</div>
+</section>
+<section class="block" id="t6"><h2>6. גאומטריה: פאונים ופירמידות</h2>
+
+<div class="explain">
+  <p><strong>פאון</strong> הוא גוף תלת־ממדי עם פאות שטוחות.</p>
+  <ul>
+    <li><strong>פאה</strong> — משטח שטוח של הגוף.</li>
+    <li><strong>מקצוע</strong> — הקו שבו נפגשות שתי פאות.</li>
+    <li><strong>קדקוד</strong> — הנקודה שבה נפגשים מקצועות.</li>
+  </ul>
+  <div class="geo-row"><figure class="geo-card"><svg viewBox="0 0 300 190" class="geo" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" direction="ltr" role="img" aria-label="קובייה עם פאה, מקצוע וקדקוד מסומנים">
+  <polygon points="80,58 140,28 200,58 140,88" fill="#8ecae6" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="80,58 140,88 140,148 80,118" fill="#219ebc" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="140,88 200,58 200,118 140,148" fill="#155e75" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="80,58 140,88 140,148 80,118" fill="#ffd166" opacity="0.38"/>
+  <line x1="140" y1="88" x2="140" y2="148" stroke="#e63946" stroke-width="4.5"/>
+  <circle cx="200" cy="58" r="6.5" fill="#e63946" stroke="#1d3557" stroke-width="1.5"/>
+  <line x1="80" y1="100" x2="52" y2="100" stroke="#1d3557" stroke-width="1.4"/>
+  <text x="48" y="105" text-anchor="end" fill="#1d3557" font-size="18" font-weight="700" font-family="Arial, sans-serif">פאה</text>
+  <text x="140" y="176" text-anchor="middle" fill="#e63946" font-size="18" font-weight="700" font-family="Arial, sans-serif">מקצוע</text>
+  <text x="214" y="48" text-anchor="start" fill="#e63946" font-size="18" font-weight="700" font-family="Arial, sans-serif">קדקוד</text>
+</svg><figcaption>פאה, מקצוע וקדקוד</figcaption></figure></div>
+  <p><strong>מנסרה:</strong> שני בסיסים חופפים ומקבילים, והפאות הצדדיות הן מלבנים.</p>
+  <ul>
+    <li><strong>קובייה</strong> — מנסרה מיוחדת שכל הפאות שלה ריבועים.</li>
+    <li><strong>תיבה</strong> — מנסרה שהפאות שלה מלבנים (כמו קופסה).</li>
+  </ul>
+  <div class="geo-row">
+    <figure class="geo-card"><svg viewBox="0 0 180 160" class="geo" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" direction="ltr" role="img" aria-label="קובייה">
+  <polygon points="40,48 90,22 140,48 90,74" fill="#8ecae6" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="40,48 90,74 90,128 40,102" fill="#219ebc" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="90,74 140,48 140,102 90,128" fill="#155e75" stroke="#1d3557" stroke-width="2.2"/>
+</svg><figcaption>קובייה</figcaption></figure>
+    <figure class="geo-card"><svg viewBox="0 0 230 165" class="geo" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" direction="ltr" role="img" aria-label="תיבה">
+  <polygon points="22,70 110,28 198,70 110,112" fill="#ffd6a5" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="22,70 110,112 110,158 22,116" fill="#e76f51" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="110,112 198,70 198,116 110,158" fill="#bb3e03" stroke="#1d3557" stroke-width="2.2"/>
+</svg><figcaption>תיבה</figcaption></figure>
+    <figure class="geo-card"><svg viewBox="0 0 220 160" class="geo" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" direction="ltr" role="img" aria-label="מנסרה משולשת">
+  <polygon points="198,44 198,116 142,18" fill="#bde0fe" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="42,48 142,18 198,44 98,74" fill="#8ecae6" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="42,48 98,74 98,132 42,108" fill="#1d6a63" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="42,48 98,74 42,108" fill="#2a9d8f" stroke="#1d3557" stroke-width="2.2"/>
+  <line x1="42" y1="108" x2="98" y2="132" stroke="#1d3557" stroke-width="2.2"/>
+  <line x1="98" y1="132" x2="198" y2="116" stroke="#1d3557" stroke-width="2.2"/>
+  <line x1="98" y1="74" x2="98" y2="132" stroke="#1d3557" stroke-width="2.2"/>
+</svg><figcaption>מנסרה משולשת</figcaption></figure>
+    <figure class="geo-card"><svg viewBox="0 0 230 190" class="geo" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" direction="ltr" role="img" aria-label="מנסרה משושה">
+  <polygon points="43.2,81.0 90.0,54.0 136.0,14.0 89.2,41.0" fill="#c77dff" stroke="#1d3557" stroke-width="2.2"/><polygon points="90.0,54.0 136.8,81.0 182.8,41.0 136.0,14.0" fill="#9b5de5" stroke="#1d3557" stroke-width="2.2"/><polygon points="136.8,81.0 136.8,135.0 182.8,95.0 182.8,41.0" fill="#7b2cbf" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="136.8,135.0 90.0,162.0 43.2,135.0 43.2,81.0 90.0,54.0 136.8,81.0" fill="#e0b0ff" stroke="#1d3557" stroke-width="2.4"/>
+</svg><figcaption>מנסרה משושה</figcaption></figure>
+  </div>
+  <p><strong>פירמידה:</strong> בסיס אחד, וכל הפאות הצדדיות הן משולשים שנפגשים ב<strong>קדקוד הראש</strong> (החוד).</p>
+  <div class="geo-row">
+    <figure class="geo-card"><svg viewBox="0 0 180 165" class="geo" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" direction="ltr" role="img" aria-label="פירמידה משולשת">
+  <polygon points="96,16 30,124 88,98" fill="#90be6d" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="30,124 96,144 158,120 88,98" fill="#4d908e" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="96,16 30,124 96,144" fill="#577590" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="96,16 96,144 158,120" fill="#277da1" stroke="#1d3557" stroke-width="2.2"/>
+</svg><figcaption>פירמידה משולשת</figcaption></figure>
+    <figure class="geo-card"><svg viewBox="0 0 200 165" class="geo" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round" direction="ltr" role="img" aria-label="פירמידה מרובעת">
+  <polygon points="100,18 46,118 78,92" fill="#e9c46a" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="46,118 100,142 164,100 78,92" fill="#e76f51" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="100,18 46,118 100,142" fill="#ffb703" stroke="#1d3557" stroke-width="2.2"/>
+  <polygon points="100,18 100,142 164,100" fill="#fb8500" stroke="#1d3557" stroke-width="2.2"/>
+</svg><figcaption>פירמידה מרובעת</figcaption></figure>
+  </div>
+</div>
+
+<div class="formula">
+  <p><strong>הנוסחאות לזכור</strong> (n הוא מספר הצלעות של הבסיס):</p>
+  <table class="counts">
+    <thead>
+      <tr><th></th><th>פאות</th><th>מקצועות</th><th>קדקודים</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>מנסרה</td><td dir="ltr">n+2</td><td dir="ltr">3n</td><td dir="ltr">2n</td></tr>
+      <tr><td>פירמידה</td><td dir="ltr">n+1</td><td dir="ltr">2n</td><td dir="ltr">n+1</td></tr>
+    </tbody>
+  </table>
+</div>
+<div style="overflow-x:auto">
+<table class="counts">
+  <thead>
+    <tr><th>הגוף</th><th>בסיס n</th><th>פאות</th><th>מקצועות</th><th>קדקודים</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>מנסרה משולשת</td><td>3</td><td>5</td><td>9</td><td>6</td></tr>
+    <tr><td>תיבה / קובייה / מנסרה מרובעת</td><td>4</td><td>6</td><td>12</td><td>8</td></tr>
+    <tr><td>מנסרה מחומשת</td><td>5</td><td>7</td><td>15</td><td>10</td></tr>
+    <tr><td>מנסרה משושה</td><td>6</td><td>8</td><td>18</td><td>12</td></tr>
+    <tr><td>פירמידה משולשת</td><td>3</td><td>4</td><td>6</td><td>4</td></tr>
+    <tr><td>פירמידה מרובעת</td><td>4</td><td>5</td><td>8</td><td>5</td></tr>
+    <tr><td>פירמידה מחומשת</td><td>5</td><td>6</td><td>10</td><td>6</td></tr>
+    <tr><td>פירמידה משושה</td><td>6</td><td>7</td><td>12</td><td>7</td></tr>
+  </tbody>
+  <caption>אפשר לבדוק כל שורה לפי הנוסחה. קובייה היא מנסרה מיוחדת שכל פאותיה ריבועים.</caption>
+</table>
+</div>
+
+<div class="example">
+  <h3>דוגמה — איך משתמשים בנוסחה</h3>
+  <p>מנסרה שבסיסה מחומש, כלומר n שווה 5:</p>
+  <p>פאות:</p>
+  <span class="math math-block" dir="ltr">5 + 2 = 7</span>
+  <p>מקצועות:</p>
+  <span class="math math-block" dir="ltr">3 × 5 = 15</span>
+  <p>קדקודים:</p>
+  <span class="math math-block" dir="ltr">2 × 5 = 10</span>
+  <p>פירמידה מרובעת, כלומר n שווה 4:</p>
+  <p>פאות:</p>
+  <span class="math math-block" dir="ltr">4 + 1 = 5</span>
+  <p>מקצועות:</p>
+  <span class="math math-block" dir="ltr">2 × 4 = 8</span>
+  <p>קדקודים:</p>
+  <span class="math math-block" dir="ltr">4 + 1 = 5</span>
+</div>
+
+<article class="ex" id="mika-t6-q1" data-answer="6" data-section="t6">
+  <p class="ex-q"><span class="num">1</span>כמה פאות יש לקובייה?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q1-in">תשובה</label>
+    <input id="mika-t6-q1-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q2" data-answer="12" data-section="t6">
+  <p class="ex-q"><span class="num">2</span>כמה מקצועות יש לקובייה?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q2-in">תשובה</label>
+    <input id="mika-t6-q2-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q3" data-answer="8" data-section="t6">
+  <p class="ex-q"><span class="num">3</span>כמה קדקודים יש לקובייה?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q3-in">תשובה</label>
+    <input id="mika-t6-q3-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q4" data-answer="5" data-section="t6">
+  <p class="ex-q"><span class="num">4</span>כמה פאות יש למנסרה משולשת?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q4-in">תשובה</label>
+    <input id="mika-t6-q4-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q5" data-answer="9" data-section="t6">
+  <p class="ex-q"><span class="num">5</span>כמה מקצועות יש למנסרה משולשת?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q5-in">תשובה</label>
+    <input id="mika-t6-q5-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q6" data-answer="6" data-section="t6">
+  <p class="ex-q"><span class="num">6</span>כמה קדקודים יש למנסרה משולשת?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q6-in">תשובה</label>
+    <input id="mika-t6-q6-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q7" data-answer="5" data-section="t6">
+  <p class="ex-q"><span class="num">7</span>כמה פאות יש לפירמידה מרובעת?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q7-in">תשובה</label>
+    <input id="mika-t6-q7-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q8" data-answer="8" data-section="t6">
+  <p class="ex-q"><span class="num">8</span>כמה מקצועות יש לפירמידה מרובעת?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q8-in">תשובה</label>
+    <input id="mika-t6-q8-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q9" data-answer="5" data-section="t6">
+  <p class="ex-q"><span class="num">9</span>כמה קדקודים יש לפירמידה מרובעת?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q9-in">תשובה</label>
+    <input id="mika-t6-q9-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-t6-q10" data-answer="7" data-section="t6">
+  <p class="ex-q"><span class="num">10</span>כמה פאות יש למנסרה מחומשת? (<span class="math math-inline" dir="ltr">n = 5</span>, נוסחת מנסרה)</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-t6-q10-in">תשובה</label>
+    <input id="mika-t6-q10-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<div class="actions-bar">
+  <button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים בנושא</button>
+  <button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button>
+</div>
+</section>
+<section class="block" id="t7"><h2>מבחן דמה — 15 שאלות מכל הנושאים</h2>
+
+<div class="explain">
+  <p>זה מבחן דמה עם 15 שאלות מכל הנושאים. עשי בלי עזרה, כמו במבחן, ואחר כך לחצי על «סיימתי — בדקי אותי». תקבלי ציון, ותראי את התשובות הנכונות.</p>
+  <p>אפשר לחזור על המבחן כמה פעמים שרוצים.</p>
+</div>
+
+<article class="ex" id="mika-mock-q1" data-answer="360" data-section="mock">
+  <p class="ex-q"><span class="num">1</span>חשבי: <span class="math math-block" dir="ltr">24 × 15</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q1-in">תשובה</label>
+    <input id="mika-mock-q1-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q2" data-answer="30" data-section="mock">
+  <p class="ex-q"><span class="num">2</span>חשבי (סדר פעולות): <span class="math math-block" dir="ltr">6 + 3 × 8</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q2-in">תשובה</label>
+    <input id="mika-mock-q2-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q3" data-answer="1 1/6" data-section="mock">
+  <p class="ex-q"><span class="num">3</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">5</span><span class="d">6</span></span> + <span class="f"><span class="n">1</span><span class="d">3</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q3-in">תשובה</label>
+    <input id="mika-mock-q3-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q4" data-answer="1 1/2" data-section="mock">
+  <p class="ex-q"><span class="num">4</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">2&nbsp;<span class="f"><span class="n">1</span><span class="d">4</span></span></span> − <span class="f"><span class="n">3</span><span class="d">4</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q4-in">תשובה</label>
+    <input id="mika-mock-q4-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q5" data-answer="6" data-section="mock">
+  <p class="ex-q"><span class="num">5</span>חשבי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">3</span><span class="d">5</span></span> × 10</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q5-in">תשובה</label>
+    <input id="mika-mock-q5-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q6" data-answer="1/4" data-section="mock">
+  <p class="ex-q"><span class="num">6</span>חשבי וצמצמי: <span class="math math-block" dir="ltr"><span class="f"><span class="n">2</span><span class="d">3</span></span> × <span class="f"><span class="n">3</span><span class="d">8</span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q6-in">תשובה</label>
+    <input id="mika-mock-q6-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q7" data-answer="7.15" data-section="mock">
+  <p class="ex-q"><span class="num">7</span>חשבי: <span class="math math-block" dir="ltr">4.8 + 2.35</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q7-in">תשובה</label>
+    <input id="mika-mock-q7-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q8" data-answer="6.45" data-section="mock">
+  <p class="ex-q"><span class="num">8</span>חשבי: <span class="math math-block" dir="ltr">10.2 − 3.75</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q8-in">תשובה</label>
+    <input id="mika-mock-q8-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q9" data-answer="45" data-section="mock">
+  <p class="ex-q"><span class="num">9</span>חשבי: <span class="math math-block" dir="ltr">0.45 × 100</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q9-in">תשובה</label>
+    <input id="mika-mock-q9-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q10" data-answer="6700" data-section="mock">
+  <p class="ex-q"><span class="num">10</span>חשבי: <span class="math math-block" dir="ltr">6.7 × 1,000</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q10-in">תשובה</label>
+    <input id="mika-mock-q10-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q11" data-answer="6" data-section="mock">
+  <p class="ex-q"><span class="num">11</span>כמה פאות יש לקובייה?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q11-in">תשובה</label>
+    <input id="mika-mock-q11-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q12" data-answer="6" data-section="mock">
+  <p class="ex-q"><span class="num">12</span>כמה מקצועות יש לפירמידה משולשת?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q12-in">תשובה</label>
+    <input id="mika-mock-q12-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q13" data-answer="12" data-section="mock">
+  <p class="ex-q"><span class="num">13</span>כמה קדקודים יש למנסרה משושה?</p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q13-in">תשובה</label>
+    <input id="mika-mock-q13-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q14" data-answer="27" data-section="mock">
+  <p class="ex-q"><span class="num">14</span>חשבי: <span class="math math-block" dir="ltr">144 ÷ 12 + 5 × 3</span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q14-in">תשובה</label>
+    <input id="mika-mock-q14-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<article class="ex" id="mika-mock-q15" data-answer="4" data-section="mock">
+  <p class="ex-q"><span class="num">15</span>חשבי: <span class="math math-block" dir="ltr"><span class="mixed">1&nbsp;<span class="f"><span class="n">1</span><span class="d">2</span></span></span> × <span class="mixed">2&nbsp;<span class="f"><span class="n">2</span><span class="d">3</span></span></span></span></p>
+  <div class="row-ans">
+    <label class="sr" for="mika-mock-q15-in">תשובה</label>
+    <input id="mika-mock-q15-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="תשובה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+
+<div class="actions-bar">
+  <button type="button" class="btn gold" data-act="submit-mock">סיימתי — בדקי אותי</button>
+  <button type="button" class="btn ghost" data-act="retry-mock">מבחן מחדש</button>
+</div>
+<div id="mock-score">
+  <span>הציון שלך</span>
+  <span class="big" id="mock-score-num"></span>
+  <div id="mock-score-msg"></div>
+</div>
+</section>
+<footer class="note">הדף עובד בלי אינטרנט. ההתקדמות נשמרת בטלפון הזה בלבד.<br>אפשר לכתוב שבר כמו <span class="ans" style="direction:ltr;unicode-bidi:isolate">1/2</span> או מספר מעורב כמו <span class="ans" style="direction:ltr;unicode-bidi:isolate">1 1/2</span>. גם 0.5 מתקבל אם הוא שווה לתשובה.<br>בהצלחה, מיקה! 💛</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = document.documentElement.getAttribute("data-storage-key") || "math-practice";
+  var UNICODES = {
+    "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4",
+    "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5",
+    "⅙": "1/6", "⅚": "5/6", "⅐": "1/7",
+    "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8",
+    "⅑": "1/9", "⅒": "1/10"
+  };
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { var t = b; b = a % b; a = t; }
+    return a || 1;
+  }
+
+  function frac(n, d) {
+    if (d === 0 || !isFinite(n) || !isFinite(d)) return null;
+    if (n === 0) return { n: 0, d: 1 };
+    var sign = (n < 0) !== (d < 0) ? -1 : 1;
+    n = Math.abs(n); d = Math.abs(d);
+    var g = gcd(n, d);
+    return { n: sign * (n / g), d: d / g };
+  }
+
+  function parseToFrac(raw) {
+    if (raw == null) return null;
+    var s = String(raw).trim();
+    if (!s) return null;
+    s = s.replace(/[\u200e\u200f\u202a-\u202e\u00a0]/g, " ");
+    Object.keys(UNICODES).forEach(function (k) {
+      s = s.split(k).join(" " + UNICODES[k] + " ");
+    });
+    s = s.replace(/,/g, ".");
+    s = s.replace(/[×xX]/g, "");
+    s = s.replace(/\s+/g, " ").trim();
+    s = s.replace(/^=+\s*/, "");
+
+    var mixed = s.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (mixed) {
+      var whole = parseInt(mixed[1], 10);
+      var num = parseInt(mixed[2], 10);
+      var den = parseInt(mixed[3], 10);
+      if (!den) return null;
+      var sign = whole < 0 ? -1 : 1;
+      return frac(sign * (Math.abs(whole) * den + num), den);
+    }
+
+    var simple = s.match(/^([+-]?\d+)\s*\/\s*(\d+)$/);
+    if (simple) {
+      return frac(parseInt(simple[1], 10), parseInt(simple[2], 10));
+    }
+
+    if (/^[+-]?\d+\.\d+$/.test(s) || /^[+-]?\d+$/.test(s) || /^[+-]?\.\d+$/.test(s)) {
+      if (s.charAt(0) === ".") s = "0" + s;
+      if (s.slice(0, 2) === "-.") s = "-0" + s.slice(1);
+      if (s.slice(0, 2) === "+.") s = "0" + s.slice(1);
+      var neg = s.charAt(0) === "-";
+      var body = s.replace(/^[+-]/, "");
+      var parts = body.split(".");
+      var wholeN = parts[0] === "" ? 0 : parseInt(parts[0], 10);
+      if (parts.length === 1) return frac(neg ? -wholeN : wholeN, 1);
+      var dec = parts[1];
+      var den2 = Math.pow(10, dec.length);
+      var num2 = wholeN * den2 + parseInt(dec, 10);
+      return frac(neg ? -num2 : num2, den2);
+    }
+    return null;
+  }
+
+  function fracEqual(a, b) {
+    return a && b && a.n === b.n && a.d === b.d;
+  }
+
+  function formatFrac(f) {
+    if (!f) return "";
+    if (f.d === 1) return String(f.n);
+    var sign = f.n < 0 ? "-" : "";
+    var n = Math.abs(f.n);
+    if (n > f.d) {
+      var w = Math.floor(n / f.d);
+      var r = n % f.d;
+      if (r === 0) return sign + String(w);
+      return sign + w + " " + r + "/" + f.d;
+    }
+    return sign + n + "/" + f.d;
+  }
+
+  function displayAnswer(canonical) {
+    var f = parseToFrac(canonical);
+    return f ? formatFrac(f) : String(canonical);
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { answers: {}, results: {}, mockSubmitted: false, mockScore: null };
+      var data = JSON.parse(raw);
+      data.answers = data.answers || {};
+      data.results = data.results || {};
+      return data;
+    } catch (e) {
+      return { answers: {}, results: {}, mockSubmitted: false, mockScore: null };
+    }
+  }
+
+  function saveState(state) {
+    try {
+      state.updated = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* private mode / file restrictions */ }
+  }
+
+  var state = loadState();
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function setFeedback(ex, kind, html) {
+    var fb = $(".feedback", ex);
+    fb.className = "feedback" + (kind ? " " + kind : "");
+    fb.innerHTML = html || "";
+  }
+
+  function checkOne(ex, opts) {
+    opts = opts || {};
+    var input = $("input[type='text']", ex);
+    var official = ex.getAttribute("data-answer");
+    var user = input.value;
+    state.answers[ex.id] = user;
+    if (!String(user).trim()) {
+      input.className = "";
+      if (opts.reveal) {
+        setFeedback(ex, "ok", "התשובה: <span class='ans'>" + displayAnswer(official) + "</span>");
+        state.results[ex.id] = "revealed";
+        saveState(state);
+        updateStats();
+        return "revealed";
+      }
+      setFeedback(ex, "", "");
+      delete state.results[ex.id];
+      saveState(state);
+      updateStats();
+      return "empty";
+    }
+    var uf = parseToFrac(user);
+    var of = parseToFrac(official);
+    if (uf && of && fracEqual(uf, of)) {
+      input.className = "ok";
+      setFeedback(ex, "ok", opts.silentOk ? "נכון!" : "נכון! כל הכבוד 🌟");
+      state.results[ex.id] = "ok";
+      saveState(state);
+      updateStats();
+      return "ok";
+    }
+    input.className = "bad";
+    if (opts.reveal) {
+      setFeedback(ex, "bad", "התשובה הנכונה: <span class='ans'>" + displayAnswer(official) + "</span>");
+      state.results[ex.id] = "revealed";
+    } else {
+      setFeedback(ex, "bad", "עוד לא... נסי שוב, או לחצי על «הצג תשובה».");
+      state.results[ex.id] = "bad";
+    }
+    saveState(state);
+    updateStats();
+    return state.results[ex.id];
+  }
+
+  function updateStats() {
+    var all = $all(".ex[data-answer]");
+    var practice = all.filter(function (ex) { return ex.getAttribute("data-section") !== "mock"; });
+    var done = 0, correct = 0;
+    practice.forEach(function (ex) {
+      var r = state.results[ex.id];
+      if (r === "ok") { done++; correct++; }
+      else if (r === "revealed" || r === "bad") { done++; }
+    });
+    var elDone = $("#stat-done");
+    var elOk = $("#stat-ok");
+    var elTotal = $("#stat-total");
+    if (elDone) elDone.textContent = done;
+    if (elOk) elOk.textContent = correct;
+    if (elTotal) elTotal.textContent = practice.length;
+    var mockBox = $("#mock-score");
+    if (mockBox && state.mockSubmitted && state.mockScore) {
+      mockBox.classList.add("show");
+      var s = state.mockScore;
+      $("#mock-score-num").textContent = s.correct + " מתוך " + s.total;
+      $("#mock-score-msg").textContent = s.msg;
+    }
+  }
+
+  function restore() {
+    $all(".ex[data-answer]").forEach(function (ex) {
+      var input = $("input[type='text']", ex);
+      if (state.answers[ex.id] != null) input.value = state.answers[ex.id];
+      var r = state.results[ex.id];
+      if (r === "ok") {
+        input.className = "ok";
+        if (ex.getAttribute("data-section") === "mock" && !state.mockSubmitted) {
+          input.className = "";
+          setFeedback(ex, "", "");
+        } else {
+          setFeedback(ex, "ok", "נכון!");
+        }
+      } else if (r === "revealed") {
+        setFeedback(ex, "ok", "התשובה: <span class='ans'>" + displayAnswer(ex.getAttribute("data-answer")) + "</span>");
+      } else if (r === "bad" && ex.getAttribute("data-section") !== "mock") {
+        input.className = "bad";
+      }
+    });
+    updateStats();
+  }
+
+  function mockMessage(c, t) {
+    var p = c / t;
+    if (p === 1) return "מושלם! כל התשובות נכונות 🎉";
+    if (p >= 0.85) return "מעולה! כמעט מושלם, עוד קצת תרגול וזה בכיס.";
+    if (p >= 0.7) return "יפה מאוד! כדאי לחזור על השאלות שטעית בהן.";
+    if (p >= 0.5) return "התחלה טובה. עברי על ההסברים בנושאים שבהם טעית.";
+    return "לא נורא — זה תרגול. עברי לנושא חלש, תרגלי, וחזרי על המבחן.";
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-act]");
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    var ex = ev.target.closest(".ex");
+
+    if (act === "check" && ex) checkOne(ex);
+    if (act === "reveal" && ex) checkOne(ex, { reveal: true });
+    if (act === "check-section") {
+      var sec = btn.closest("section.block");
+      $all(".ex[data-answer]", sec).forEach(function (item) {
+        if (item.getAttribute("data-section") === "mock") return;
+        checkOne(item, { silentOk: true });
+      });
+    }
+    if (act === "reveal-section") {
+      var sec2 = btn.closest("section.block");
+      $all(".ex[data-answer]", sec2).forEach(function (item) {
+        if (item.getAttribute("data-section") === "mock") return;
+        checkOne(item, { reveal: true });
+      });
+    }
+    if (act === "submit-mock") {
+      var items = $all('.ex[data-section="mock"]');
+      var correct = 0;
+      items.forEach(function (item) {
+        var res = checkOne(item, { reveal: true, silentOk: true });
+        if (res === "ok") correct++;
+      });
+      state.mockSubmitted = true;
+      state.mockScore = {
+        correct: correct,
+        total: items.length,
+        msg: mockMessage(correct, items.length)
+      };
+      saveState(state);
+      updateStats();
+      var box = $("#mock-score");
+      box.classList.add("show");
+      $("#mock-score-num").textContent = correct + " מתוך " + items.length;
+      $("#mock-score-msg").textContent = state.mockScore.msg;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (act === "retry-mock") {
+      $all('.ex[data-section="mock"]').forEach(function (item) {
+        var input = $("input[type='text']", item);
+        input.value = "";
+        input.className = "";
+        setFeedback(item, "", "");
+        delete state.answers[item.id];
+        delete state.results[item.id];
+      });
+      state.mockSubmitted = false;
+      state.mockScore = null;
+      saveState(state);
+      var box2 = $("#mock-score");
+      box2.classList.remove("show");
+      updateStats();
+    }
+    if (act === "reset-all") {
+      if (!confirm("למחוק את כל ההתקדמות בדף הזה?")) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = { answers: {}, results: {}, mockSubmitted: false, mockScore: null };
+      $all(".ex[data-answer]").forEach(function (item) {
+        var input = $("input[type='text']", item);
+        input.value = "";
+        input.className = "";
+        setFeedback(item, "", "");
+      });
+      var box3 = $("#mock-score");
+      if (box3) box3.classList.remove("show");
+      updateStats();
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter") return;
+    var input = ev.target.closest(".ex input[type='text']");
+    if (!input) return;
+    ev.preventDefault();
+    checkOne(input.closest(".ex"));
+  });
+
+  document.addEventListener("input", function (ev) {
+    var input = ev.target.closest(".ex input[type='text']");
+    if (!input) return;
+    var ex = input.closest(".ex");
+    state.answers[ex.id] = input.value;
+    if (input.className) {
+      input.className = "";
+      setFeedback(ex, "", "");
+      delete state.results[ex.id];
+    }
+    saveState(state);
+  });
+
+  restore();
+
+  window.__mathPractice = { parseToFrac: parseToFrac, fracEqual: fracEqual, formatFrac: formatFrac, displayAnswer: displayAnswer };
+})();
+
+</script>
+</body></html>
