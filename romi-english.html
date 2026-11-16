@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-storage-key="kodkod-romi-english-18-11">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרגול Present Simple לרומי</title>
+<style>
+:root {
+  --ink: #2b3350;
+  --muted: #5c6585;
+  --paper: #fffaf3;
+  --card: #ffffff;
+  --coral: #ff6b6b;
+  --gold: #f4a261;
+  --teal: #2a9d8f;
+  --indigo: #3d4e8a;
+  --sky: #7eb8da;
+  --ok: #2a9d8f;
+  --bad: #e76f51;
+  --ok-bg: #d8f3ee;
+  --bad-bg: #ffe1d8;
+  --accent: #3d4e8a;
+  --accent-2: #f4a261;
+  --shadow: 0 12px 30px rgba(43, 51, 80, 0.12);
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", "Arial Hebrew", "David", "Tahoma", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #ffe3d3 0%, transparent 55%),
+    radial-gradient(900px 500px at 110% 0%, #d7f3ee 0%, transparent 50%),
+    linear-gradient(180deg, #fff6eb 0%, #f3f0ff 100%);
+  min-height: 100vh;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 16px 14px 80px; }
+header.hero {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+header.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 10px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--teal));
+}
+h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.3; }
+.sub { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+.tip {
+  background: #fff3cd;
+  border: 2px solid #f4c56d;
+  color: #5a430e;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.stat {
+  background: #f6f3ff;
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-width: 86px;
+  text-align: center;
+  flex: 1;
+}
+.stat b { display: block; font-size: 1.25rem; color: var(--accent); }
+.stat span { font-size: 0.75rem; color: var(--muted); }
+nav.toc {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,250,243,0.92);
+  backdrop-filter: blur(8px);
+  margin: 0 -14px 16px;
+  padding: 8px 14px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+nav.toc a, .btn, button {
+  font: inherit;
+  cursor: pointer;
+}
+nav.toc a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid #e4e7f2;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(43,51,80,0.06);
+}
+nav.toc a:hover, nav.toc a:focus { border-color: var(--accent); color: var(--accent); }
+section.block {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 16px 22px;
+  margin-bottom: 16px;
+}
+section.block h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+.explain, .example, .ex {
+  margin: 12px 0;
+}
+.explain p { margin: 0 0 8px; }
+.explain ol, .explain ul { margin: 6px 0 10px; padding-right: 22px; }
+.explain li { margin: 4px 0; }
+.example {
+  background: #f4f8ff;
+  border: 2px solid #d5e2f7;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.example h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--indigo);
+}
+.work {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+.work .ltr, .arith {
+  direction: ltr;
+  text-align: left;
+  font-family: "Consolas", "Courier New", "Segoe UI", monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  white-space: pre;
+  margin: 0;
+}
+.f {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  font-weight: 800;
+  line-height: 1;
+}
+.f .n, .f .d { padding: 1px 0.28em; line-height: 1.15; }
+.f .n { border-bottom: 2.5px solid currentColor; }
+.mixed { white-space: nowrap; }
+.geo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 12px 0;
+}
+.geo-card {
+  text-align: center;
+  background: #f7fbff;
+  border: 2px solid #dce7f5;
+  border-radius: 16px;
+  padding: 8px 10px 10px;
+  min-width: 140px;
+  flex: 1 1 140px;
+  max-width: 240px;
+}
+.geo-card figcaption {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+svg.geo { width: 100%; height: auto; max-width: 200px; display: block; margin: 0 auto; }
+table.counts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 10px 0 4px;
+}
+table.counts th, table.counts td {
+  border: 1px solid #d9deee;
+  padding: 8px 6px;
+  text-align: center;
+}
+table.counts th { background: #eef1f8; }
+table.counts caption {
+  caption-side: bottom;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-top: 6px;
+  text-align: right;
+}
+.formula {
+  background: #eefaf6;
+  border: 2px dashed var(--teal);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.98rem;
+}
+.ex {
+  border-top: 1px dashed #e0e4f0;
+  padding-top: 14px;
+}
+.ex-q {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.ex-q .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+.row-ans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.row-ans input[type="text"] {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.15rem;
+  width: min(220px, 62vw);
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 3px solid #d9deee;
+  border-radius: 14px;
+  text-align: center;
+  direction: ltr;
+  background: #fff;
+}
+.row-ans input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(61, 78, 138, 0.28);
+}
+.row-ans input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.row-ans input.bad { border-color: var(--bad); background: var(--bad-bg); }
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-weight: 800;
+  min-height: 48px;
+  background: var(--accent);
+  color: #fff;
+}
+.btn.ghost { background: #eceff7; color: var(--ink); }
+.btn.gold { background: var(--gold); color: #4a2c0a; }
+.btn.ok { background: var(--ok); }
+.btn:active { transform: scale(0.98); }
+.feedback {
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.feedback.ok { color: #1b6b5a; }
+.feedback.bad { color: #9b2f16; }
+.feedback .ans { direction: ltr; unicode-bidi: isolate; font-weight: 800; }
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+footer.note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 8px 8px 24px;
+}
+#mock-score {
+  display: none;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f6f3ff;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+#mock-score.show { display: block; }
+#mock-score .big { font-size: 2rem; color: var(--accent); display: block; margin: 6px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 420px) {
+  h1 { font-size: 1.45rem; }
+  .ex-q { font-size: 1.12rem; }
+  .row-ans input[type="text"] { width: 100%; }
+  .row-ans { flex-direction: column; align-items: stretch; }
+}
+@media print {
+  nav.toc { position: static; }
+  .btn, .actions-bar { display: none; }
+  section.block { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+
+
+.math {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-weight: 800;
+}
+.math-inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+.math-block {
+  display: block;
+  text-align: center;
+  font-size: 1.2em;
+  margin: 8px 0 10px;
+  padding: 6px 8px;
+  letter-spacing: 0.01em;
+}
+.ex-q .math-block { font-size: 1.28em; margin-top: 10px; }
+.example h3 .math-block { font-size: 1.05em; font-weight: 800; }
+.geo-card { overflow: visible; }
+
+/* English practice extras */
+.en, .en-line, .en-ex, .en-ans {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+.en-line, .en-ex {
+  display: block;
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+  background: #f7fbff;
+  border: 2px solid #d5e2f7;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1.12rem;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+.en-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-weight: 800;
+}
+.blank {
+  display: inline-block;
+  min-width: 4.8em;
+  border-bottom: 3px solid var(--accent);
+  text-align: center;
+  color: var(--accent);
+  margin: 0 0.15em;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+  direction: ltr;
+  justify-content: flex-start;
+}
+.choice {
+  font: inherit;
+  font-weight: 800;
+  padding: 10px 18px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 3px solid #d9deee;
+  background: #fff;
+  color: var(--ink);
+}
+.choice.picked { border-color: var(--accent); background: #eef1fb; }
+.choice.ok { border-color: var(--ok); background: var(--ok-bg); }
+.choice.bad { border-color: var(--bad); background: var(--bad-bg); }
+.row-ans.stack { flex-direction: column; align-items: stretch; }
+.row-ans input.wide, .row-ans textarea {
+  width: 100%;
+  max-width: 100%;
+  text-align: left;
+  font-size: 1.08rem;
+  font-weight: 700;
+  min-height: 52px;
+  direction: ltr;
+}
+.row-ans textarea {
+  min-height: 78px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 3px solid #d9deee;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 700;
+  background: #fff;
+}
+.row-ans textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(61, 78, 138, 0.28);
+}
+.row-ans textarea.ok { border-color: var(--ok); background: var(--ok-bg); }
+.row-ans textarea.bad { border-color: var(--bad); background: var(--bad-bg); }
+.bank {
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: 0.01em;
+}
+.rule {
+  background: #eefaf6;
+  border: 2px dashed var(--teal);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.rule h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--indigo);
+}
+.rule .en-line { margin-bottom: 0; }
+.arrow { color: var(--teal); font-weight: 900; padding: 0 0.35em; }
+table.forms {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  margin: 10px 0 4px;
+}
+table.forms th, table.forms td {
+  border: 1px solid #d9deee;
+  padding: 10px 8px;
+  text-align: center;
+}
+table.forms th { background: #eef1f8; }
+table.forms td.en-cell {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-weight: 800;
+}
+.hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 8px;
+}
+
+:root { --accent: #2a9d8f; --accent-2: #4cc9f0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>שלום רומי! 🌸</h1>
+<p class="sub">תרגול Present Simple בחיוב · לקראת מבחן האנגלית · יום רביעי 18.11.2026<br>
+יחידה 1 — <span class="en-inline" dir="ltr">All About Japan</span>, בספר <span class="en-inline" dir="ltr">Think About It! ECB Foundation</span></p>
+<p class="tip">המבחן ביום רביעי 18.11.2026. כאן מתרגלות רק Present Simple בחיוב (I play / she plays) — בלי שלילה ובלי שאלות, כמו במבחן. המשפטים מספרים על יפן, מתוך יחידה 1. עברי נושא־נושא, ואחר כך עשי את המבחן הקצר. כתבי את התשובה ולחצי «בדיקה». ההתקדמות נשמרת בטלפון הזה.</p>
+<div class="stats">
+<div class="stat"><b id="stat-ok">0</b><span>תשובות נכונות</span></div>
+<div class="stat"><b id="stat-done">0</b><span>תרגילים שסיימת</span></div>
+<div class="stat"><b id="stat-total">42</b><span>תרגילי תרגול (בלי המבחן)</span></div>
+</div>
+<div class="actions-bar">
+<button type="button" class="btn ghost" data-act="reset-all">איפוס התקדמות</button>
+</div>
+</header>
+<nav class="toc" aria-label="נושאים">
+<a href="#t1">1. הסבר</a>
+<a href="#t2">2. כללי איות</a>
+<a href="#t3">3. בחירה</a>
+<a href="#t4">4. סוגריים</a>
+<a href="#t5">5. איות</a>
+<a href="#t6">6. תקני</a>
+<a href="#t7">7. כתבי משפט</a>
+<a href="#t8">מבחן קצר</a>
+</nav>
+<section class="block" id="t1">
+<h2>1. מה זה Present Simple?</h2>
+
+<div class="explain">
+  <p>ה־<span class="en-inline" dir="ltr">Present Simple</span> (הווה פשוט) מספר על הרגל, על דבר שקורה שוב ושוב, או על עובדה.</p>
+  <p><strong>במבחן ב־18.11 מתרגלים רק את צורת החיוב.</strong> לא כותבים <span class="en-inline" dir="ltr">don't / doesn't</span>, ולא שואלים שאלות עם <span class="en-inline" dir="ltr">Do / Does</span>.</p>
+  <p>איך בונים משפט בחיוב:</p>
+  <ul>
+    <li>עם <span class="en-inline" dir="ltr">I, you, we, they</span> — הפועל נשאר כמו שהוא:<br>
+      <span class="en-inline" dir="ltr">I play.</span> &nbsp; <span class="en-inline" dir="ltr">They take a train.</span> &nbsp; <span class="en-inline" dir="ltr">We love Japan.</span></li>
+    <li>עם <span class="en-inline" dir="ltr">he, she, it</span> (או שם של אדם אחד, או דבר אחד) — מוסיפים לפועל <span class="en-inline" dir="ltr">s / es / ies</span>, וגם <span class="en-inline" dir="ltr">have</span> הופך ל־<span class="en-inline" dir="ltr">has</span>:<br>
+      <span class="en-inline" dir="ltr">She plays.</span> &nbsp; <span class="en-inline" dir="ltr">He watches.</span> &nbsp; <span class="en-inline" dir="ltr">Yoko goes to Tokyo.</span> &nbsp; <span class="en-inline" dir="ltr">It costs a thousand yen.</span> &nbsp; <span class="en-inline" dir="ltr">Ken has a book.</span></li>
+  </ul>
+  <p>מילים שעוזרות לזהות הווה פשוט: <span class="en-inline" dir="ltr">every day, every morning, in the morning, all the time</span>.</p>
+</div>
+<table class="forms" dir="ltr">
+  <caption style="caption-side:bottom;text-align:right;color:var(--muted);font-size:0.85rem;padding-top:6px;">טבלת צורות — רק חיוב</caption>
+  <thead>
+    <tr><th>נושא המשפט</th><th>play</th><th>go</th><th>do</th><th>study</th><th>have</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="en-cell">I / you / we / they</td><td class="en-cell">play</td><td class="en-cell">go</td><td class="en-cell">do</td><td class="en-cell">study</td><td class="en-cell">have</td></tr>
+    <tr><td class="en-cell">he / she / it</td><td class="en-cell">plays</td><td class="en-cell">goes</td><td class="en-cell">does</td><td class="en-cell">studies</td><td class="en-cell">has</td></tr>
+  </tbody>
+</table>
+<div class="example">
+  <h3>דוגמאות פתורות מיחידה 1 — All About Japan</h3>
+  <p class="en-line" dir="ltr">Yoko folds paper cranes every day.</p>
+  <p class="hint" style="margin-top:-6px;">יוקו = she, לכן fold מקבל s: <span class="en-inline" dir="ltr">folds</span>.</p>
+  <p class="en-line" dir="ltr">They take a train to Tokyo.</p>
+  <p class="hint" style="margin-top:-6px;">they — הפועל נשאר <span class="en-inline" dir="ltr">take</span>, בלי s.</p>
+  <p class="en-line" dir="ltr">The snow monkeys live in the mountains.</p>
+  <p class="hint" style="margin-top:-6px;">קופי השלג הם רבים, כמו they: <span class="en-inline" dir="ltr">live</span>.</p>
+  <p class="en-line" dir="ltr">The ticket costs a thousand yen.</p>
+  <p class="hint" style="margin-top:-6px;">הכרטיס = it, לכן <span class="en-inline" dir="ltr">costs</span>.</p>
+</div>
+
+</section>
+<section class="block" id="t2">
+<h2>2. כללי האיות: s / es / ies / has</h2>
+
+<div class="explain">
+  <p>כשהנושא הוא <span class="en-inline" dir="ltr">he / she / it</span>, צריך לבחור את הסיומת הנכונה. הנה הכללים, עם דוגמאות מהיחידה.</p>
+</div>
+<div class="rule">
+  <h3>1. רוב הפעלים — פשוט מוסיפים s</h3>
+  <p class="en-line" dir="ltr">love → loves &nbsp;·&nbsp; take → takes &nbsp;·&nbsp; arrive → arrives &nbsp;·&nbsp; leave → leaves &nbsp;·&nbsp; see → sees</p>
+  <p>דוגמה: <span class="en-inline" dir="ltr">She takes a picture of the mountain.</span></p>
+</div>
+<div class="rule">
+  <h3>2. אם הפועל מסתיים ב־s, ss, sh, ch, x, z או o — מוסיפים es</h3>
+  <p class="en-line" dir="ltr">watch → watches &nbsp;·&nbsp; catch → catches &nbsp;·&nbsp; miss → misses &nbsp;·&nbsp; kiss → kisses &nbsp;·&nbsp; go → goes &nbsp;·&nbsp; do → does</p>
+  <p>דוגמאות פתורות:</p>
+  <p class="en-line" dir="ltr">He watches the snow monkeys.</p>
+  <p class="en-line" dir="ltr">Aya catches a train to school.</p>
+  <p class="en-line" dir="ltr">She goes to Tokyo.</p>
+  <p class="en-line" dir="ltr">Ken does his homework after school.</p>
+</div>
+<div class="rule">
+  <h3>3. עיצור + y — מחליפים את y ב־i ומוסיפים es</h3>
+  <p class="en-line" dir="ltr">study → studies &nbsp;·&nbsp; try → tries &nbsp;·&nbsp; fly → flies</p>
+  <p>דוגמה: <span class="en-inline" dir="ltr">Yoko studies English every afternoon.</span></p>
+</div>
+<div class="rule">
+  <h3>4. תנועה (a, e, i, o, u) + y — רק s, בלי לגעת ב־y</h3>
+  <p class="en-line" dir="ltr">play → plays &nbsp;·&nbsp; stay → stays</p>
+  <p>דוגמה: <span class="en-inline" dir="ltr">The team plays against a popular team.</span></p>
+</div>
+<div class="rule">
+  <h3>5. מקרה מיוחד: have → has</h3>
+  <p>לא כותבים <span class="en-inline" dir="ltr">haves</span>. רק <span class="en-inline" dir="ltr">has</span>.</p>
+  <p class="en-line" dir="ltr">I have a paper crane. &nbsp;→&nbsp; She has a paper crane.</p>
+  <p class="en-line" dir="ltr">They have a map of Tokyo. &nbsp;→&nbsp; The visitor has a map of Tokyo.</p>
+</div>
+
+</section>
+<section class="block" id="t3"><h2>3. בחירת הצורה הנכונה</h2>
+<div class="explain"><p>יש שתי אפשרויות. בחרי את הצורה שמתאימה לנושא המשפט, או כתבי אותה. זכרי: <span class="en-inline" dir="ltr">I / you / we / they</span> בלי s, ו־<span class="en-inline" dir="ltr">he / she / it</span> עם s / es / ies או <span class="en-inline" dir="ltr">has</span>.</p></div>
+<article class="ex" id="romi-choose-q1" data-answer="collects" data-section="choose" data-kind="choose" data-base="collect" data-person="she">
+  <p class="ex-q"><span class="num">1</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">Aya <span class="blank">______</span> paper cranes.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="collects">collects</button><button type="button" class="choice" data-act="pick" data-value="collect">collect</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q1-in">תשובה</label><input id="romi-choose-q1-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="c…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-choose-q2" data-answer="take" data-section="choose" data-kind="choose" data-base="take" data-person="we">
+  <p class="ex-q"><span class="num">2</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">We <span class="blank">______</span> pictures of the mountain.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="takes">takes</button><button type="button" class="choice" data-act="pick" data-value="take">take</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q2-in">תשובה</label><input id="romi-choose-q2-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="t…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-choose-q3" data-answer="goes" data-section="choose" data-kind="choose" data-base="go" data-person="she">
+  <p class="ex-q"><span class="num">3</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">She <span class="blank">______</span> to school by train.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="go">go</button><button type="button" class="choice" data-act="pick" data-value="goes">goes</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q3-in">תשובה</label><input id="romi-choose-q3-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="g…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-choose-q4" data-answer="see" data-section="choose" data-kind="choose" data-base="see" data-person="I">
+  <p class="ex-q"><span class="num">4</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">I <span class="blank">______</span> Mount Fuji from the window.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="see">see</button><button type="button" class="choice" data-act="pick" data-value="sees">sees</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q4-in">תשובה</label><input id="romi-choose-q4-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="s…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-choose-q5" data-answer="costs" data-section="choose" data-kind="choose" data-base="cost" data-person="it">
+  <p class="ex-q"><span class="num">5</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">It <span class="blank">______</span> several thousand yen.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="costs">costs</button><button type="button" class="choice" data-act="pick" data-value="cost">cost</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q5-in">תשובה</label><input id="romi-choose-q5-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="c…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-choose-q6" data-answer="live" data-section="choose" data-kind="choose" data-base="live" data-person="they">
+  <p class="ex-q"><span class="num">6</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">They <span class="blank">______</span> on a small island.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="live">live</button><button type="button" class="choice" data-act="pick" data-value="lives">lives</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q6-in">תשובה</label><input id="romi-choose-q6-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="l…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-choose-q7" data-answer="has" data-section="choose" data-kind="choose" data-base="have" data-person="she">
+  <p class="ex-q"><span class="num">7</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">The nurse <span class="blank">______</span> a medical bag.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="has">has</button><button type="button" class="choice" data-act="pick" data-value="have">have</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q7-in">תשובה</label><input id="romi-choose-q7-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="h…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-choose-q8" data-answer="leave" data-section="choose" data-kind="choose" data-base="leave" data-person="they">
+  <p class="ex-q"><span class="num">8</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">Ken and Yoko <span class="blank">______</span> home in the morning.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="leaves">leaves</button><button type="button" class="choice" data-act="pick" data-value="leave">leave</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-choose-q8-in">תשובה</label><input id="romi-choose-q8-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="l…">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<div class="actions-bar"><button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים</button><button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button></div></section>
+<section class="block" id="t4"><h2>4. השלמת הפועל בסוגריים</h2>
+<div class="explain"><p>כתבי רק את הפועל בצורתו הנכונה, לא את כל המשפט. לדוגמה: <span class="en-inline" dir="ltr">(play)</span> עם she הופך ל־<span class="en-inline" dir="ltr">plays</span>.</p></div>
+<article class="ex" id="romi-fill-q1" data-answer="studies" data-section="fill" data-kind="fill" data-base="study" data-person="he">
+  <p class="ex-q"><span class="num">1</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">He <span class="blank">______</span> (study) Japanese at school.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q1-in">תשובה</label><input id="romi-fill-q1-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q2" data-answer="goes" data-section="fill" data-kind="fill" data-base="go" data-person="she">
+  <p class="ex-q"><span class="num">2</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">She <span class="blank">______</span> (go) to the island every summer.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q2-in">תשובה</label><input id="romi-fill-q2-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q3" data-answer="watches" data-section="fill" data-kind="fill" data-base="watch" data-person="he">
+  <p class="ex-q"><span class="num">3</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">Ken <span class="blank">______</span> (watch) the snow monkeys in the mountain.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q3-in">תשובה</label><input id="romi-fill-q3-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q4" data-answer="take" data-section="fill" data-kind="fill" data-base="take" data-person="we">
+  <p class="ex-q"><span class="num">4</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">We <span class="blank">______</span> (take) a train to Tokyo.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q4-in">תשובה</label><input id="romi-fill-q4-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q5" data-answer="comes" data-section="fill" data-kind="fill" data-base="come" data-person="she">
+  <p class="ex-q"><span class="num">5</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">Yoko <span class="blank">______</span> (come) home at four.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q5-in">תשובה</label><input id="romi-fill-q5-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q6" data-answer="does" data-section="fill" data-kind="fill" data-base="do" data-person="she">
+  <p class="ex-q"><span class="num">6</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">Aya <span class="blank">______</span> (do) a popular dance.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q6-in">תשובה</label><input id="romi-fill-q6-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q7" data-answer="love" data-section="fill" data-kind="fill" data-base="love" data-person="they">
+  <p class="ex-q"><span class="num">7</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">The visitors <span class="blank">______</span> (love) the nature in Japan.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q7-in">תשובה</label><input id="romi-fill-q7-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q8" data-answer="misses" data-section="fill" data-kind="fill" data-base="miss" data-person="he">
+  <p class="ex-q"><span class="num">8</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">The boy <span class="blank">______</span> (miss) the morning train.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q8-in">תשובה</label><input id="romi-fill-q8-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q9" data-answer="order" data-section="fill" data-kind="fill" data-base="order" data-person="I">
+  <p class="ex-q"><span class="num">9</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">I <span class="blank">______</span> (order) tasty sushi in Tokyo.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q9-in">תשובה</label><input id="romi-fill-q9-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fill-q10" data-answer="costs" data-section="fill" data-kind="fill" data-base="cost" data-person="it">
+  <p class="ex-q"><span class="num">10</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">It <span class="blank">______</span> (cost) almost a thousand yen.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-fill-q10-in">תשובה</label><input id="romi-fill-q10-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כמו plays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<div class="actions-bar"><button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים</button><button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button></div></section>
+<section class="block" id="t5"><h2>5. איות: he / she / it</h2>
+<div class="explain"><p>כתבי רק את הצורה עם s / es / ies, או <span class="en-inline" dir="ltr">has</span>. שימי לב לכללים: <span class="en-inline" dir="ltr">watches, goes, does, studies, has</span>.</p></div>
+<article class="ex" id="romi-spell-q1" data-answer="has" data-section="spell" data-kind="spell" data-base="have" data-person="he">
+  <p class="ex-q"><span class="num">1</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">have  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q1-in">תשובה</label><input id="romi-spell-q1-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="has">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q2" data-answer="studies" data-section="spell" data-kind="spell" data-base="study" data-person="he">
+  <p class="ex-q"><span class="num">2</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">study  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q2-in">תשובה</label><input id="romi-spell-q2-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="studies">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q3" data-answer="does" data-section="spell" data-kind="spell" data-base="do" data-person="he">
+  <p class="ex-q"><span class="num">3</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">do  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q3-in">תשובה</label><input id="romi-spell-q3-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="does">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q4" data-answer="goes" data-section="spell" data-kind="spell" data-base="go" data-person="he">
+  <p class="ex-q"><span class="num">4</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">go  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q4-in">תשובה</label><input id="romi-spell-q4-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="goes">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q5" data-answer="watches" data-section="spell" data-kind="spell" data-base="watch" data-person="he">
+  <p class="ex-q"><span class="num">5</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">watch  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q5-in">תשובה</label><input id="romi-spell-q5-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="watches">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q6" data-answer="kisses" data-section="spell" data-kind="spell" data-base="kiss" data-person="he">
+  <p class="ex-q"><span class="num">6</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">kiss  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q6-in">תשובה</label><input id="romi-spell-q6-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="kisses">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q7" data-answer="flies" data-section="spell" data-kind="spell" data-base="fly" data-person="he">
+  <p class="ex-q"><span class="num">7</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">fly  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q7-in">תשובה</label><input id="romi-spell-q7-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="flies">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q8" data-answer="stays" data-section="spell" data-kind="spell" data-base="stay" data-person="he">
+  <p class="ex-q"><span class="num">8</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">stay  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q8-in">תשובה</label><input id="romi-spell-q8-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="stays">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q9" data-answer="catches" data-section="spell" data-kind="spell" data-base="catch" data-person="he">
+  <p class="ex-q"><span class="num">9</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">catch  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q9-in">תשובה</label><input id="romi-spell-q9-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="catches">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-spell-q10" data-answer="leaves" data-section="spell" data-kind="spell" data-base="leave" data-person="he">
+  <p class="ex-q"><span class="num">10</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">leave  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-spell-q10-in">תשובה</label><input id="romi-spell-q10-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="leaves">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<div class="actions-bar"><button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים</button><button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button></div></section>
+<section class="block" id="t6"><h2>6. תקני את הטעות</h2>
+<div class="explain"><p>בכל משפט יש טעות בפועל (לפעמים חסרה s, ולפעמים היא מיותרת, ולפעמים האיות לא נכון). כתבי את המשפט המתוקן כולו.</p></div>
+<article class="ex" id="romi-fix-q1" data-answer="Aya takes a train to Tokyo." data-section="fix" data-kind="fix" data-base="take" data-person="she">
+  <p class="ex-q"><span class="num">1</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">Aya take a train to Tokyo.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q1-in">תשובה</label><textarea id="romi-fix-q1-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fix-q2" data-answer="He goes to the island every year." data-section="fix" data-kind="fix" data-base="go" data-person="he">
+  <p class="ex-q"><span class="num">2</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">He go to the island every year.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q2-in">תשובה</label><textarea id="romi-fix-q2-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fix-q3" data-answer="The girl studies English after school." data-section="fix" data-kind="fix" data-base="study" data-person="she">
+  <p class="ex-q"><span class="num">3</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">The girl study English after school.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q3-in">תשובה</label><textarea id="romi-fix-q3-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fix-q4" data-answer="Yoko has a paper crane in her pocket." data-section="fix" data-kind="fix" data-base="have" data-person="she">
+  <p class="ex-q"><span class="num">4</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">Yoko have a paper crane in her pocket.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q4-in">תשובה</label><textarea id="romi-fix-q4-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fix-q5" data-answer="We love sushi." data-section="fix" data-kind="fix" data-base="love" data-person="we">
+  <p class="ex-q"><span class="num">5</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">We loves sushi.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q5-in">תשובה</label><textarea id="romi-fix-q5-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fix-q6" data-answer="She catches a train in the morning." data-section="fix" data-kind="fix" data-base="catch" data-person="she">
+  <p class="ex-q"><span class="num">6</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">She catchs a train in the morning.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q6-in">תשובה</label><textarea id="romi-fix-q6-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fix-q7" data-answer="It flies over the mountain." data-section="fix" data-kind="fix" data-base="fly" data-person="it">
+  <p class="ex-q"><span class="num">7</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">It flie over the mountain.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q7-in">תשובה</label><textarea id="romi-fix-q7-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-fix-q8" data-answer="Ken has a famous book." data-section="fix" data-kind="fix" data-base="have" data-person="he">
+  <p class="ex-q"><span class="num">8</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="hint">אות גדולה בתחילת המשפט ונקודה בסוף — כמו במבחן. הבדיקה מקבלת גם בלי זה.</p><p class="en-line" dir="ltr">Ken haves a famous book.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-fix-q8-in">תשובה</label><textarea id="romi-fix-q8-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<div class="actions-bar"><button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים</button><button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button></div></section>
+<section class="block" id="t7"><h2>7. כתבי משפט</h2>
+<div class="explain"><p>זה דומה לכתיבה במבחן: משפט שלם בחיוב, עם הפועל בצורתו הנכונה. השתמשי במילים לפי הסדר.</p></div>
+<article class="ex" id="romi-write-q1" data-answer="Aya collects paper cranes." data-section="write" data-kind="write" data-base="collect" data-person="she">
+  <p class="ex-q"><span class="num">1</span>כתבי משפט ב־Present Simple בחיוב, לפי המילים:</p>
+  <p class="hint">השתמשי במילים לפי הסדר, ושני את הפועל אם צריך. אות גדולה בהתחלה ונקודה בסוף.</p><p class="en-line" dir="ltr"><span class="bank" dir="ltr">Aya / collect / paper cranes.</span></p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-write-q1-in">תשובה</label><textarea id="romi-write-q1-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי משפט שלם" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-write-q2" data-answer="He catches a train every morning." data-section="write" data-kind="write" data-base="catch" data-person="he">
+  <p class="ex-q"><span class="num">2</span>כתבי משפט ב־Present Simple בחיוב, לפי המילים:</p>
+  <p class="hint">השתמשי במילים לפי הסדר, ושני את הפועל אם צריך. אות גדולה בהתחלה ונקודה בסוף.</p><p class="en-line" dir="ltr"><span class="bank" dir="ltr">He / catch / a train / every morning.</span></p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-write-q2-in">תשובה</label><textarea id="romi-write-q2-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי משפט שלם" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-write-q3" data-answer="We take a picture of the mountain." data-section="write" data-kind="write" data-base="take" data-person="we">
+  <p class="ex-q"><span class="num">3</span>כתבי משפט ב־Present Simple בחיוב, לפי המילים:</p>
+  <p class="hint">השתמשי במילים לפי הסדר, ושני את הפועל אם צריך. אות גדולה בהתחלה ונקודה בסוף.</p><p class="en-line" dir="ltr"><span class="bank" dir="ltr">We / take / a picture / of the mountain.</span></p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-write-q3-in">תשובה</label><textarea id="romi-write-q3-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי משפט שלם" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-write-q4" data-answer="Yoko does her homework after school." data-section="write" data-kind="write" data-base="do" data-person="she">
+  <p class="ex-q"><span class="num">4</span>כתבי משפט ב־Present Simple בחיוב, לפי המילים:</p>
+  <p class="hint">השתמשי במילים לפי הסדר, ושני את הפועל אם צריך. אות גדולה בהתחלה ונקודה בסוף.</p><p class="en-line" dir="ltr"><span class="bank" dir="ltr">Yoko / do / her homework / after school.</span></p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-write-q4-in">תשובה</label><textarea id="romi-write-q4-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי משפט שלם" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-write-q5" data-answer="The snow monkeys live in the mountains." data-section="write" data-kind="write" data-base="live" data-person="they">
+  <p class="ex-q"><span class="num">5</span>כתבי משפט ב־Present Simple בחיוב, לפי המילים:</p>
+  <p class="hint">השתמשי במילים לפי הסדר, ושני את הפועל אם צריך. אות גדולה בהתחלה ונקודה בסוף.</p><p class="en-line" dir="ltr"><span class="bank" dir="ltr">The snow monkeys / live / in the mountains.</span></p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-write-q5-in">תשובה</label><textarea id="romi-write-q5-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי משפט שלם" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-write-q6" data-answer="She studies English in Tokyo." data-section="write" data-kind="write" data-base="study" data-person="she">
+  <p class="ex-q"><span class="num">6</span>כתבי משפט ב־Present Simple בחיוב, לפי המילים:</p>
+  <p class="hint">השתמשי במילים לפי הסדר, ושני את הפועל אם צריך. אות גדולה בהתחלה ונקודה בסוף.</p><p class="en-line" dir="ltr"><span class="bank" dir="ltr">She / study / English / in Tokyo.</span></p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-write-q6-in">תשובה</label><textarea id="romi-write-q6-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי משפט שלם" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<div class="actions-bar"><button type="button" class="btn" data-act="check-section">בדקי את כל התרגילים</button><button type="button" class="btn ghost" data-act="reveal-section">הציגי את כל התשובות</button></div></section>
+<section class="block" id="t8"><h2>8. מבחן קצר — 12 שאלות מעורבות</h2>
+<div class="explain"><p>זה מבחן קצר מכל סוגי התרגילים. עשי בלי עזרה, כמו במבחן, ואחר כך לחצי על «סיימתי — בדקי אותי». תקבלי ציון, ותראי את התשובות הנכונות.</p><p>אפשר לחזור על המבחן כמה פעמים שרוצים.</p></div>
+<article class="ex" id="romi-mock-q1" data-answer="folds" data-section="mock" data-kind="choose" data-base="fold" data-person="he">
+  <p class="ex-q"><span class="num">1</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">He <span class="blank">______</span> a paper crane for Yoko.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="fold">fold</button><button type="button" class="choice" data-act="pick" data-value="folds">folds</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q1-in">תשובה</label><input id="romi-mock-q1-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כתבי או בחרי">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q2" data-answer="returns" data-section="mock" data-kind="fill" data-base="return" data-person="she">
+  <p class="ex-q"><span class="num">2</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">She <span class="blank">______</span> (return) to Japan every year.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q2-in">תשובה</label><input id="romi-mock-q2-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="הפועל בצורתו הנכונה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q3" data-answer="tries" data-section="mock" data-kind="spell" data-base="try" data-person="he">
+  <p class="ex-q"><span class="num">3</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">try  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q3-in">תשובה</label><input id="romi-mock-q3-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="tries">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q4" data-answer="The visitor takes a picture of the mountain." data-section="mock" data-kind="fix" data-base="take" data-person="he">
+  <p class="ex-q"><span class="num">4</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="en-line" dir="ltr">The visitor take a picture of the mountain.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-mock-q4-in">תשובה</label><textarea id="romi-mock-q4-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q5" data-answer="feel" data-section="mock" data-kind="fill" data-base="feel" data-person="I">
+  <p class="ex-q"><span class="num">5</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">I <span class="blank">______</span> (feel) well today.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q5-in">תשובה</label><input id="romi-mock-q5-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="הפועל בצורתו הנכונה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q6" data-answer="arrives" data-section="mock" data-kind="choose" data-base="arrive" data-person="it">
+  <p class="ex-q"><span class="num">6</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">The train <span class="blank">______</span> in Tokyo at night.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="arrives">arrives</button><button type="button" class="choice" data-act="pick" data-value="arrive">arrive</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q6-in">תשובה</label><input id="romi-mock-q6-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כתבי או בחרי">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q7" data-answer="comes" data-section="mock" data-kind="spell" data-base="come" data-person="he">
+  <p class="ex-q"><span class="num">7</span>כתבי את הפועל בצורת he / she / it:</p>
+  <p class="en-line" dir="ltr">come  <span class="arrow">→</span>  <span class="blank">______</span></p>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q7-in">תשובה</label><input id="romi-mock-q7-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="comes">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q8" data-answer="tells" data-section="mock" data-kind="fill" data-base="tell" data-person="he">
+  <p class="ex-q"><span class="num">8</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">Ken <span class="blank">______</span> (tell) a story about the snow monkeys.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q8-in">תשובה</label><input id="romi-mock-q8-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="הפועל בצורתו הנכונה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q9" data-answer="She goes to the famous island." data-section="mock" data-kind="fix" data-base="go" data-person="she">
+  <p class="ex-q"><span class="num">9</span>יש טעות בפועל. תקני את המשפט:</p>
+  <p class="en-line" dir="ltr">She gos to the famous island.</p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-mock-q9-in">תשובה</label><textarea id="romi-mock-q9-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי את המשפט המתוקן" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q10" data-answer="They love Japan." data-section="mock" data-kind="write" data-base="love" data-person="they">
+  <p class="ex-q"><span class="num">10</span>כתבי משפט ב־Present Simple בחיוב, לפי המילים:</p>
+  <p class="en-line" dir="ltr"><span class="bank" dir="ltr">They / love / Japan.</span></p>
+  <div class="row-ans stack">
+    <label class="sr" for="romi-mock-q10-in">תשובה</label><textarea id="romi-mock-q10-in" class="wide" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="כתבי משפט שלם" rows="2"></textarea>
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q11" data-answer="has" data-section="mock" data-kind="choose" data-base="have" data-person="she">
+  <p class="ex-q"><span class="num">11</span>בחרי את הצורה הנכונה של הפועל:</p>
+  <p class="en-line" dir="ltr">Aya <span class="blank">______</span> a comfortable seat on the train.</p><div class="choices" dir="ltr"><button type="button" class="choice" data-act="pick" data-value="have">have</button><button type="button" class="choice" data-act="pick" data-value="has">has</button></div>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q11-in">תשובה</label><input id="romi-mock-q11-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="כתבי או בחרי">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<article class="ex" id="romi-mock-q12" data-answer="sees" data-section="mock" data-kind="fill" data-base="see" data-person="she">
+  <p class="ex-q"><span class="num">12</span>השלימי את הפועל בסוגריים:</p>
+  <p class="en-line" dir="ltr">The nurse <span class="blank">______</span> (see) many visitors.</p>
+  <div class="row-ans">
+    <label class="sr" for="romi-mock-q12-in">תשובה</label><input id="romi-mock-q12-in" type="text" class="" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="הפועל בצורתו הנכונה">
+    <button type="button" class="btn" data-act="check">בדיקה</button>
+    <button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>
+  </div>
+  <div class="feedback" aria-live="polite"></div>
+</article>
+<div class="actions-bar">
+<button type="button" class="btn ok" data-act="submit-mock">סיימתי — בדקי אותי</button>
+<button type="button" class="btn ghost" data-act="retry-mock">נסי שוב את המבחן</button>
+</div>
+<div id="mock-score"><span>הציון שלך במבחן הקצר</span><span class="big" id="mock-score-num"></span><div id="mock-score-msg"></div></div>
+</section>
+
+<footer class="note">הדף עובד בלי אינטרנט. ההתקדמות נשמרת בטלפון הזה ובדפדפן הזה בלבד, תחת הקישור הזה.<br>
+הבדיקה מקבלת אותיות גדולות או קטנות, ורווחים מיותרים. במשפטים גם נקודה בסוף היא רשות.<br>
+בהצלחה, רומי! 💛</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = document.documentElement.getAttribute("data-storage-key") || "english-practice";
+
+  function normalize(s) {
+    if (s == null) return "";
+    s = String(s);
+    s = s.replace(/[\u200e\u200f\u202a-\u202e\u00a0\u200b\u2060]/g, " ");
+    s = s.replace(/[’‘`]/g, "'");
+    s = s.replace(/[“”]/g, '"');
+    s = s.replace(/[‐‑–—]/g, "-");
+    s = s.replace(/\s+/g, " ").trim();
+    s = s.replace(/[.?!,;:]+$/g, "").trim();
+    return s.toLowerCase();
+  }
+
+  function answersMatch(user, official) {
+    var u = normalize(user);
+    if (!u) return false;
+    var opts = String(official).split("|");
+    for (var i = 0; i < opts.length; i++) {
+      if (u === normalize(opts[i])) return true;
+    }
+    return false;
+  }
+
+  function firstAnswer(official) {
+    return String(official).split("|")[0].trim();
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { answers: {}, results: {}, mockSubmitted: false, mockScore: null };
+      var data = JSON.parse(raw);
+      data.answers = data.answers || {};
+      data.results = data.results || {};
+      return data;
+    } catch (e) {
+      return { answers: {}, results: {}, mockSubmitted: false, mockScore: null };
+    }
+  }
+
+  function saveState(state) {
+    try {
+      state.updated = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* private mode / file restrictions */ }
+  }
+
+  var state = loadState();
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function field(ex) {
+    return $("input[type='text'], textarea", ex);
+  }
+
+  function setFeedback(ex, kind, html) {
+    var fb = $(".feedback", ex);
+    if (!fb) return;
+    fb.className = "feedback" + (kind ? " " + kind : "");
+    fb.innerHTML = html || "";
+  }
+
+  function clearChoiceMarks(ex, keepPicked) {
+    $all(".choice", ex).forEach(function (c) {
+      c.classList.remove("ok", "bad");
+      if (!keepPicked) c.classList.remove("picked");
+    });
+  }
+
+  function markChoices(ex, result) {
+    var official = normalize(firstAnswer(ex.getAttribute("data-answer")));
+    var user = normalize(field(ex).value);
+    $all(".choice", ex).forEach(function (c) {
+      c.classList.remove("ok", "bad", "picked");
+      var val = normalize(c.getAttribute("data-value"));
+      if (result === "ok" && val === official) {
+        c.classList.add("ok", "picked");
+      } else if (result === "revealed" && val === official) {
+        c.classList.add("ok");
+      } else if ((result === "bad" || result === "revealed") && user && val === user) {
+        c.classList.add("bad", "picked");
+      } else if (user && val === user) {
+        c.classList.add("picked");
+      }
+    });
+  }
+
+  function restoreChoicePick(ex) {
+    var user = normalize(field(ex).value);
+    $all(".choice", ex).forEach(function (c) {
+      c.classList.remove("picked");
+      if (user && normalize(c.getAttribute("data-value")) === user) {
+        c.classList.add("picked");
+      }
+    });
+  }
+
+  function checkOne(ex, opts) {
+    opts = opts || {};
+    var input = field(ex);
+    var official = ex.getAttribute("data-answer");
+    var user = input.value;
+    state.answers[ex.id] = user;
+    if (!normalize(user)) {
+      input.className = input.classList.contains("wide") ? "wide" : "";
+      if (input.tagName === "TEXTAREA") input.className = "wide";
+      clearChoiceMarks(ex);
+      if (opts.reveal) {
+        setFeedback(ex, "ok", "התשובה: <span class='ans en-ans'>" + firstAnswer(official) + "</span>");
+        markChoices(ex, "revealed");
+        state.results[ex.id] = "revealed";
+        saveState(state);
+        updateStats();
+        return "revealed";
+      }
+      setFeedback(ex, "", "");
+      delete state.results[ex.id];
+      saveState(state);
+      updateStats();
+      return "empty";
+    }
+    if (answersMatch(user, official)) {
+      input.className = (input.classList.contains("wide") || input.tagName === "TEXTAREA" ? "wide " : "") + "ok";
+      setFeedback(ex, "ok", opts.silentOk ? "נכון!" : "נכון! כל הכבוד 🌟");
+      state.results[ex.id] = "ok";
+      markChoices(ex, "ok");
+      saveState(state);
+      updateStats();
+      return "ok";
+    }
+    input.className = (input.classList.contains("wide") || input.tagName === "TEXTAREA" ? "wide " : "") + "bad";
+    if (opts.reveal) {
+      setFeedback(ex, "bad", "התשובה הנכונה: <span class='ans en-ans'>" + firstAnswer(official) + "</span>");
+      state.results[ex.id] = "revealed";
+      markChoices(ex, "revealed");
+    } else {
+      setFeedback(ex, "bad", "עוד לא... נסי שוב, או לחצי על «הצג תשובה».");
+      state.results[ex.id] = "bad";
+      markChoices(ex, "bad");
+    }
+    saveState(state);
+    updateStats();
+    return state.results[ex.id];
+  }
+
+  function updateStats() {
+    var all = $all(".ex[data-answer]");
+    var practice = all.filter(function (ex) { return ex.getAttribute("data-section") !== "mock"; });
+    var done = 0, correct = 0;
+    practice.forEach(function (ex) {
+      var r = state.results[ex.id];
+      if (r === "ok") { done++; correct++; }
+      else if (r === "revealed" || r === "bad") { done++; }
+    });
+    var elDone = $("#stat-done");
+    var elOk = $("#stat-ok");
+    var elTotal = $("#stat-total");
+    if (elDone) elDone.textContent = done;
+    if (elOk) elOk.textContent = correct;
+    if (elTotal) elTotal.textContent = practice.length;
+    var mockBox = $("#mock-score");
+    if (mockBox && state.mockSubmitted && state.mockScore) {
+      mockBox.classList.add("show");
+      var s = state.mockScore;
+      $("#mock-score-num").textContent = s.correct + " מתוך " + s.total;
+      $("#mock-score-msg").textContent = s.msg;
+    }
+  }
+
+  function restore() {
+    $all(".ex[data-answer]").forEach(function (ex) {
+      var input = field(ex);
+      if (state.answers[ex.id] != null) input.value = state.answers[ex.id];
+      restoreChoicePick(ex);
+      var r = state.results[ex.id];
+      if (r === "ok") {
+        if (ex.getAttribute("data-section") === "mock" && !state.mockSubmitted) {
+          input.className = input.tagName === "TEXTAREA" || input.classList.contains("wide") ? "wide" : "";
+          setFeedback(ex, "", "");
+          restoreChoicePick(ex);
+        } else {
+          input.className = (input.tagName === "TEXTAREA" || input.classList.contains("wide") ? "wide " : "") + "ok";
+          setFeedback(ex, "ok", "נכון!");
+          markChoices(ex, "ok");
+        }
+      } else if (r === "revealed") {
+        setFeedback(ex, "ok", "התשובה: <span class='ans en-ans'>" + firstAnswer(ex.getAttribute("data-answer")) + "</span>");
+        markChoices(ex, "revealed");
+      } else if (r === "bad" && ex.getAttribute("data-section") !== "mock") {
+        input.className = (input.tagName === "TEXTAREA" || input.classList.contains("wide") ? "wide " : "") + "bad";
+        markChoices(ex, "bad");
+      }
+    });
+    updateStats();
+  }
+
+  function mockMessage(c, t) {
+    var p = c / t;
+    if (p === 1) return "מושלם! כל התשובות נכונות 🎉";
+    if (p >= 0.85) return "מעולה! כמעט מושלם, עוד קצת תרגול וזה בכיס.";
+    if (p >= 0.7) return "יפה מאוד! כדאי לחזור על השאלות שטעית בהן.";
+    if (p >= 0.5) return "התחלה טובה. עברי על ההסברים בנושאים שבהם טעית.";
+    return "לא נורא — זה תרגול. עברי לנושא חלש, תרגלי, וחזרי על המבחן.";
+  }
+
+  function resetField(item) {
+    var input = field(item);
+    input.value = "";
+    input.className = input.tagName === "TEXTAREA" || input.classList.contains("wide") ? "wide" : "";
+    setFeedback(item, "", "");
+    clearChoiceMarks(item);
+    delete state.answers[item.id];
+    delete state.results[item.id];
+  }
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("[data-act]");
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    var ex = ev.target.closest(".ex");
+
+    if (act === "pick" && ex) {
+      var val = btn.getAttribute("data-value");
+      var input = field(ex);
+      input.value = val;
+      $all(".choice", ex).forEach(function (c) { c.classList.remove("picked", "ok", "bad"); });
+      btn.classList.add("picked");
+      input.className = input.classList.contains("wide") || input.tagName === "TEXTAREA" ? "wide" : "";
+      setFeedback(ex, "", "");
+      state.answers[ex.id] = val;
+      delete state.results[ex.id];
+      saveState(state);
+      updateStats();
+    }
+    if (act === "check" && ex) checkOne(ex);
+    if (act === "reveal" && ex) checkOne(ex, { reveal: true });
+    if (act === "check-section") {
+      var sec = btn.closest("section.block");
+      $all(".ex[data-answer]", sec).forEach(function (item) {
+        if (item.getAttribute("data-section") === "mock") return;
+        checkOne(item, { silentOk: true });
+      });
+    }
+    if (act === "reveal-section") {
+      var sec2 = btn.closest("section.block");
+      $all(".ex[data-answer]", sec2).forEach(function (item) {
+        if (item.getAttribute("data-section") === "mock") return;
+        checkOne(item, { reveal: true });
+      });
+    }
+    if (act === "submit-mock") {
+      var items = $all('.ex[data-section="mock"]');
+      var correct = 0;
+      items.forEach(function (item) {
+        var res = checkOne(item, { reveal: true, silentOk: true });
+        if (res === "ok") correct++;
+      });
+      state.mockSubmitted = true;
+      state.mockScore = {
+        correct: correct,
+        total: items.length,
+        msg: mockMessage(correct, items.length)
+      };
+      saveState(state);
+      updateStats();
+      var box = $("#mock-score");
+      box.classList.add("show");
+      $("#mock-score-num").textContent = correct + " מתוך " + items.length;
+      $("#mock-score-msg").textContent = state.mockScore.msg;
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (act === "retry-mock") {
+      $all('.ex[data-section="mock"]').forEach(resetField);
+      state.mockSubmitted = false;
+      state.mockScore = null;
+      saveState(state);
+      var box2 = $("#mock-score");
+      box2.classList.remove("show");
+      updateStats();
+    }
+    if (act === "reset-all") {
+      if (!confirm("למחוק את כל ההתקדמות בדף הזה?")) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      state = { answers: {}, results: {}, mockSubmitted: false, mockScore: null };
+      $all(".ex[data-answer]").forEach(function (item) {
+        var input = field(item);
+        input.value = "";
+        input.className = input.tagName === "TEXTAREA" || input.classList.contains("wide") ? "wide" : "";
+        setFeedback(item, "", "");
+        clearChoiceMarks(item);
+      });
+      var box3 = $("#mock-score");
+      if (box3) box3.classList.remove("show");
+      updateStats();
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" || ev.shiftKey) return;
+    var input = ev.target.closest(".ex input[type='text'], .ex textarea");
+    if (!input) return;
+    if (input.tagName === "TEXTAREA") return;
+    ev.preventDefault();
+    checkOne(input.closest(".ex"));
+  });
+
+  document.addEventListener("input", function (ev) {
+    var input = ev.target.closest(".ex input[type='text'], .ex textarea");
+    if (!input) return;
+    var ex = input.closest(".ex");
+    state.answers[ex.id] = input.value;
+    if (/\bok\b|\bbad\b/.test(input.className)) {
+      input.className = input.tagName === "TEXTAREA" || input.classList.contains("wide") ? "wide" : "";
+      setFeedback(ex, "", "");
+      delete state.results[ex.id];
+    }
+    restoreChoicePick(ex);
+    $all(".choice", ex).forEach(function (c) { c.classList.remove("ok", "bad"); });
+    saveState(state);
+  });
+
+  restore();
+
+  window.__englishPractice = {
+    normalize: normalize,
+    answersMatch: answersMatch,
+    firstAnswer: firstAnswer
+  };
+})();
+
+</script>
+</body>
+</html>
