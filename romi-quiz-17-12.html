@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-storage-key="kodkod-romi-quiz-17-12">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a9d8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+<title>בוחן חשבון 17.12 · תרגול לרומי</title>
+<style>:root { --accent: #2a9d8f; --accent-2: #4cc9f0; }
+:root {
+  --ink: #2b3350;
+  --muted: #5c6585;
+  --paper: #fffaf3;
+  --card: #ffffff;
+  --coral: #ff6b6b;
+  --gold: #f4a261;
+  --teal: #2a9d8f;
+  --indigo: #3d4e8a;
+  --sky: #7eb8da;
+  --ok: #2a9d8f;
+  --bad: #e76f51;
+  --ok-bg: #d8f3ee;
+  --bad-bg: #ffe1d8;
+  --shadow: 0 12px 30px rgba(43, 51, 80, 0.12);
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Segoe UI", "Arial Hebrew", "David", "Tahoma", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #ffe3d3 0%, transparent 55%),
+    radial-gradient(900px 500px at 110% 0%, #d7f3ee 0%, transparent 50%),
+    linear-gradient(180deg, #fff6eb 0%, #f3f0ff 100%);
+  min-height: 100vh;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 16px 14px 80px; }
+header.hero {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 20px 18px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+header.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 10px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--teal));
+}
+h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.3; }
+.sub { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; }
+.tip {
+  background: #fff3cd;
+  border: 2px solid #f4c56d;
+  color: #5a430e;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.stat {
+  background: #f6f3ff;
+  border-radius: 14px;
+  padding: 8px 12px;
+  min-width: 86px;
+  text-align: center;
+  flex: 1;
+}
+.stat b { display: block; font-size: 1.25rem; color: var(--accent); }
+.stat span { font-size: 0.75rem; color: var(--muted); }
+nav.toc {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255,250,243,0.92);
+  backdrop-filter: blur(8px);
+  margin: 0 -14px 16px;
+  padding: 8px 14px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+nav.toc a, .btn, button {
+  font: inherit;
+  cursor: pointer;
+}
+nav.toc a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid #e4e7f2;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(43,51,80,0.06);
+}
+nav.toc a:hover, nav.toc a:focus { border-color: var(--accent); color: var(--accent); }
+section.block {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 16px 22px;
+  margin-bottom: 16px;
+}
+section.block h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  color: var(--accent);
+}
+.explain, .example, .ex {
+  margin: 12px 0;
+}
+.explain p { margin: 0 0 8px; }
+.explain ol, .explain ul { margin: 6px 0 10px; padding-right: 22px; }
+.explain li { margin: 4px 0; }
+.example {
+  background: #f4f8ff;
+  border: 2px solid #d5e2f7;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.example h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--indigo);
+}
+.work {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+.work .ltr, .arith {
+  direction: ltr;
+  text-align: left;
+  font-family: "Consolas", "Courier New", "Segoe UI", monospace;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  white-space: pre;
+  margin: 0;
+}
+.f {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  font-weight: 800;
+  line-height: 1;
+}
+.f .n, .f .d { padding: 1px 0.28em; line-height: 1.15; }
+.f .n { border-bottom: 2.5px solid currentColor; }
+.mixed { white-space: nowrap; }
+.geo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 12px 0;
+}
+.geo-card {
+  text-align: center;
+  background: #f7fbff;
+  border: 2px solid #dce7f5;
+  border-radius: 16px;
+  padding: 8px 10px 10px;
+  min-width: 140px;
+  flex: 1 1 140px;
+  max-width: 240px;
+}
+.geo-card figcaption {
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+svg.geo { width: 100%; height: auto; max-width: 200px; display: block; margin: 0 auto; }
+table.counts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 10px 0 4px;
+}
+table.counts th, table.counts td {
+  border: 1px solid #d9deee;
+  padding: 8px 6px;
+  text-align: center;
+}
+table.counts th { background: #eef1f8; }
+table.counts caption {
+  caption-side: bottom;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-top: 6px;
+  text-align: right;
+}
+.formula {
+  background: #eefaf6;
+  border: 2px dashed var(--teal);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 0.98rem;
+}
+.ex {
+  border-top: 1px dashed #e0e4f0;
+  padding-top: 14px;
+}
+.ex-q {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.ex-q .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  margin-left: 8px;
+  vertical-align: 2px;
+}
+.row-ans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.row-ans input[type="text"] {
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.15rem;
+  width: min(220px, 62vw);
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 3px solid #d9deee;
+  border-radius: 14px;
+  text-align: center;
+  direction: ltr;
+  background: #fff;
+}
+.row-ans input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(61, 78, 138, 0.28);
+}
+.row-ans input.ok { border-color: var(--ok); background: var(--ok-bg); }
+.row-ans input.bad { border-color: var(--bad); background: var(--bad-bg); }
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 16px;
+  font-weight: 800;
+  min-height: 48px;
+  background: var(--accent);
+  color: #fff;
+}
+.btn.ghost { background: #eceff7; color: var(--ink); }
+.btn.gold { background: var(--gold); color: #4a2c0a; }
+.btn.ok { background: var(--ok); }
+.btn:active { transform: scale(0.98); }
+.feedback {
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.feedback.ok { color: #1b6b5a; }
+.feedback.bad { color: #9b2f16; }
+.feedback .ans { direction: ltr; unicode-bidi: isolate; font-weight: 800; }
+.actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+footer.note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 8px 8px 24px;
+}
+#mock-score {
+  display: none;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #f6f3ff;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+#mock-score.show { display: block; }
+#mock-score .big { font-size: 2rem; color: var(--accent); display: block; margin: 6px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 420px) {
+  h1 { font-size: 1.45rem; }
+  .ex-q { font-size: 1.12rem; }
+  .row-ans input[type="text"] { width: 100%; }
+  .row-ans { flex-direction: column; align-items: stretch; }
+}
+@media print {
+  nav.toc { position: static; }
+  .btn, .actions-bar { display: none; }
+  section.block { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+
+
+.math {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-weight: 800;
+}
+.math-inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+.math-block {
+  display: block;
+  text-align: center;
+  font-size: 1.2em;
+  margin: 8px 0 10px;
+  padding: 6px 8px;
+  letter-spacing: 0.01em;
+}
+.ex-q .math-block { font-size: 1.28em; margin-top: 10px; }
+.example h3 .math-block { font-size: 1.05em; font-weight: 800; }
+.geo-card { overflow: visible; }
+
+/* ---- quiz-17-12 additions ---- */
+body { padding-bottom: env(safe-area-inset-bottom); }
+body.kp-open { padding-bottom: 290px; }
+.topics {
+  background: #f4f8ff; border: 2px solid #d5e2f7; border-radius: 16px;
+  padding: 10px 14px; margin: 12px 0 4px; font-size: 0.98rem;
+}
+.topics h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--indigo); }
+.topics ol { margin: 4px 0 2px; padding-right: 22px; }
+.topics li { margin: 3px 0; }
+.today {
+  background: #e9fbf4; border: 2px solid #8fd8c3; border-radius: 16px;
+  padding: 10px 14px; margin-top: 10px; font-weight: 700;
+}
+.bar { height: 14px; background: #e8ebf5; border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; transition: width .35s ease; }
+.barlabel { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+nav.toc a.done { border-color: var(--ok); }
+nav.toc a.done:after { content: " ✓"; color: var(--ok); }
+nav.toc a.now { background: var(--accent); color: #fff; border-color: var(--accent); }
+.daytag { display: inline-block; background: #fff3cd; border: 2px solid #f4c56d; color: #5a430e; border-radius: 99px; padding: 2px 12px; font-size: 0.85rem; font-weight: 800; margin-bottom: 6px; }
+.daytag.now { background: var(--accent); border-color: var(--accent); color: #fff; }
+.focus { background: #fff3cd; border: 2px solid #f4c56d; color: #5a430e; border-radius: 14px; padding: 8px 12px; font-size: 0.92rem; margin: 8px 0; }
+details.remind { margin: 8px 0 12px; }
+details.remind > summary { cursor: pointer; font-weight: 800; color: var(--indigo); padding: 8px 0; min-height: 44px; }
+details.explainbox { margin-top: 8px; }
+details.explainbox > summary { cursor: pointer; font-weight: 800; color: #9b2f16; min-height: 40px; padding: 6px 0; }
+.secmeta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; color: var(--muted); margin: 4px 0 10px; }
+.secmeta b { color: var(--ink); }
+.step { margin: 6px 0; }
+.step .why { color: var(--muted); font-size: 0.88rem; font-weight: 600; }
+.wptext { font-weight: 700; font-size: 1.12rem; line-height: 1.9; display: block; }
+.unit { color: var(--muted); font-size: 0.9rem; font-weight: 700; margin: 6px 2px 0; }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.btnrow .btn { flex: 1 1 120px; font-size: 1.05rem; min-height: 54px; }
+.btn[hidden] { display: none; }
+.btn.big { min-height: 60px; font-size: 1.15rem; }
+.feedback .note { display: block; margin-top: 4px; font-weight: 600; }
+.feedback.ok { background: var(--ok-bg); border-radius: 14px; padding: 8px 12px; }
+.feedback.bad { background: var(--bad-bg); border-radius: 14px; padding: 8px 12px; }
+.feedback.info { background: #fff3cd; color: #5a430e; border-radius: 14px; padding: 8px 12px; }
+.feedback:empty { display: none; }
+.ex.mockq { padding-top: 12px; }
+.mockq .verdict { font-weight: 800; margin-top: 6px; }
+.mockq.res-ok { background: #f2fbf8; border-radius: 14px; padding-right: 8px; padding-left: 8px; }
+.mockq.res-bad { background: #fff4f0; border-radius: 14px; padding-right: 8px; padding-left: 8px; }
+#mock-score.show { display: block; }
+.badge-done { display: inline-block; background: var(--ok); color: #fff; border-radius: 99px; padding: 1px 10px; font-size: 0.8rem; margin-right: 6px; vertical-align: middle; }
+.row-ans input[type="text"] { font-size: 1.4rem; }
+.mini { font-size: 0.85rem; color: var(--muted); }
+.mini button { background: none; border: 0; color: var(--accent); font: inherit; font-weight: 800; text-decoration: underline; padding: 8px 4px; min-height: 40px; cursor: pointer; }
+#kp {
+  display: none; position: fixed; right: 0; left: 0; bottom: 0; z-index: 50;
+  background: #eceff7; border-top: 2px solid #cfd5ea; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -6px 20px rgba(43,51,80,0.15); direction: ltr;
+}
+#kp.show { display: block; }
+#kp .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-width: 460px; margin: 0 auto; }
+#kp button {
+  font: inherit; font-size: 1.45rem; font-weight: 800; min-height: 54px; border: 0; border-radius: 12px;
+  background: #fff; color: var(--ink); box-shadow: 0 2px 0 #c9cfe6; touch-action: manipulation; padding: 0;
+}
+#kp button:active { transform: translateY(1px); background: #e8ecfa; }
+#kp button.fn { background: #dfe4f5; font-size: 1.05rem; }
+#kp button.go { background: var(--accent); color: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+#kp .top { display: flex; justify-content: space-between; max-width: 460px; margin: 0 auto 6px; font-size: 0.85rem; color: var(--muted); direction: rtl; }
+#kp .top button { min-height: 32px; font-size: 0.85rem; width: auto; padding: 0 12px; box-shadow: none; background: transparent; text-decoration: underline; }
+.math-block { white-space: normal; }
+.math-block .f { font-size: 1em; }
+
+.badge-done[hidden] { display: none; }
+.step .why { display: block; margin-top: 2px; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>שלום רומי! 🧮</h1>
+<p class="sub">תרגול לקראת הבוחן הקצר במתמטיקה · יום חמישי 17.12.2026<br>הנושאים של המורות שרון ונוי</p>
+<div class="topics">
+<h2>הנושאים לבוחן, כפי שכתבו המורות:</h2>
+<ol>
+<li>כפל וחילוק של מספרים עשרוניים ב־10, 100 ו־1,000</li>
+<li>כפל שברים: שלם בשבר, מעורב בשבר ושבר בשבר</li>
+<li>שאלות מילוליות וסדר פעולות חשבון</li>
+</ol>
+</div>
+<p class="tip">עברי נושא־נושא לפי הימים, ואחרי זה עשי מבחן דמה. הדגש אצלך: <b>חילוק ב־2</b> (חימום קצר כל יום) ו<b>כפל שברים</b>. כתבי את התשובה (שבר 3/4, מספר מעורב 1 1/2 או מספר עשרוני) ולחצי «בדיקה». ההתקדמות נשמרת בטלפון. אפשר גם לתרגל שוב ושוב, כל שאלה נבנית מחדש.</p>
+<div class="today" id="today"></div>
+<div class="bar"><i id="total-bar"></i></div>
+<div class="barlabel" id="total-label"></div>
+<div class="stats">
+<div class="stat"><b id="stat-solved">0</b><span>תרגילים שפתרת</span></div>
+<div class="stat"><b id="stat-acc">–</b><span>נכון בניסיון ראשון</span></div>
+<div class="stat"><b id="stat-mock">–</b><span>מבחן דמה, שיא</span></div>
+</div>
+<div class="actions-bar">
+<button type="button" class="btn ghost" data-act="toggle-kb" id="kb-toggle"></button>
+<button type="button" class="btn ghost" data-act="reset-all">איפוס התקדמות</button>
+</div>
+</header>
+<nav class="toc" id="toc" aria-label="נושאים"></nav>
+<main id="app"></main>
+<footer class="note">ההתקדמות נשמרת בטלפון הזה בלבד · הדף עובד גם בלי אינטרנט אחרי שנטען · בהצלחה! 💪</footer>
+</div>
+<div id="kp" aria-label="מקלדת מספרים"></div>
+<script>window.CONFIG = {"id": "romi", "name": "רומי", "storageKey": "kodkod-romi-quiz-17-12", "sections": [{"id": "warm", "gen": "div2", "intro": "div2", "title": "חימום: חילוק ב־2", "nav": "חימום: חילוק ב־2", "dayLabel": "חימום יומי · 5 דקות", "date": "", "minutes": 5, "goal": 10, "focus": "חילוק ב־2 זה למצוא חצי. אם המספר גדול, מפרקים אותו לחלקים קטנים. תרגול קצר כל יום."}, {"id": "dec", "gen": "dec", "title": "כפל וחילוק עשרוניים ב־10, 100 ו־1,000", "nav": "1. עשרוניים", "dayLabel": "חמישי 10.12", "date": "2026-12-10", "minutes": 25, "goal": 10, "focus": ""}, {"id": "whole", "gen": "whole", "title": "כפל שלם בשבר", "nav": "2. שלם × שבר", "dayLabel": "שישי 11.12", "date": "2026-12-11", "minutes": 15, "goal": 15}, {"id": "ff", "gen": "ff", "title": "כפל שבר בשבר", "nav": "3. שבר × שבר", "dayLabel": "שבת 12.12", "date": "2026-12-12", "minutes": 20, "goal": 15}, {"id": "mixed", "gen": "mixed", "title": "כפל מספר מעורב בשבר", "nav": "4. מעורב × שבר", "dayLabel": "ראשון 13.12", "date": "2026-12-13", "minutes": 20, "goal": 15}, {"id": "ow", "gen": "orderword", "title": "סדר פעולות ושאלות מילוליות", "nav": "5. סדר פעולות ושאלות מילוליות", "dayLabel": "שני 14.12", "date": "2026-12-14", "minutes": 25, "goal": 12}, {"id": "mix", "gen": "mix", "title": "תרגול מעורב", "nav": "6. תרגול מעורב", "dayLabel": "שלישי 15.12", "date": "2026-12-15", "minutes": 25, "goal": 15}, {"id": "mock", "gen": "mock", "title": "מבחן דמה (15 שאלות)", "nav": "7. מבחן דמה", "dayLabel": "רביעי 16.12", "date": "2026-12-16", "minutes": 30, "goal": 1}], "level": "easy", "wordBias": "frac", "mix": {"div2": 10, "dec": 12, "whole": 18, "ff": 18, "mixed": 18, "order": 12, "word": 12}, "mock": {"comp": {"div2": 2, "dec": 3, "whole": 2, "ff": 2, "mixed": 2, "order": 2, "word": 2}}, "warmup": true, "quizDate": "2026-12-17", "mockIntro": "15 שאלות מעורבות מכל הנושאים, כמו בבוחן. עני על הכול ורק בסוף לחצי «סיימתי, בדיקה». אחרי הבדיקה יופיעו הסברים לכל שאלה שטעית בה. אפשר לעשות מבחן דמה חדש כמה פעמים שרוצים."};</script>
+<script>
+(function (root) {
+  "use strict";
+  var DIV = ":";
+  var BOX = "▢";
+
+  // ---------- exact arithmetic ----------
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+  function Fr(n, d) {
+    if (d === undefined) d = 1;
+    if (d === 0) throw new Error("den0");
+    if (d < 0) { n = -n; d = -d; }
+    var g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+  var F = {
+    add: function (a, b) { return Fr(a.n * b.d + b.n * a.d, a.d * b.d); },
+    sub: function (a, b) { return Fr(a.n * b.d - b.n * a.d, a.d * b.d); },
+    mul: function (a, b) { return Fr(a.n * b.n, a.d * b.d); },
+    div: function (a, b) { return Fr(a.n * b.d, a.d * b.n); },
+    eq: function (a, b) { return !!a && !!b && a.n === b.n && a.d === b.d; },
+    isInt: function (a) { return a.d === 1; },
+    num: function (a) { return a.n / a.d; }
+  };
+
+  // decimal string  "4.37" -> exact fraction (string handling only)
+  function strToFr(s) {
+    var m = /^(\d+)(?:\.(\d+))?$/.exec(s);
+    if (!m) throw new Error("bad number " + s);
+    var f = m[2] || "";
+    return Fr(parseInt(m[1] + f, 10), Math.pow(10, f.length));
+  }
+  // fraction -> decimal string, or null if not terminating
+  function frToDec(f) {
+    if (f.n < 0) { var r = frToDec(Fr(-f.n, f.d)); return r === null ? null : "-" + r; }
+    var k = -1;
+    for (var i = 0; i <= 9; i++) { if (Math.pow(10, i) % f.d === 0) { k = i; break; } }
+    if (k < 0) return null;
+    var m = String(f.n * (Math.pow(10, k) / f.d));
+    if (k === 0) return m;
+    while (m.length <= k) m = "0" + m;
+    var s = m.slice(0, m.length - k) + "." + m.slice(m.length - k);
+    s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s;
+  }
+  // move decimal point k places (k>0 right, k<0 left), pure string handling
+  function shiftPoint(str, k) {
+    var parts = str.split(".");
+    var ip = parts[0], fp = parts[1] || "";
+    var digits = ip + fp;
+    var pos = ip.length + k;
+    var res;
+    if (pos <= 0) res = "0." + new Array(-pos + 1).join("0") + digits;
+    else if (pos >= digits.length) res = digits + new Array(pos - digits.length + 1).join("0");
+    else res = digits.slice(0, pos) + "." + digits.slice(pos);
+    var p = res.split(".");
+    var a = p[0].replace(/^0+/, "") || "0";
+    var b = (p[1] || "").replace(/0+$/, "");
+    return b ? a + "." + b : a;
+  }
+  function commas(s) {
+    var p = String(s).split(".");
+    var a = p[0];
+    if (a.length > 3) a = a.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return p[1] !== undefined ? a + "." + p[1] : a;
+  }
+
+  // ---------- HTML helpers ----------
+  function fracH(n, d) { return '<span class="f"><span class="n">' + n + '</span><span class="d">' + d + '</span></span>'; }
+  function mixedH(w, n, d) { return '<span class="mixed">' + w + fracH(n, d) + '</span>'; }
+  function frH(f) {
+    if (f.d === 1) return commas(f.n);
+    if (f.n > f.d) return mixedH(Math.floor(f.n / f.d), f.n % f.d, f.d);
+    return fracH(f.n, f.d);
+  }
+  function impH(f) { return f.d === 1 ? String(f.n) : fracH(f.n, f.d); }
+  function M(inner) { return '<span class="math">' + inner + '</span>'; }
+  function MB(inner) { return '<span class="math math-block" dir="ltr">' + inner + '</span>'; }
+  function line(inner, note) { return '<div class="step"><span class="math" dir="ltr">' + inner + '</span>' + (note ? ' <span class="why">' + note + '</span>' : '') + '</div>'; }
+  function frText(f) {
+    if (f.d === 1) return String(f.n);
+    if (f.n > f.d) return Math.floor(f.n / f.d) + " " + (f.n % f.d) + "/" + f.d;
+    return f.n + "/" + f.d;
+  }
+
+  // ---------- RNG helpers ----------
+  function mulberry(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function ri(rng, a, b) { return a + Math.floor(rng() * (b - a + 1)); }
+  function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+  function chance(rng, p) { return rng() < p; }
+  function shuffle(rng, arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  // ---------- answer parsing / checking ----------
+  var VULGAR = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4", "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6", "⅚": "5/6", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8" };
+  function parseAnswer(raw) {
+    var out = [];
+    if (raw == null) return out;
+    var s = String(raw).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0]/g, " ");
+    Object.keys(VULGAR).forEach(function (k) { s = s.split(k).join(" " + VULGAR[k] + " "); });
+    s = s.replace(/[\u2212\u2013\u2014]/g, "-").replace(/\s+/g, " ").trim();
+    if (!s) return out;
+    var m;
+    if ((m = /^(\d+) (\d+) ?\/ ?(\d+)$/.exec(s)) || (m = /^(\d+) (\d+)\/(\d+)$/.exec(s))) {
+      var w = +m[1], n = +m[2], d = +m[3];
+      if (d > 0) out.push({ fr: Fr(w * d + n, d), form: "mixed", proper: n < d, raw: { n: n, d: d } });
+      return out;
+    }
+    if ((m = /^(\d+) ?\/ ?(\d+)$/.exec(s))) {
+      var n2 = +m[1], d2 = +m[2];
+      if (d2 > 0) out.push({ fr: Fr(n2, d2), form: "frac", raw: { n: n2, d: d2 } });
+      return out;
+    }
+    if (/^\d+$/.test(s)) { out.push({ fr: Fr(parseInt(s, 10), 1), form: "int" }); return out; }
+    if (/^\d*[.,]\d+$/.test(s) || /^\d+[.,]$/.test(s)) {
+      var a = s.replace(",", ".");
+      if (a.charAt(0) === ".") a = "0" + a;
+      if (a.charAt(a.length - 1) === ".") a = a.slice(0, -1);
+      out.push({ fr: strToFr(a), form: /\./.test(a) ? "dec" : "int" });
+    }
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
+      out.push({ fr: strToFr(s.replace(/,/g, "")), form: /\./.test(s) ? "dec" : "int" });
+    }
+    return out;
+  }
+
+  var HINT_FORMS = "אפשר לכתוב שבר (3/4), מספר מעורב (1 1/2) או מספר עשרוני (0.75).";
+  // q: {answer:{n,d}, fmt:"int"|"dec"|"frac", traps:[{fr,msg}]}
+  function checkAnswer(q, raw) {
+    if (raw == null || !String(raw).trim()) return { status: "empty", msg: "כתבי תשובה ואז לחצי «בדיקה»." };
+    var cands = parseAnswer(raw);
+    if (!cands.length) return { status: "invalid", msg: "לא הצלחתי להבין את מה שכתבת. " + HINT_FORMS };
+    var i, c;
+    for (i = 0; i < cands.length; i++) {
+      c = cands[i];
+      if (!F.eq(c.fr, q.answer)) continue;
+      if (c.form === "mixed" && !c.proper) {
+        return { status: "wrong", msg: "בכתיב של מספר מעורב השבר צריך להיות קטן מ־1. נסי לכתוב אותו שוב." };
+      }
+      var A = q.answer;
+      if (c.form === "frac") {
+        var g = gcd(c.raw.n, c.raw.d);
+        if (g > 1) {
+          return { status: "ok-note", msg: "נכון, אבל אפשר לצמצם: " + M(impH(Fr(c.raw.n, c.raw.d)) ) + (A.d === 1 ? "" : "") };
+        }
+        if (A.n > A.d && A.d !== 1) {
+          return { status: "ok-note", msg: "נכון! אפשר גם להפוך למספר מעורב: " + M(frH(A)) };
+        }
+        if (A.d === 1) return { status: "ok", msg: "" };
+        return { status: "ok", msg: "" };
+      }
+      if (c.form === "dec" && q.fmt === "frac" && A.d !== 1) {
+        return { status: "ok-note", msg: "נכון! (כמספר עשרוני). כשבר זה: " + M(frH(A)) };
+      }
+      if (c.form === "mixed" && q.fmt === "dec" && A.d !== 1) {
+        return { status: "ok-note", msg: "נכון! (כמספר מעורב). כמספר עשרוני זה: " + M(frToDec(A) || frText(A)) };
+      }
+      return { status: "ok", msg: "" };
+    }
+    // wrong: look for typical mistakes
+    var traps = q.traps || [];
+    for (i = 0; i < cands.length; i++) {
+      for (var j = 0; j < traps.length; j++) {
+        if (F.eq(cands[i].fr, traps[j].fr)) return { status: "wrong", msg: traps[j].msg };
+      }
+    }
+    return { status: "wrong", msg: "" };
+  }
+
+  // ---------- 1. decimals x / : by 10, 100, 1000 ----------
+  var FACT = { 1: "10", 2: "100", 3: "1000" };
+  function randDec(rng, level) {
+    var t = ri(rng, 1, level === "hard" ? 7 : 5), s;
+    switch (t) {
+      case 1: s = ri(rng, 1, 9) + "." + ri(rng, 1, 9); break;                           // 4.3
+      case 2: s = ri(rng, 1, 99) + "." + ri(rng, 1, 9) + ri(rng, 1, 9); break;        // 37.46
+      case 3: s = "0." + ri(rng, 1, 9) + (chance(rng, 0.5) ? ri(rng, 1, 9) : ""); break; // 0.65
+      case 4: s = String(ri(rng, 2, 999)); break;                                       // 45
+      case 5: s = ri(rng, 1, 99) + "." + ri(rng, 1, 9); break;                          // 12.5
+      case 6: s = "0.0" + ri(rng, 1, 9) + (chance(rng, 0.4) ? ri(rng, 1, 9) : ""); break; // 0.052
+      default: s = ri(rng, 1, 9) + "." + ri(rng, 1, 9) + ri(rng, 1, 9) + ri(rng, 1, 9); // 3.482
+    }
+    return s;
+  }
+  function randDecForDiv(rng, level) {
+    var t = ri(rng, 1, level === "hard" ? 6 : 4), s;
+    switch (t) {
+      case 1: s = String(ri(rng, 2, 99)); break;                                        // 45
+      case 2: s = ri(rng, 1, 99) + "." + ri(rng, 1, 9); break;                          // 36.4
+      case 3: s = String(ri(rng, 2, 9) * 100 + ri(rng, 0, 9) * 10 + ri(rng, 1, 9)); break; // 347
+      case 4: s = String(ri(rng, 1, 99) * 100); break;                                  // 3500
+      case 5: s = "0." + ri(rng, 1, 9); break;                                          // 0.4
+      default: s = ri(rng, 1, 9) + "." + ri(rng, 1, 9) + ri(rng, 1, 9);                 // 2.35
+    }
+    return s;
+  }
+  function placeWord(k) { return k === 1 ? "מקום אחד" : k === 2 ? "2 מקומות" : "3 מקומות"; }
+  function shiftExplain(a, k, mul, r) {
+    var f = FACT[k];
+    var s = "";
+    var padded;
+    var digits = a.replace(".", "").length, ipl = a.split(".")[0].length;
+    if (mul) {
+      var fl = (a.split(".")[1] || "").length;
+      padded = k > fl;
+      s += '<div class="step">כופלים ב־' + f + ': מזיזים את הנקודה העשרונית ' + placeWord(k) + ' <b>ימינה</b>' + (padded ? " (ומשלימים אפסים)" : "") + '.</div>';
+    } else {
+      padded = k >= ipl;
+      s += '<div class="step">מחלקים ב־' + f + ': מזיזים את הנקודה העשרונית ' + placeWord(k) + ' <b>שמאלה</b>' + (padded ? " (ומשלימים אפסים משמאל)" : "") + '.</div>';
+    }
+    if (a.indexOf(".") < 0) s += '<div class="step">במספר שלם הנקודה נמצאת בסוף: ' + M(a + ".0") + '</div>';
+    s += line(commas(a) + (mul ? " × " : " " + DIV + " ") + f + " = " + commas(r));
+    return s;
+  }
+  function genDecimal(rng, level) {
+    level = level || "easy";
+    var k = ri(rng, 1, 3), f = FACT[k];
+    var modes = level === "hard" ? ["mul", "mul", "div", "div", "div", "missingF", "reverse"] : ["mul", "mul", "div", "div", "missingF", "reverse"];
+    var mode = pick(rng, modes);
+    var mul = chance(rng, 0.5);
+    var a, r, html, ans, explain, traps = [], meta;
+    if (mode === "mul" || mode === "div") {
+      mul = mode === "mul";
+      a = mul ? randDec(rng, level) : randDecForDiv(rng, level);
+      r = shiftPoint(a, mul ? k : -k);
+      ans = strToFr(r);
+      html = MB(commas(a) + (mul ? " × " : " " + DIV + " ") + f + " = ?");
+      explain = shiftExplain(a, k, mul, r);
+      var opp = shiftPoint(a, mul ? -k : k);
+      traps.push({ fr: strToFr(opp), msg: "נראה שהזזת את הנקודה לכיוון ההפוך. " + (mul ? "בכפל הנקודה זזה ימינה (המספר גדל)." : "בחילוק הנקודה זזה שמאלה (המספר קטן).") });
+      [-1, 1].forEach(function (dk) {
+        var kk = k + dk;
+        if (kk >= 1 && kk <= 4) { var w = shiftPoint(a, (mul ? 1 : -1) * kk); if (w !== r) traps.push({ fr: strToFr(w), msg: "כמעט! הזזת את הנקודה ב־" + kk + " מקומות, אבל ב־" + f + " צריך " + k + (k === 1 ? " מקום" : " מקומות") + "." }); }
+      });
+      meta = { mode: mode, a: a, k: k };
+    } else if (mode === "missingF") {
+      mul = chance(rng, 0.5);
+      a = mul ? randDec(rng, level) : randDecForDiv(rng, level);
+      r = shiftPoint(a, mul ? k : -k);
+      ans = Fr(Math.pow(10, k), 1);
+      html = MB(commas(a) + (mul ? " × " : " " + DIV + " ") + BOX + " = " + commas(r));
+      explain = '<div class="step">משווים את שני המספרים: הנקודה זזה ' + placeWord(k) + ' ' + (mul ? "<b>ימינה</b>" : "<b>שמאלה</b>") + ', ולכן ' + (mul ? "כפלנו" : "חילקנו") + ' ב־' + FACT[k] + '.</div>' + line(commas(a) + (mul ? " × " : " " + DIV + " ") + FACT[k] + " = " + commas(r));
+      [10, 100, 1000].forEach(function (x) { if (x !== Math.pow(10, k)) traps.push({ fr: Fr(x, 1), msg: "לא בדיוק. ספרי כמה מקומות זזה הנקודה בין " + commas(a) + " ל־" + commas(r) + "." }); });
+      meta = { mode: mode, a: a, k: k, mul: mul };
+    } else { // reverse: ▢ × f = r
+      mul = chance(rng, 0.5);
+      a = mul ? randDec(rng, level) : randDecForDiv(rng, level);
+      r = shiftPoint(a, mul ? k : -k);
+      // question: ▢ op f = r , answer a
+      ans = strToFr(a);
+      html = MB(BOX + (mul ? " × " : " " + DIV + " ") + f + " = " + commas(r));
+      explain = '<div class="step">הפעולה ההפוכה: ' + (mul ? "במקום לכפול נחלק" : "במקום לחלק נכפול") + ' את ' + commas(r) + ' ב־' + f + ' (הנקודה זזה ' + placeWord(k) + ' ' + (mul ? "<b>שמאלה</b>" : "<b>ימינה</b>") + ').</div>' + line(commas(r) + (mul ? " " + DIV + " " : " × ") + f + " = " + commas(a));
+      traps.push({ fr: strToFr(shiftPoint(r, mul ? k : -k)), msg: "נראה שהזזת לכיוון ההפוך. כדי למצוא את המספר החסר עושים את הפעולה ההפוכה." });
+      meta = { mode: mode, a: a, k: k, mul: mul };
+    }
+    return { kind: "dec", fmt: "dec", html: html, answer: ans, explain: explain, traps: traps, unit: "", meta: meta, key: "dec|" + html };
+  }
+
+  // ---------- 1b. division by 2 warm-up (Romi) ----------
+  function genDiv2(rng) {
+    var t = ri(rng, 1, 7), a, ans, expl, traps = [];
+    var af;
+    switch (t) {
+      case 1: case 2: a = String(ri(rng, 4, 49) * 2); break;                // even 2-digit
+      case 3: a = String(ri(rng, 51, 199) * 2); break;                      // even up to ~400
+      case 4: case 5: a = String(ri(rng, 2, 49) * 2 + 1); break;            // odd -> .5
+      case 6: a = ri(rng, 1, 19) + "." + pick(rng, [2, 4, 6, 8]); break;    // 7.4
+      default: a = "0." + pick(rng, [2, 4, 6, 8]); if (chance(rng, 0.5)) a = ri(rng, 10, 99) + "." + (ri(rng, 1, 4) * 2); break;
+    }
+    var fa = strToFr(a);
+    var half = F.div(fa, Fr(2, 1));
+    ans = half;
+    var hs = frToDec(half);
+    var html = MB(commas(a) + " " + DIV + " 2 = ?");
+    if (a.indexOf(".") < 0) {
+      var N = parseInt(a, 10);
+      var T = N - (N % 10), O = N % 10;
+      if (N < 20 && N % 2 === 0) {
+        expl = line(N + " " + DIV + " 2 = " + N / 2, "חצי מ־" + N);
+      } else if (O % 2 === 0) {
+        expl = '<div class="step">מפרקים למספר עגול ויחידות, ומחלקים כל חלק ב־2:</div>' +
+          line(T + " " + DIV + " 2 = " + T / 2) + line(O + " " + DIV + " 2 = " + O / 2) + line(T / 2 + " + " + O / 2 + " = " + hs);
+      } else {
+        var O2 = O - 1;
+        expl = '<div class="step">מספר אי־זוגי: חצי ממנו הוא מספר שלם ועוד חצי (0.5).</div>' +
+          line((N - 1) + " " + DIV + " 2 = " + (N - 1) / 2) + line(N + " = " + (N - 1) + " + 1, ולכן: " + (N - 1) / 2 + " + 0.5 = " + hs);
+      }
+      traps.push({ fr: F.mul(fa, Fr(2, 1)), msg: "כפלת ב־2 במקום לחלק. חילוק ב־2 זה למצוא חצי, והתוצאה קטנה מהמספר." });
+    } else {
+      var ip = parseInt(a.split(".")[0], 10), fp = a.split(".")[1];
+      expl = '<div class="step">מחלקים את החלק השלם ואת החלק העשרוני בנפרד:</div>' +
+        line(ip + " " + DIV + " 2 = " + (ip / 2 === Math.floor(ip / 2) ? ip / 2 : frToDec(Fr(ip, 2)))) +
+        line("0." + fp + " " + DIV + " 2 = " + frToDec(F.div(strToFr("0." + fp), Fr(2, 1)))) +
+        line("= " + hs);
+      traps.push({ fr: F.mul(fa, Fr(2, 1)), msg: "כפלת ב־2 במקום לחלק. חילוק ב־2 זה למצוא חצי." });
+    }
+    return { kind: "div2", fmt: "dec", html: html, answer: ans, explain: expl, traps: traps, unit: "", meta: { a: a }, key: "div2|" + a };
+  }
+
+  // ---------- 2. fraction multiplication ----------
+  function pf(rng, dmax, improperOk) {
+    var d = ri(rng, 2, dmax), n = ri(rng, 1, d - 1);
+    if (improperOk && chance(rng, 0.15)) n = ri(rng, d + 1, d + 3);
+    return { n: n, d: d };
+  }
+  // Worked explanation for product of a list of items.
+  // item: {kind:'whole',w} | {kind:'mixed',w,n,d} | {kind:'frac',n,d}
+  function itemImproper(it) {
+    if (it.kind === "whole") return { n: it.w, d: 1 };
+    if (it.kind === "mixed") return { n: it.w * it.d + it.n, d: it.d };
+    return { n: it.n, d: it.d };
+  }
+  function itemH(it) {
+    if (it.kind === "whole") return String(it.w);
+    if (it.kind === "mixed") return mixedH(it.w, it.n, it.d);
+    return fracH(it.n, it.d);
+  }
+  function mulExplain(items) {
+    var s = "";
+    items.forEach(function (it) {
+      if (it.kind === "whole") s += line(it.w + " = " + fracH(it.w, 1), "שלם הוא שבר עם מכנה 1");
+      if (it.kind === "mixed") s += line(mixedH(it.w, it.n, it.d) + " = " + fracH("(" + it.w + "×" + it.d + "+" + it.n + ")", it.d) + " = " + fracH(it.w * it.d + it.n, it.d), "הופכים מעורב לשבר");
+    });
+    var imp = items.map(itemImproper);
+    var A = imp[0], B = imp[1];
+    var N = A.n * B.n, D = A.d * B.d;
+    s += line(fracH(A.n, A.d) + " × " + fracH(B.n, B.d) + " = " + fracH(A.n + "×" + B.n, A.d + "×" + B.d) + " = " + fracH(N, D), "מונה כפול מונה, מכנה כפול מכנה");
+    var g = gcd(N, D);
+    var R = Fr(N, D);
+    if (g > 1) s += line(fracH(N, D) + " = " + fracH(N + "÷" + g, D + "÷" + g) + " = " + impH(R), "מצמצמים ב־" + g);
+    if (R.d !== 1 && R.n > R.d) s += line(impH(R) + " = " + mixedH(Math.floor(R.n / R.d), R.n % R.d, R.d), R.n + " " + DIV + " " + R.d + " = " + Math.floor(R.n / R.d) + " ושארית " + (R.n % R.d));
+    return s;
+  }
+  function trapsMul(items) {
+    var imp = items.map(itemImproper), A = imp[0], B = imp[1], t = [];
+    // added numerators/denominators
+    t.push({ fr: Fr(A.n * B.d + B.n * A.d, A.d * B.d), msg: "זה נראה כמו חיבור שברים. בכפל לא צריך מכנה משותף: מונה כפול מונה ומכנה כפול מכנה." });
+    if (items[0].kind === "mixed" || items[1].kind === "mixed") {
+      var mi = items[0].kind === "mixed" ? items[0] : items[1], o = items[0].kind === "mixed" ? items[1] : items[0];
+      var oi = itemImproper(o);
+      t.push({ fr: F.add(Fr(mi.w, 1), F.mul(Fr(mi.n, mi.d), Fr(oi.n, oi.d))), msg: "כפלת רק את החלק השבר. קודם הופכים את המספר המעורב לשבר (שלם×מכנה + מונה), ורק אז כופלים." });
+    }
+    if (items[0].kind === "whole" || items[1].kind === "whole") {
+      var w = items[0].kind === "whole" ? items[0] : items[1], fr = items[0].kind === "whole" ? items[1] : items[0];
+      t.push({ fr: Fr(fr.n, fr.d * w.w), msg: "כפלת את השלם במכנה. את השלם כופלים במונה, והמכנה נשאר." });
+    }
+    return t;
+  }
+  function fracQuestion(kind, items, rng) {
+    var imp = items.map(itemImproper), A = imp[0], B = imp[1];
+    var ans = Fr(A.n * B.n, A.d * B.d);
+    var html = MB(itemH(items[0]) + " × " + itemH(items[1]) + " = ?");
+    var mixedWanted = ans.d !== 1 && ans.n > ans.d;
+    var unit = mixedWanted ? "אפשר לכתוב כשבר מצומצם או כמספר מעורב" : "כתבי כשבר מצומצם";
+    if (ans.d === 1) unit = "התוצאה היא מספר שלם";
+    return { kind: kind, fmt: "frac", html: html, answer: ans, explain: mulExplain(items), traps: trapsMul(items), unit: unit, meta: { items: items }, key: kind + "|" + html };
+  }
+  function genWholeFrac(rng) {
+    var f = pf(rng, 10, false);
+    if (chance(rng, 0.25)) f = pick(rng, [{ n: 3, d: 8 }, { n: 5, d: 12 }, { n: 3, d: 10 }, { n: 5, d: 6 }, { n: 7, d: 10 }, { n: 3, d: 4 }]);
+    var w = ri(rng, 2, chance(rng, 0.2) ? 12 : 9);
+    if (chance(rng, 0.4)) { // make a product that needs simplifying (but is not a whole number)
+      var cand = [];
+      for (var x = 2; x <= 12; x++) if (gcd(x, f.d) > 1 && (x * f.n) % f.d !== 0) cand.push(x);
+      if (cand.length) w = pick(rng, cand);
+    }
+    var items = [{ kind: "whole", w: w }, { kind: "frac", n: f.n, d: f.d }];
+    if (chance(rng, 0.5)) items = [items[1], items[0]];
+    // explain function expects [first, second]; keep product order but explanation handles any order
+    return fracQuestion("whole", items, rng);
+  }
+  function genFracFrac(rng) {
+    var a = pf(rng, 9, true), b = pf(rng, 9, false);
+    if (chance(rng, 0.5)) { var t = a; a = b; b = t; }
+    var items = [{ kind: "frac", n: a.n, d: a.d }, { kind: "frac", n: b.n, d: b.d }];
+    return fracQuestion("ff", items, rng);
+  }
+  function genMixedFrac(rng) {
+    var d = ri(rng, 2, 6), n = ri(rng, 1, d - 1), w = ri(rng, 1, 4);
+    var b = pf(rng, 8, false);
+    if (chance(rng, 0.4)) { b = { n: ri(rng, 1, 5), d: pick(rng, [d, 2 * d, 3, 4, 5, 6, 8]) }; if (b.n >= b.d) b.n = b.d - 1; if (b.n < 1) { b.n = 1; b.d = Math.max(b.d, 2); } }
+    var items = [{ kind: "mixed", w: w, n: n, d: d }, { kind: "frac", n: b.n, d: b.d }];
+    if (chance(rng, 0.4)) items = [items[1], items[0]];
+    return fracQuestion("mixed", items, rng);
+  }
+
+  // ---------- 3. order of operations ----------
+  function N_(s) { return { t: "n", s: String(s) }; }
+  function O_(c) { return { t: "o", c: c }; }
+  var LP = { t: "(" }, RP = { t: ")" };
+  var OPSYM = { "+": "+", "-": "−", "*": "×", "/": DIV };
+  var OPNAME = { "+": "חיבור", "-": "חיסור", "*": "כפל", "/": "חילוק" };
+  function tokStr(tokens) {
+    return tokens.map(function (t) {
+      if (t.t === "n") return commas(t.s);
+      if (t.t === "o") return OPSYM[t.c];
+      return t.t;
+    }).join(" ").replace(/\( /g, "(").replace(/ \)/g, ")");
+  }
+  function orderSteps(tokens) {
+    var cur = tokens.map(function (t) { return t.t === "n" ? { t: "n", s: t.s, fr: strToFr(t.s) } : t; });
+    var out = [], guard = 0;
+    while (cur.length > 1 && guard++ < 50) {
+      var lo = -1, hi = -1, i;
+      for (i = 0; i < cur.length; i++) { if (cur[i].t === "(") lo = i; if (cur[i].t === ")") { hi = i; break; } }
+      var start = 0, end = cur.length - 1;
+      if (hi >= 0) { start = lo + 1; end = hi - 1; }
+      if (hi >= 0 && start === end) { cur.splice(lo, 3, cur[start]); continue; }
+      var idx = -1;
+      for (i = start; i <= end; i++) if (cur[i].t === "o" && (cur[i].c === "*" || cur[i].c === "/")) { idx = i; break; }
+      if (idx < 0) for (i = start; i <= end; i++) if (cur[i].t === "o") { idx = i; break; }
+      var a = cur[idx - 1].fr, b = cur[idx + 1].fr, c = cur[idx].c, r;
+      if (c === "+") r = F.add(a, b);
+      else if (c === "-") r = F.sub(a, b);
+      else if (c === "*") r = F.mul(a, b);
+      else { if (b.n === 0) throw new Error("div0"); r = F.div(a, b); }
+      if (r.n < 0) throw new Error("neg");
+      var ds = frToDec(r);
+      if (ds === null) throw new Error("nonterm");
+      cur.splice(idx - 1, 3, { t: "n", s: ds, fr: r });
+      out.push({ text: tokStr(cur), why: (hi >= 0 ? "קודם הסוגריים: " : "") + OPNAME[c] });
+    }
+    return { steps: out, value: cur[0].fr };
+  }
+  function orderTemplates(rng, level) {
+    var T = [];
+    var a, b, c, d, e;
+    T.push(function () { a = ri(rng, 2, 40); b = ri(rng, 2, 9); c = ri(rng, 2, 9); return [N_(a), O_("+"), N_(b), O_("*"), N_(c)]; });
+    T.push(function () { b = ri(rng, 2, 9); c = ri(rng, 2, 9); a = b * c + ri(rng, 1, 30); return [N_(a), O_("-"), N_(b), O_("*"), N_(c)]; });
+    T.push(function () { a = ri(rng, 2, 20); b = ri(rng, 2, 20); c = ri(rng, 2, 9); return [LP, N_(a), O_("+"), N_(b), RP, O_("*"), N_(c)]; });
+    T.push(function () { d = ri(rng, 2, 9); c = d * ri(rng, 2, 9); a = ri(rng, 2, 12); b = ri(rng, 2, 9); return [N_(a), O_("*"), N_(b), O_("+"), N_(c), O_("/"), N_(d)]; });
+    T.push(function () { c = ri(rng, 2, 9); a = c * ri(rng, 3, 12); b = ri(rng, 1, 2) * 0 + ri(rng, 1, a / c - 1) * c; if (b >= a) b = c; return [LP, N_(a), O_("-"), N_(b), RP, O_("/"), N_(c), O_("+"), N_(ri(rng, 2, 20))]; });
+    T.push(function () { a = ri(rng, 2, 30); b = ri(rng, 2, 9); c = ri(rng, 6, 15); d = ri(rng, 1, c - 1); return [N_(a), O_("+"), N_(b), O_("*"), LP, N_(c), O_("-"), N_(d), RP]; });
+    T.push(function () { c = ri(rng, 2, 9); b = ri(rng, 2, 9); a = b * ri(rng, 2, 9); return [N_(a), O_("/"), N_(b), O_("*"), N_(c)]; });
+    T.push(function () { a = ri(rng, 50, 120); b = ri(rng, 5, 25); c = ri(rng, 5, 25); return pick(rng, [[N_(a), O_("-"), N_(b), O_("-"), N_(c)], [N_(a), O_("-"), N_(b), O_("+"), N_(c)]]); });
+    T.push(function () { a = ri(rng, 2, 9) + "." + ri(rng, 1, 9); b = pick(rng, [10, 100]); c = ri(rng, 2, 9); d = ri(rng, 2, 9); return [N_(a), O_("*"), N_(b), O_("-"), N_(c), O_("*"), N_(d)]; });
+    T.push(function () { a = ri(rng, 2, 9); b = pick(rng, ["0.5", "0.2", "0.25", "1.5"]); var m = { "0.5": 4, "0.2": 5, "0.25": 4, "1.5": 2 }[b]; c = ri(rng, 1, 3) * m; return [N_(a), O_("+"), N_(b), O_("*"), N_(c)]; });
+    T.push(function () { a = ri(rng, 20, 90); d = pick(rng, [10, 100]); b = ri(rng, 12, 99) + (d === 100 ? "0" : ""); return [N_(a), O_("+"), N_(b), O_("/"), N_(d)]; });
+    T.push(function () { a = ri(rng, 2, 12); b = ri(rng, 2, 12); c = ri(rng, 2, 9); d = ri(rng, 2, 9); return [LP, N_(a), O_("+"), N_(b), RP, O_("*"), LP, N_(c), O_("+"), N_(d), RP]; });
+    return T;
+  }
+  function genOrder(rng, level) {
+    for (var tries = 0; tries < 50; tries++) {
+      var T = orderTemplates(rng, level);
+      var toks = pick(rng, T)();
+      var res;
+      try { res = orderSteps(toks); } catch (e) { continue; }
+      if (res.value.n > 5000) continue;
+      var expr = tokStr(toks);
+      var html = MB(expr + " = ?");
+      var expl = '<div class="step">סדר הפעולות: <b>סוגריים</b> ← <b>כפל וחילוק</b> (משמאל לימין) ← <b>חיבור וחיסור</b> (משמאל לימין).</div>' + line(expr);
+      res.steps.forEach(function (s) { expl += line("= " + s.text, s.why); });
+      // trap: left-to-right ignoring precedence
+      var traps = [];
+      try {
+        var ltr = leftToRight(toks);
+        if (ltr && !F.eq(ltr, res.value)) traps.push({ fr: ltr, msg: "נראה שחישבת משמאל לימין. קודם הסוגריים, אחר כך כפל וחילוק, ורק בסוף חיבור וחיסור." });
+      } catch (e2) { }
+      var dec = frToDec(res.value);
+      return { kind: "order", fmt: "dec", html: html, answer: res.value, explain: expl, traps: traps, unit: "", meta: { expr: expr, tokens: toks }, key: "order|" + expr };
+    }
+    throw new Error("order gen failed");
+  }
+  function leftToRight(toks) {
+    if (toks.some(function (t) { return t.t === "("; })) return null;
+    var acc = strToFr(toks[0].s);
+    for (var i = 1; i < toks.length; i += 2) {
+      var b = strToFr(toks[i + 1].s), c = toks[i].c;
+      acc = c === "+" ? F.add(acc, b) : c === "-" ? F.sub(acc, b) : c === "*" ? F.mul(acc, b) : F.div(acc, b);
+    }
+    return acc;
+  }
+
+  // ---------- 4. word problems ----------
+  var NAMES = [
+    { n: "דנה", f: 1 }, { n: "נועה", f: 1 }, { n: "תמר", f: 1 }, { n: "מאיה", f: 1 }, { n: "אביב", f: 0 },
+    { n: "יובל", f: 0 }, { n: "איתי", f: 0 }, { n: "אורי", f: 0 }, { n: "עידו", f: 0 }, { n: "שירן", f: 1 }
+  ];
+  function g(p, m, f) { return p.f ? f : m; }
+  var UNITS = { "₪": "התשובה בשקלים (₪)", "ס״מ": "התשובה בסנטימטרים", "מטרים": "התשובה במטרים", "ק״ג": "התשובה בק״ג", "ליטרים": "התשובה בליטרים", "כוסות": "התשובה בכוסות", "ק״מ": "התשובה בק״מ" };
+  function wp(kind, fmt, text, ans, explain, unit, traps, key) {
+    if (unit && UNITS[unit]) unit = UNITS[unit];
+    else if (unit && unit.indexOf("מ") === 0) unit = "התשובה היא שבר " + unit.slice(0) + " (כתבי שבר מצומצם)";
+    return { kind: kind, fmt: fmt, html: '<span class="wptext">' + text + '</span>', answer: ans, explain: explain, traps: traps || [], unit: unit || "", key: "word|" + key, meta: {} };
+  }
+  function wordDec(rng) {
+    var p = pick(rng, NAMES), p2 = pick(rng, NAMES);
+    var t = ri(rng, 1, 10), k, a, r;
+    var f10 = [10, 100, 1000];
+    switch (t) {
+      case 1: { // price × 10/100
+        var item = pick(rng, [["מחק", "מחקים"], ["עט", "עטים"], ["מדבקה", "מדבקות"], ["סוכריה", "סוכריות"]]);
+        k = ri(rng, 1, 2); a = pick(rng, k === 1 ? ["2.5", "3.9", "1.2", "4.75", "0.8"] : ["0.35", "0.9", "1.25", "0.6", "2.4"]);
+        r = shiftPoint(a, k);
+        return wp("word-dec", "dec", "ב" + pick(rng, ["חנות הקישוטים", "מכולת השכונה", "חנות כלי הכתיבה"]) + " " + item[0] + " עולה " + commas(a) + " ₪. כמה ₪ ישלמו על " + FACT[k] + " " + item[1] + "?", strToFr(r),
+          '<div class="step">כופלים את המחיר במספר היחידות: ' + M(commas(a) + " × " + FACT[k]) + '.</div>' + shiftExplain(a, k, true, r), "₪", [{ fr: strToFr(shiftPoint(a, -k)), msg: "בכפל ב־" + FACT[k] + " הנקודה זזה ימינה, והמספר גדל." }], "p1|" + a + k);
+      }
+      case 2: { // m -> cm
+        a = pick(rng, ["3.5", "2.45", "0.8", "1.2", "4.07", "0.65", "6.3"]);
+        r = shiftPoint(a, 2);
+        return wp("word-dec", "dec", "אורך של שביל בפארק הוא " + commas(a) + " מטר. מה אורך השביל בסנטימטרים? (1 מטר = 100 ס״מ)", strToFr(r),
+          '<div class="step">מעבירים ממטרים לסנטימטרים: כופלים ב־100.</div>' + shiftExplain(a, 2, true, r), "ס״מ", [{ fr: strToFr(shiftPoint(a, -2)), msg: "ס״מ הם יחידות קטנות, ולכן המספר צריך לגדול: כופלים ב־100." }], "p2|" + a);
+      }
+      case 3: { // km -> m
+        a = pick(rng, ["2.5", "1.2", "0.75", "3.4", "0.4", "5.05", "1.85"]);
+        r = shiftPoint(a, 3);
+        return wp("word-dec", "dec", p.n + " " + g(p, "רץ", "רצה") + " " + commas(a) + " ק״מ בטיול של בית הספר. כמה מטרים זה? (1 ק״מ = 1,000 מטר)", strToFr(r),
+          '<div class="step">מעבירים מק״מ למטרים: כופלים ב־1,000.</div>' + shiftExplain(a, 3, true, r), "מטרים", [{ fr: strToFr(shiftPoint(a, -3)), msg: "מטר קטן מק״מ, ולכן המספר צריך לגדול: כופלים ב־1,000." }], "p3|" + a);
+      }
+      case 4: { // grams -> kg
+        a = pick(rng, ["2500", "750", "3200", "450", "6800", "1250", "90"]);
+        r = shiftPoint(a, -3);
+        return wp("word-dec", "dec", "משקל של שק תפוחי אדמה הוא " + commas(a) + " גרם. כמה ק״ג זה? (1 ק״ג = 1,000 גרם)", strToFr(r),
+          '<div class="step">מעבירים מגרמים לק״ג: מחלקים ב־1,000.</div>' + shiftExplain(a, 3, false, r), "ק״ג", [{ fr: strToFr(shiftPoint(a, 3)), msg: "ק״ג הם יחידה גדולה, ולכן המספר צריך לקטון: מחלקים ב־1,000." }], "p4|" + a);
+      }
+      case 5: { // cm -> m
+        a = pick(rng, ["250", "475", "80", "1230", "605", "35", "960"]);
+        r = shiftPoint(a, -2);
+        return wp("word-dec", "dec", "אורך של מסדרון בבית הספר הוא " + commas(a) + " ס״מ. כמה מטרים זה?", strToFr(r),
+          '<div class="step">מעבירים מס״מ למטרים: מחלקים ב־100.</div>' + shiftExplain(a, 2, false, r), "מטרים", [{ fr: strToFr(shiftPoint(a, 2)), msg: "מטר גדול מסנטימטר, ולכן המספר צריך לקטון: מחלקים ב־100." }], "p5|" + a);
+      }
+      case 6: { // 100 notebooks cost
+        k = ri(rng, 1, 2);
+        var unitPrice = pick(rng, ["3.5", "4.2", "6.8", "2.9", "5.4", "1.7"]);
+        var total = shiftPoint(unitPrice, k);
+        return wp("word-dec", "dec", "בחנות ספרים " + FACT[k] + " מחברות עולות " + commas(total) + " ₪. כמה עולה מחברת אחת?", strToFr(unitPrice),
+          '<div class="step">מחלקים את המחיר הכולל במספר המחברות: ' + M(commas(total) + " " + DIV + " " + FACT[k]) + '.</div>' + shiftExplain(total, k, false, unitPrice), "₪", [{ fr: strToFr(shiftPoint(total, k)), msg: "מחיר של מחברת אחת קטן מהמחיר הכולל, ולכן מחלקים." }], "p6|" + total + k);
+      }
+      case 7: { // share equally among 10
+        var tot = pick(rng, ["85", "120", "64.5", "93", "275", "48"]);
+        r = shiftPoint(tot, -1);
+        return wp("word-dec", "dec", "10 חברים הזמינו פיצה ושילמו " + commas(tot) + " ₪. הם חילקו את התשלום שווה בשווה. כמה שילם כל חבר?", strToFr(r),
+          '<div class="step">מחלקים ב־10: הנקודה זזה מקום אחד שמאלה.</div>' + shiftExplain(tot, 1, false, r), "₪", [{ fr: strToFr(shiftPoint(tot, 1)), msg: "כשמחלקים בין 10 חברים כל אחד משלם פחות. מחלקים ב־10." }], "p7|" + tot);
+      }
+      case 8: { // ml -> liters
+        a = pick(rng, ["1500", "750", "2250", "330", "4800", "6000"]);
+        r = shiftPoint(a, -3);
+        return wp("word-dec", "dec", "בבקבוק מים יש " + commas(a) + " מ״ל. כמה ליטרים זה? (1 ליטר = 1,000 מ״ל)", strToFr(r),
+          '<div class="step">מעבירים ממ״ל לליטרים: מחלקים ב־1,000.</div>' + shiftExplain(a, 3, false, r), "ליטרים", [{ fr: strToFr(shiftPoint(a, 3)), msg: "ליטר הוא יחידה גדולה ולכן המספר קטן יותר: מחלקים ב־1,000." }], "p8|" + a);
+      }
+      case 9: { // falafel
+        k = pick(rng, [1, 2]);
+        var pr = pick(rng, ["14.5", "18.9", "22.5", "12.4", "26.8"]);
+        r = shiftPoint(pr, k);
+        return wp("word-dec", "dec", "מנת פלאפל עולה " + commas(pr) + " ₪. הכיתה הזמינה " + FACT[k] + " מנות לטיול. כמה ₪ היא תשלם?", strToFr(r),
+          '<div class="step">כופלים את המחיר של מנה במספר המנות: ' + M(commas(pr) + " × " + FACT[k]) + '.</div>' + shiftExplain(pr, k, true, r), "₪", [{ fr: strToFr(shiftPoint(pr, -k)), msg: "המחיר הכולל גדול ממחיר של מנה אחת, ולכן כופלים (הנקודה זזה ימינה)." }], "p9|" + pr + k);
+      }
+      default: { // paper sheets
+        a = pick(rng, ["0.05", "0.1", "0.02", "0.08", "0.04", "0.15"]);
+        k = 3; r = shiftPoint(a, 3);
+        return wp("word-dec", "dec", "הדפסה של דף אחד בספרייה עולה " + commas(a) + " ₪. כמה ₪ עולה להדפיס 1,000 דפים?", strToFr(r),
+          '<div class="step">כופלים ב־1,000: הנקודה זזה 3 מקומות ימינה.</div>' + shiftExplain(a, 3, true, r), "₪", [{ fr: strToFr(shiftPoint(a, -3)), msg: "כופלים ב־1,000 ולכן המספר גדל." }], "p10|" + a);
+      }
+    }
+  }
+  function wordFrac(rng) {
+    var p = pick(rng, NAMES);
+    var t = ri(rng, 1, 8), a, b, items, ans, nm;
+    function mk(kind, text, items, unit, key) {
+      var q = fracQuestion(kind, items, rng);
+      var mixedWanted = q.answer.d !== 1 && q.answer.n > q.answer.d;
+      var w = wp(kind, "frac", text, q.answer,
+        '<div class="step">זו שאלת כפל (כמה פעמים, או חלק <b>מ</b>כמות): ' + M(itemH(items[0]) + " × " + itemH(items[1])) + '.</div>' + q.explain, unit, q.traps, "wf|" + t + "|" + JSON.stringify(items));
+      w.meta = { items: items };
+      return w;
+    }
+    switch (t) {
+      case 1: { // recipe
+        a = pf(rng, 4, false); b = ri(rng, 2, 8);
+        return mk("word-whole", "במתכון לעוגה צריך " + fracH(a.n, a.d) + " כוס סוכר. " + p.n + " " + g(p, "רוצה", "רוצה") + " לאפות " + b + " עוגות. כמה כוסות סוכר צריך בסך הכול?", [{ kind: "whole", w: b }, { kind: "frac", n: a.n, d: a.d }], "כוסות", "");
+      }
+      case 2: { // running
+        a = pick(rng, [{ n: 3, d: 4 }, { n: 2, d: 3 }, { n: 3, d: 5 }, { n: 5, d: 6 }, { n: 1, d: 4 }, { n: 3, d: 8 }]); b = ri(rng, 3, 7);
+        return mk("word-whole", p.n + " " + g(p, "רץ", "רצה") + " " + fracH(a.n, a.d) + " ק״מ בכל יום במשך " + b + " ימים. כמה ק״מ " + g(p, "רץ", "רצה") + " בסך הכול?", [{ kind: "whole", w: b }, { kind: "frac", n: a.n, d: a.d }], "ק״מ", "");
+      }
+      case 3: { // pizza leftover
+        a = pf(rng, 6, false); b = pf(rng, 6, false);
+        return mk("word-ff", "נשארו " + fracH(a.n, a.d) + " מפיצה. " + p.n + " " + g(p, "אכל", "אכלה") + " " + fracH(b.n, b.d) + " ממה שנשאר. איזה חלק מהפיצה השלמה " + g(p, "אכל", "אכלה") + "?", [{ kind: "frac", n: a.n, d: a.d }, { kind: "frac", n: b.n, d: b.d }], "מהפיצה השלמה", "");
+      }
+      case 4: { // class boys
+        a = pick(rng, [{ n: 3, d: 5 }, { n: 1, d: 2 }, { n: 4, d: 7 }, { n: 2, d: 3 }, { n: 5, d: 8 }]); b = pick(rng, [{ n: 3, d: 4 }, { n: 2, d: 5 }, { n: 1, d: 3 }, { n: 3, d: 5 }, { n: 4, d: 9 }]);
+        return mk("word-ff", "בשכבה " + fracH(a.n, a.d) + " מהתלמידים הם בנים. " + fracH(b.n, b.d) + " מהבנים משחקים כדורגל. איזה חלק מכל התלמידים בשכבה הם בנים שמשחקים כדורגל?", [{ kind: "frac", n: a.n, d: a.d }, { kind: "frac", n: b.n, d: b.d }], "מכל התלמידים", "");
+      }
+      case 5: { // rope mixed
+        var d5 = pick(rng, [2, 3, 4]); var n5 = ri(rng, 1, d5 - 1); var w5 = ri(rng, 1, 4);
+        b = pf(rng, 6, false);
+        return mk("word-mixed", "חבל לקפיצה באורך " + mixedH(w5, n5, d5) + " מטר. חתכו ממנו " + fracH(b.n, b.d) + " מהאורך. כמה מטרים נחתכו?", [{ kind: "mixed", w: w5, n: n5, d: d5 }, { kind: "frac", n: b.n, d: b.d }], "מטרים", "");
+      }
+      case 6: { // juice
+        var d6 = pick(rng, [2, 3, 4]); var n6 = ri(rng, 1, d6 - 1); var w6 = ri(rng, 1, 3);
+        b = pick(rng, [{ n: 2, d: 3 }, { n: 3, d: 4 }, { n: 1, d: 2 }, { n: 3, d: 5 }, { n: 1, d: 3 }]);
+        return mk("word-mixed", "בקנקן יש " + mixedH(w6, n6, d6) + " ליטר מיץ. בארוחה שתו " + fracH(b.n, b.d) + " מהמיץ. כמה ליטרים שתו?", [{ kind: "mixed", w: w6, n: n6, d: d6 }, { kind: "frac", n: b.n, d: b.d }], "ליטרים", "");
+      }
+      case 7: { // walking speed mixed x frac (hour)
+        var d7 = pick(rng, [2, 4]); var n7 = 1; var w7 = ri(rng, 2, 5);
+        b = pick(rng, [{ n: 2, d: 3 }, { n: 1, d: 2 }, { n: 3, d: 4 }, { n: 1, d: 3 }, { n: 3, d: 5 }]);
+        return mk("word-mixed", p.n + " " + g(p, "הולך", "הולכת") + " במהירות של " + mixedH(w7, n7, d7) + " ק״מ בשעה. כמה ק״מ " + g(p, "יעבור", "תעבור") + " ב־" + fracH(b.n, b.d) + " שעה?", [{ kind: "mixed", w: w7, n: n7, d: d7 }, { kind: "frac", n: b.n, d: b.d }], "ק״מ", "");
+      }
+      default: { // half of three quarters etc
+        a = pick(rng, [{ n: 1, d: 2 }, { n: 1, d: 3 }, { n: 1, d: 4 }, { n: 2, d: 3 }]); b = pick(rng, [{ n: 3, d: 4 }, { n: 2, d: 5 }, { n: 5, d: 6 }, { n: 3, d: 8 }, { n: 4, d: 5 }]);
+        return mk("word-ff", "בצנצנת נשארו " + fracH(b.n, b.d) + " מהעוגיות. " + p.n + " " + g(p, "לקח", "לקחה") + " " + fracH(a.n, a.d) + " ממה שנשאר. איזה חלק מהצנצנת המלאה " + g(p, "לקח", "לקחה") + "?", [{ kind: "frac", n: a.n, d: a.d }, { kind: "frac", n: b.n, d: b.d }], "מהצנצנת המלאה", "");
+      }
+    }
+  }
+  function genWord(rng, bias) {
+    // bias: "dec" or "frac" or undefined (50/50)
+    var pDec = bias === "dec" ? 0.65 : bias === "frac" ? 0.35 : 0.5;
+    return chance(rng, pDec) ? wordDec(rng) : wordFrac(rng);
+  }
+
+  // ---------- mixers ----------
+  function genByKind(rng, kind, opts) {
+    opts = opts || {};
+    switch (kind) {
+      case "dec": return genDecimal(rng, opts.level);
+      case "div2": return genDiv2(rng);
+      case "whole": return genWholeFrac(rng);
+      case "ff": return genFracFrac(rng);
+      case "mixed": return genMixedFrac(rng);
+      case "order": return genOrder(rng, opts.level);
+      case "word": return genWord(rng, opts.wordBias);
+      case "orderword": return chance(rng, 0.5) ? genOrder(rng, opts.level) : genWord(rng, opts.wordBias);
+      default: throw new Error("kind " + kind);
+    }
+  }
+  function genWeighted(rng, weights, opts) {
+    var total = 0, k;
+    for (k in weights) total += weights[k];
+    var x = rng() * total;
+    for (k in weights) { x -= weights[k]; if (x < 0) return genByKind(rng, k, opts); }
+    return genByKind(rng, Object.keys(weights)[0], opts);
+  }
+  // fixed composition for the mock exam: comp = {dec:6, whole:1,...}
+  function genMock(rng, comp, opts) {
+    var qs = [], seen = {};
+    Object.keys(comp).forEach(function (k) {
+      for (var i = 0; i < comp[k]; i++) {
+        var q, tries = 0;
+        do { q = genByKind(rng, k, opts); tries++; } while (seen[q.key] && tries < 30);
+        seen[q.key] = 1;
+        qs.push(q);
+      }
+    });
+    return shuffle(rng, qs);
+  }
+  function stripQ(q) { return { kind: q.kind, fmt: q.fmt, html: q.html, answer: q.answer, explain: q.explain, traps: q.traps, unit: q.unit, key: q.key }; }
+
+  var Engine = {
+    gcd: gcd, Fr: Fr, F: F, strToFr: strToFr, frToDec: frToDec, shiftPoint: shiftPoint, commas: commas,
+    fracH: fracH, mixedH: mixedH, frH: frH, M: M, MB: MB, frText: frText,
+    mulberry: mulberry, ri: ri, pick: pick,
+    parseAnswer: parseAnswer, checkAnswer: checkAnswer,
+    genDecimal: genDecimal, genDiv2: genDiv2, genWholeFrac: genWholeFrac, genFracFrac: genFracFrac, genMixedFrac: genMixedFrac,
+    genOrder: genOrder, genWord: genWord, wordDec: wordDec, wordFrac: wordFrac,
+    genByKind: genByKind, genWeighted: genWeighted, genMock: genMock, stripQ: stripQ, orderSteps: orderSteps, tokStr: tokStr
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = Engine;
+  else root.Engine = Engine;
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var C = window.CONFIG, E = window.Engine;
+  var KEY = C.storageKey;
+
+  // ---------- helpers ----------
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function rnd() {
+    try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return Math.random(); }
+  }
+  function pickR(arr) { return arr[Math.floor(rnd() * arr.length)]; }
+  var M = E.M, MB = E.MB, fracH = E.fracH, mixedH = E.mixedH;
+  function step(inner, note) { return '<div class="step"><span class="math" dir="ltr">' + inner + '</span>' + (note ? ' <span class="why">' + note + '</span>' : '') + '</div>'; }
+
+  // ---------- state ----------
+  function blank() { return { v: 1, sec: {}, mock: null, mockBest: null, sysKb: false }; }
+  function load() {
+    try { var raw = localStorage.getItem(KEY); if (!raw) return blank(); var d = JSON.parse(raw); d.sec = d.sec || {}; return d; } catch (e) { return blank(); }
+  }
+  var state = load();
+  function save() { try { state.updated = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { } }
+  function S(id) { return state.sec[id] || (state.sec[id] = { solved: 0, first: 0, tries: 0, streak: 0 }); }
+
+  // ---------- section intros ----------
+  var INTRO = {
+    dec:
+      '<p>כשכופלים או מחלקים ב־10, ב־100 או ב־1,000 <strong>הנקודה העשרונית זזה</strong>. מספר המקומות שווה למספר האפסים:</p>' +
+      '<ul><li><strong>כפל</strong> ← הנקודה זזה <strong>ימינה</strong> (המספר גדל).</li><li><strong>חילוק</strong> ← הנקודה זזה <strong>שמאלה</strong> (המספר קטן).</li><li>אם נגמרו הספרות, משלימים באפסים.</li></ul>' +
+      '<div class="example"><h3>דוגמאות</h3>' + step("4.37 × 100 = 437", "2 מקומות ימינה") + step("0.5 × 1,000 = 500", "3 מקומות ימינה + אפסים") + step("36 : 100 = 0.36", "2 מקומות שמאלה") + step("7 : 1,000 = 0.007", "3 מקומות שמאלה + אפסים") + '</div>',
+    div2:
+      '<p>חילוק ב־2 הוא למצוא <strong>חצי</strong>. אם המספר גדול, מפרקים אותו:</p>' +
+      '<div class="example">' + step("34 : 2 → 30 : 2 = 15, 4 : 2 = 2 → 17") + step("7 : 2 → 6 : 2 = 3, ועוד חצי = 3.5") + step("4.6 : 2 → 4 : 2 = 2, 0.6 : 2 = 0.3 → 2.3") + '</div>' +
+      '<p>טריק לבדיקה: כופלים את התוצאה ב־2 וחוזרים למספר ההתחלה.</p>',
+    whole:
+      '<p><strong>שלם כפול שבר:</strong> השלם הוא שבר עם מכנה 1. כופלים את השלם במונה, והמכנה נשאר. אחר כך מצמצמים, ואם התוצאה גדולה מ־1 אפשר לכתוב כמספר מעורב.</p>' +
+      '<div class="example">' + step("3 × " + fracH(2, 5) + " = " + fracH("3×2", 5) + " = " + fracH(6, 5) + " = " + mixedH(1, 1, 5)) + step("4 × " + fracH(3, 8) + " = " + fracH(12, 8) + " = " + fracH(3, 2) + " = " + mixedH(1, 1, 2), "מצמצמים ב־4") + '</div>',
+    ff:
+      '<p><strong>שבר כפול שבר:</strong> מונה כפול מונה, מכנה כפול מכנה. בסוף מצמצמים (מחלקים מונה ומכנה באותו מספר).</p>' +
+      '<div class="example">' + step(fracH(2, 3) + " × " + fracH(3, 4) + " = " + fracH("2×3", "3×4") + " = " + fracH(6, 12) + " = " + fracH(1, 2), "מצמצמים ב־6") + '</div>' +
+      '<p>טיפ: אפשר לצמצם לפני הכפל, באלכסון, כדי לקבל מספרים קטנים.</p>',
+    mixed:
+      '<p><strong>מספר מעורב כפול שבר:</strong> קודם הופכים את המעורב לשבר (שלם × מכנה + מונה, מעל אותו מכנה), ורק אז כופלים ומצמצמים.</p>' +
+      '<div class="example">' + step(mixedH(1, 1, 2) + " = " + fracH("1×2+1", 2) + " = " + fracH(3, 2)) + step(fracH(3, 2) + " × " + fracH(2, 3) + " = " + fracH(6, 6) + " = 1", "מצמצמים") + step(mixedH(2, 1, 4) + " × " + fracH(2, 3) + " = " + fracH(9, 4) + " × " + fracH(2, 3) + " = " + fracH(18, 12) + " = " + fracH(3, 2) + " = " + mixedH(1, 1, 2)) + '</div>',
+    orderword:
+      '<p><strong>סדר פעולות:</strong> קודם <strong>סוגריים</strong>, אחר כך <strong>כפל וחילוק</strong> (משמאל לימין), ובסוף <strong>חיבור וחיסור</strong> (משמאל לימין).</p>' +
+      '<div class="example">' + step("3 + 4 × 5 = 3 + 20 = 23") + step("(3 + 4) × 5 = 7 × 5 = 35") + step("24 : 6 × 2 = 4 × 2 = 8", "משמאל לימין") + '</div>' +
+      '<p><strong>שאלות מילוליות:</strong> מסמנים את המספרים, מחליטים איזו פעולה צריך (כפל? חילוק?), כותבים תרגיל, פותרים, ובודקים שהתשובה הגיונית.</p>',
+    mix:
+      '<p>כאן יש שאלות מכל הנושאים, בערבוב. אם משהו נתקע, לחצי על «הצג תשובה» כדי לראות פתרון מלא, וחזרי לנושא המתאים למעלה.</p>'
+  };
+
+  // ---------- section meta ----------
+  var secById = {};
+  C.sections.forEach(function (s) { secById[s.id] = s; });
+  function genOpts(sec) { return { level: C.level, wordBias: C.wordBias }; }
+  var recent = {};
+  function newQ(sec) {
+    var q, tries = 0;
+    var r = recent[sec.id] = recent[sec.id] || [];
+    do {
+      if (sec.gen === "mix") q = E.genWeighted(rnd, C.mix, genOpts(sec));
+      else q = E.genByKind(rnd, sec.gen, genOpts(sec));
+      tries++;
+    } while (r.indexOf(q.key) >= 0 && tries < 25);
+    r.push(q.key); if (r.length > 8) r.shift();
+    return q;
+  }
+
+  // ---------- messages ----------
+  var GOOD = ["נכון! כל הכבוד 🌟", "מעולה! 👏", "יפה מאוד! 💪", "בדיוק! 🎯", "כל הכבוד, ממשיכים! 🚀", "נכון! את על זה 🔥"];
+  var STREAK = { 3: "3 ברצף! 🔥", 5: "5 ברצף! את בכושר 💪", 10: "10 ברצף! מדהים! 🏆" };
+  var RETRY = ["כמעט... נסי שוב, או עברי על ההסבר 👇", "עוד לא. נסי שוב, זה בסדר לטעות 🙂", "לא בדיוק. הסבר קצר למטה, ואפשר לנסות שוב."];
+
+  // ---------- render ----------
+  var cur = {};   // id -> {q, n, attempted, solved, revealed}
+  var app = $("#app");
+
+  function todayKey() {
+    var d = new Date(), p = function (x) { return (x < 10 ? "0" : "") + x; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  var TODAY = todayKey();
+
+  function inputHTML(id, extra) {
+    return '<label class="sr" for="' + id + '">תשובה</label>' +
+      '<input type="text" id="' + id + '" class="ans-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" dir="ltr" placeholder="התשובה שלך" ' + (state.sysKb ? 'inputmode="text"' : 'inputmode="none"') + '>';
+  }
+
+  function buildSections() {
+    var html = "";
+    C.sections.forEach(function (s) {
+      var now = s.date === TODAY;
+      html += '<section class="block" id="sec-' + s.id + '" data-id="' + s.id + '">';
+      html += '<span class="daytag' + (now ? " now" : "") + '">' + esc(s.dayLabel) + (now ? " · היום" : "") + '</span>';
+      html += '<h2>' + esc(s.title) + ' <span class="badge-done" hidden>✓ הושלם</span></h2>';
+      if (s.focus) html += '<div class="focus">' + s.focus + '</div>';
+      if (s.gen === "mock") {
+        html += '<p>' + C.mockIntro + '</p>';
+        html += '<div id="mock-box"></div>';
+        html += '<div id="mock-score"><span id="mock-score-title">התוצאה שלך</span><span class="big" id="mock-score-num"></span><span id="mock-score-msg"></span></div>';
+        html += '<div class="mini" id="mock-best"></div>';
+      } else {
+        html += '<details class="remind"><summary>📘 תזכורת קצרה</summary><div class="explain">' + INTRO[s.intro || s.gen] + '</div></details>';
+        html += '<div class="bar"><i></i></div>';
+        html += '<div class="secmeta"><span>פתרת <b class="solved">0</b> מתוך <b>' + s.goal + '</b></span><span>נכון בניסיון ראשון: <b class="acc">–</b></span></div>';
+        html += '<article class="ex" data-sec="' + s.id + '"></article>';
+      }
+      html += '</section>';
+    });
+    app.innerHTML = html;
+    var nav = "";
+    C.sections.forEach(function (s) {
+      nav += '<a href="#sec-' + s.id + '" data-nav="' + s.id + '"' + (s.date === TODAY ? ' class="now"' : '') + '>' + esc(s.nav) + '</a>';
+    });
+    $("#toc").innerHTML = nav;
+  }
+
+  function renderQ(sec, q) {
+    var box = $("#sec-" + sec.id + " .ex");
+    q = q || newQ(sec);
+    var st = S(sec.id);
+    cur[sec.id] = { q: q, n: st.tries + 1, attempted: false, solved: false, revealed: false };
+    var inId = "in-" + sec.id;
+    box.innerHTML =
+      '<p class="ex-q"><span class="num">' + (st.tries + 1) + '</span>' + q.html + '</p>' +
+      '<div class="row-ans">' + inputHTML(inId) + '</div>' +
+      (q.unit ? '<div class="unit">' + esc(q.unit) + '</div>' : '') +
+      '<div class="feedback" aria-live="polite"></div>' +
+      '<div class="btnrow">' +
+      '<button type="button" class="btn big" data-act="check">בדיקה ✔</button>' +
+      '<button type="button" class="btn ghost" data-act="reveal">הצג תשובה</button>' +
+      '<button type="button" class="btn gold big" data-act="next" hidden>שאלה הבאה ◀</button>' +
+      '</div>';
+  }
+
+  function setFB(box, kind, html) {
+    var fb = $(".feedback", box);
+    fb.className = "feedback" + (kind ? " " + kind : "");
+    fb.innerHTML = html || "";
+  }
+  function explainBlock(q, open) {
+    return '<details class="explainbox"' + (open ? " open" : "") + '><summary>איך פותרים? (הסבר)</summary><div class="work">' + q.explain + '</div></details>';
+  }
+  function answerHTML(q) { return '<span class="ans math">' + E.frH(q.answer) + '</span>'; }
+
+  function checkPractice(sec) {
+    var box = $("#sec-" + sec.id + " .ex"), c = cur[sec.id], st = S(sec.id);
+    var input = $("input", box), q = c.q;
+    if (c.solved) return;
+    var r = E.checkAnswer(q, input.value);
+    if (r.status === "empty") { setFB(box, "info", r.msg); return; }
+    if (r.status === "invalid") { setFB(box, "info", r.msg); return; }
+    var good = r.status === "ok" || r.status === "ok-note";
+    if (!c.attempted) { st.tries++; c.attempted = true; if (good) { st.first++; st.streak++; } else st.streak = 0; }
+    if (good) {
+      c.solved = true; st.solved++;
+      input.className = "ans-input ok";
+      var msg = pickR(GOOD);
+      if (STREAK[st.streak]) msg = STREAK[st.streak];
+      var wasDone = st.solved - 1 < sec.goal && st.solved >= sec.goal;
+      if (wasDone) msg = "🎉 הגעת ליעד של הנושא! אפשר להמשיך לתרגל או לעבור לנושא הבא.";
+      setFB(box, "ok", esc(msg) + (r.msg ? '<span class="note">' + r.msg + '</span>' : ''));
+      $('[data-act="next"]', box).hidden = false;
+      $('[data-act="reveal"]', box).hidden = true;
+      $('[data-act="check"]', box).hidden = true;
+      $('[data-act="next"]', box).focus && $('[data-act="next"]', box).focus({ preventScroll: true });
+    } else {
+      input.className = "ans-input bad";
+      setFB(box, "bad", esc(pickR(RETRY)) + (r.msg ? '<span class="note">' + r.msg + '</span>' : '') + explainBlock(q, true));
+      $('[data-act="next"]', box).hidden = true;
+    }
+    save(); updateAll();
+  }
+  function revealPractice(sec) {
+    var box = $("#sec-" + sec.id + " .ex"), c = cur[sec.id], st = S(sec.id), q = c.q;
+    if (!c.attempted) { st.tries++; st.streak = 0; c.attempted = true; }
+    c.revealed = true;
+    setFB(box, "info", "התשובה: " + answerHTML(q) + explainBlock(q, true) + '<span class="note">לא נורא, ננסה שאלה חדשה 👇</span>');
+    $('[data-act="next"]', box).hidden = false;
+    $('[data-act="reveal"]', box).hidden = true;
+    $('[data-act="check"]', box).hidden = true;
+    save(); updateAll();
+  }
+
+  // ---------- mock exam ----------
+  function newMock() {
+    var qs = E.genMock(rnd, C.mock.comp, { level: C.level, wordBias: C.wordBias }).map(E.stripQ);
+    state.mock = { qs: qs, answers: [], submitted: false, score: null, started: new Date().toISOString() };
+    save();
+  }
+  function renderMock() {
+    if (!state.mock || !state.mock.qs || state.mock.qs.length === 0) newMock();
+    var m = state.mock, html = "";
+    m.qs.forEach(function (q, i) {
+      html += '<article class="ex mockq" data-i="' + i + '"><p class="ex-q"><span class="num">' + (i + 1) + '</span>' + q.html + '</p>' +
+        '<div class="row-ans">' + inputHTML("mq-" + i) + '</div>' + (q.unit ? '<div class="unit">' + esc(q.unit) + '</div>' : '') +
+        '<div class="feedback"></div></article>';
+    });
+    html += '<div class="btnrow"><button type="button" class="btn big" data-act="mock-submit">סיימתי, בדיקה ✔</button>' +
+      '<button type="button" class="btn ghost" data-act="mock-new">מבחן דמה חדש 🔄</button></div>';
+    $("#mock-box").innerHTML = html;
+    $all(".mockq").forEach(function (art) {
+      var i = +art.getAttribute("data-i"), inp = $("input", art);
+      if (m.answers[i] != null) inp.value = m.answers[i];
+    });
+    if (m.submitted) showMockResults();
+    else { $("#mock-score").classList.remove("show"); }
+    renderMockBest();
+  }
+  function mockMsg(c, t) {
+    var p = c / t;
+    if (p === 1) return "מושלם! 15 מתוך 15 🎉";
+    if (p >= 0.85) return "מעולה! כמעט מושלם, עוד קצת תרגול וזה בכיס 💪";
+    if (p >= 0.7) return "יפה מאוד! עברי על ההסברים של השאלות שטעית בהן.";
+    if (p >= 0.5) return "התחלה טובה. חזרי לנושאים שבהם טעית, ונסי מבחן דמה חדש.";
+    return "לא נורא, זה בדיוק בשביל זה תרגול. עברי על ההסברים, תרגלי נושא אחד, ונסי שוב 🙂";
+  }
+  function submitMock() {
+    var m = state.mock, correct = 0;
+    $all(".mockq").forEach(function (art) { var i = +art.getAttribute("data-i"); m.answers[i] = $("input", art).value; });
+    m.qs.forEach(function (q, i) {
+      var r = E.checkAnswer(q, m.answers[i]);
+      if (r.status === "ok" || r.status === "ok-note") correct++;
+    });
+    m.submitted = true;
+    m.score = { correct: correct, total: m.qs.length, msg: mockMsg(correct, m.qs.length) };
+    if (!state.mockBest || correct > state.mockBest.correct) state.mockBest = { correct: correct, total: m.qs.length };
+    state.mockDone = (state.mockDone || 0) + 1;
+    save();
+    showMockResults();
+    renderMockBest();
+    updateAll();
+    var box = $("#mock-score"); box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function showMockResults() {
+    var m = state.mock;
+    $all(".mockq").forEach(function (art) {
+      var i = +art.getAttribute("data-i"), q = m.qs[i], inp = $("input", art), fb = $(".feedback", art);
+      var r = E.checkAnswer(q, m.answers[i]);
+      var good = r.status === "ok" || r.status === "ok-note";
+      art.classList.remove("res-ok", "res-bad"); art.classList.add(good ? "res-ok" : "res-bad");
+      inp.className = "ans-input " + (good ? "ok" : "bad"); inp.readOnly = true;
+      if (good) { fb.className = "feedback ok"; fb.innerHTML = "נכון ✓" + (r.msg ? '<span class="note">' + r.msg + '</span>' : ''); }
+      else {
+        var empty = r.status === "empty";
+        fb.className = "feedback bad";
+        fb.innerHTML = (empty ? "לא ענית. " : "לא נכון. ") + "התשובה הנכונה: " + answerHTML(q) + (r.msg && !empty && r.status !== "invalid" ? '<span class="note">' + r.msg + '</span>' : '') + explainBlock(q, false);
+      }
+    });
+    var box = $("#mock-score"); box.classList.add("show");
+    $("#mock-score-num").textContent = m.score.correct + " מתוך " + m.score.total;
+    $("#mock-score-msg").textContent = m.score.msg;
+  }
+  function renderMockBest() {
+    var el = $("#mock-best");
+    if (!el) return;
+    el.textContent = state.mockBest ? "הציון הכי טוב במבחן דמה: " + state.mockBest.correct + " מתוך " + state.mockBest.total + " · מבחנים שהוגשו: " + (state.mockDone || 1) : "";
+  }
+
+  // ---------- progress ----------
+  function updateAll() {
+    var totalGoal = 0, totalDone = 0, solvedAll = 0, triesAll = 0, firstAll = 0;
+    C.sections.forEach(function (s) {
+      if (s.gen === "mock") return;
+      var st = S(s.id), sc = $("#sec-" + s.id);
+      var pct = Math.min(100, Math.round(st.solved / s.goal * 100));
+      $(".bar > i", sc).style.width = pct + "%";
+      $(".solved", sc).textContent = st.solved;
+      $(".acc", sc).textContent = st.tries ? Math.round(st.first / st.tries * 100) + "%" : "–";
+      var done = st.solved >= s.goal;
+      $(".badge-done", sc).hidden = !done;
+      var nav = $('[data-nav="' + s.id + '"]'); nav.classList.toggle("done", done);
+      totalGoal += s.goal; totalDone += Math.min(st.solved, s.goal);
+      solvedAll += st.solved; triesAll += st.tries; firstAll += st.first;
+    });
+    var mockNav = $('[data-nav="mock"]');
+    if (mockNav) mockNav.classList.toggle("done", !!state.mockBest);
+    var pctAll = totalGoal ? Math.round(totalDone / totalGoal * 100) : 0;
+    $("#total-bar").style.width = pctAll + "%";
+    $("#total-label").textContent = pctAll + "% מהיעדים הושלמו";
+    $("#stat-solved").textContent = solvedAll;
+    $("#stat-acc").textContent = triesAll ? Math.round(firstAll / triesAll * 100) + "%" : "–";
+    $("#stat-mock").textContent = state.mockBest ? state.mockBest.correct + "/" + state.mockBest.total : "–";
+  }
+
+  // ---------- today banner ----------
+  function todayBanner() {
+    var el = $("#today"), s = C.sections.filter(function (x) { return x.date === TODAY; })[0];
+    var d = C.quizDate;
+    if (s) {
+      el.innerHTML = "📅 המשימה להיום: <a href=\"#sec-" + s.id + "\">" + esc(s.title) + "</a>" + (C.warmup ? " (ואם יש זמן, קודם החימום הקצר של חילוק ב־2)" : "") + ". בערך " + (s.minutes || 20) + " דקות.";
+    } else if (TODAY < C.sections.filter(function (x) { return x.date; })[0].date) {
+      el.innerHTML = "📅 התוכנית מתחילה ב־10.12, אבל אפשר להתחיל כבר עכשיו מהנושא הראשון.";
+    } else if (TODAY === d) {
+      el.innerHTML = "🍀 היום הבוחן! בהצלחה! קראי כל שאלה לאט, ובדקי את התשובה לפני שמגישים.";
+    } else if (TODAY > d) {
+      el.innerHTML = "הבוחן כבר היה. אפשר להמשיך לתרגל כדי לשמור על הכושר 🙂";
+    } else {
+      el.innerHTML = "📅 אפשר לחזור על נושאים או לעשות מבחן דמה נוסף.";
+    }
+  }
+
+  // ---------- keypad ----------
+  var lastInput = null;
+  function kpShow(show) {
+    var kp = $("#kp");
+    var on = show && !state.sysKb;
+    kp.classList.toggle("show", on);
+    document.body.classList.toggle("kp-open", on);
+  }
+  function fireInput(el) { var ev = document.createEvent("Event"); ev.initEvent("input", true, true); el.dispatchEvent(ev); }
+  function kpPress(k) {
+    var el = lastInput;
+    if (!el) return;
+    if (el.readOnly) return;
+    if (k === "bk") el.value = el.value.slice(0, -1);
+    else if (k === "go") { goKey(el); return; }
+    else if (k === "sp") el.value += " ";
+    else el.value += k;
+    fireInput(el);
+    if (el.className.indexOf("bad") >= 0 || el.className.indexOf("ok") >= 0) { if (!el.closest(".mockq")) el.className = "ans-input"; }
+  }
+  function goKey(el) {
+    var art = el.closest(".ex");
+    if (art.classList.contains("mockq")) {
+      var inputs = $all(".mockq input"), i = inputs.indexOf(el);
+      if (inputs[i + 1]) inputs[i + 1].focus(); else { el.blur(); kpShow(false); }
+      return;
+    }
+    var nxt = $('[data-act="next"]', art);
+    if (nxt && !nxt.hidden) nxt.click(); else $('[data-act="check"]', art).click();
+  }
+  function initKeypad() {
+    var kp = $("#kp");
+    var keys = ["7", "8", "9", "bk", "4", "5", "6", "/", "1", "2", "3", "sp", "0", ".", ",", "go"];
+    var lab = { bk: "⌫", sp: "רווח", go: "✔" };
+    var h = '<div class="top"><span>מקלדת מספרים</span><button type="button" data-kp="sys">מעבר למקלדת רגילה</button><button type="button" data-kp="hide">סגירה ✕</button></div><div class="grid">';
+    keys.forEach(function (k) {
+      var cls = k === "bk" || k === "sp" ? "fn" : k === "go" ? "go" : "";
+      h += '<button type="button" class="' + cls + '" data-k="' + k + '" aria-label="' + (lab[k] || k) + '">' + (lab[k] || k) + '</button>';
+    });
+    h += '</div>';
+    kp.innerHTML = h;
+    kp.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    kp.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.getAttribute("data-k")) { kpPress(b.getAttribute("data-k")); return; }
+      var a = b.getAttribute("data-kp");
+      if (a === "hide") { kpShow(false); if (document.activeElement) document.activeElement.blur(); }
+      if (a === "sys") { state.sysKb = true; save(); applyKbMode(); kpShow(false); if (lastInput) lastInput.focus(); }
+    });
+  }
+  function applyKbMode() {
+    $all(".ans-input").forEach(function (i) { i.setAttribute("inputmode", state.sysKb ? "text" : "none"); });
+    var t = $("#kb-toggle");
+    if (t) t.textContent = state.sysKb ? "חזרה למקלדת המספרים של האתר" : "מעדיפה את המקלדת הרגילה של הטלפון";
+  }
+  document.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (t.classList && t.classList.contains("ans-input")) {
+      lastInput = t; kpShow(true);
+      setTimeout(function () { var r = t.getBoundingClientRect(); if (r.top > window.innerHeight * 0.45 || r.top < 60) window.scrollBy({ top: r.top - window.innerHeight * 0.22, behavior: "smooth" }); }, 120);
+    }
+  });
+  document.addEventListener("focusout", function () {
+    setTimeout(function () { var a = document.activeElement; if (!(a && a.classList && a.classList.contains("ans-input"))) { /* keep pad open while it is being used */ } }, 50);
+  });
+  document.addEventListener("pointerdown", function (e) {
+    if (!e.target.closest("#kp") && !e.target.closest(".ans-input") && !e.target.closest("button")) { kpShow(false); }
+  });
+
+  // ---------- events ----------
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (!b) return;
+    var act = b.getAttribute("data-act"), secEl = b.closest("section.block"), sec = secEl ? secById[secEl.getAttribute("data-id")] : null;
+    if (act === "check" && sec) checkPractice(sec);
+    if (act === "reveal" && sec) revealPractice(sec);
+    if (act === "next" && sec) { renderQ(sec); var inp = $("#sec-" + sec.id + " input"); if (inp) inp.focus({ preventScroll: true }); }
+    if (act === "mock-submit") {
+      var unanswered = $all(".mockq input").filter(function (i) { return !i.value.trim(); }).length;
+      if (unanswered && !confirm("יש " + unanswered + " שאלות בלי תשובה. להגיש בכל זאת?")) return;
+      submitMock();
+    }
+    if (act === "mock-new") {
+      if (state.mock && !state.mock.submitted && $all(".mockq input").some(function (i) { return i.value.trim(); }) && !confirm("להתחיל מבחן דמה חדש? התשובות הנוכחיות יימחקו.")) return;
+      newMock(); renderMock(); applyKbMode(); $("#sec-mock").scrollIntoView({ behavior: "smooth" });
+    }
+    if (act === "reset-all") {
+      if (!confirm("למחוק את כל ההתקדמות בדף הזה?")) return;
+      var sys = state.sysKb;
+      try { localStorage.removeItem(KEY); } catch (er) { }
+      state = blank(); state.sysKb = sys;
+      C.sections.forEach(function (s) { if (s.gen !== "mock") renderQ(s); });
+      newMock(); renderMock(); applyKbMode(); updateAll();
+    }
+    if (act === "toggle-kb") { state.sysKb = !state.sysKb; save(); applyKbMode(); kpShow(false); }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t.classList || !t.classList.contains("ans-input")) return;
+    var art = t.closest(".mockq");
+    if (art && state.mock && !state.mock.submitted) { state.mock.answers[+art.getAttribute("data-i")] = t.value; save(); }
+    else if (!art) { if (t.className.indexOf("bad") >= 0) t.className = "ans-input"; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    var t = e.target;
+    if (!t.classList || !t.classList.contains("ans-input")) return;
+    e.preventDefault(); goKey(t);
+  });
+
+  // ---------- init ----------
+  buildSections();
+  C.sections.forEach(function (s) { if (s.gen !== "mock") renderQ(s); });
+  renderMock();
+  initKeypad();
+  applyKbMode();
+  todayBanner();
+  updateAll();
+  window.__quiz = { state: function () { return state; }, cur: cur, newQ: newQ };
+})();
+
+</script>
+</body>
+</html>
