@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e35d6a">
+<title>תרגול אנגלית יחידה 2 למיקה</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+<style>
+:root { --accent: #e35d6a; --accent-2: #f4a261; }
+:root {
+  --ink: #2b3350; --muted: #5c6585; --card: #ffffff;
+  --ok: #2a9d8f; --bad: #e76f51; --ok-bg: #d8f3ee; --bad-bg: #ffe1d8;
+  --shadow: 0 12px 30px rgba(43, 51, 80, 0.12); --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Arial Hebrew", "David", "Tahoma", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #ffe3d3 0%, transparent 55%),
+    radial-gradient(900px 500px at 110% 0%, #d7f3ee 0%, transparent 50%),
+    linear-gradient(180deg, #fff6eb 0%, #f3f0ff 100%);
+  min-height: 100vh; font-size: 18px; line-height: 1.6;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 14px 12px 80px; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 16px 20px; margin-bottom: 14px; }
+header.hero { position: relative; overflow: hidden; }
+header.hero:before { content: ""; position: absolute; inset: 0 0 0 auto; width: 10px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
+h1 { margin: 0 0 4px; font-size: 1.6rem; line-height: 1.3; }
+h2 { margin: 0 0 8px; font-size: 1.3rem; color: var(--accent); }
+h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+.sub { margin: 0 0 8px; color: var(--muted); font-size: 0.95rem; }
+.tip { background: #fff3cd; border: 2px solid #f4c56d; color: #5a430e; border-radius: 16px; padding: 10px 14px; font-size: 0.93rem; margin-top: 10px; }
+.note { background: #eef4ff; border: 2px solid #d5e2f7; border-radius: 16px; padding: 10px 14px; font-size: 0.93rem; margin: 10px 0; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+.btn { border: 0; border-radius: 14px; padding: 12px 18px; min-height: 48px; font-weight: 800; background: var(--accent); color: #fff; }
+.btn.ghost { background: #fff; color: var(--ink); border: 2px solid #e4e7f2; }
+.btn.small { padding: 8px 12px; min-height: 42px; font-size: 0.9rem; }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.stat { background: #f6f3ff; border-radius: 14px; padding: 8px 12px; min-width: 86px; text-align: center; flex: 1; }
+.stat b { display: block; font-size: 1.25rem; color: var(--accent); }
+.stat span { font-size: 0.75rem; color: var(--muted); }
+.sec { display: block; width: 100%; text-align: right; background: #fff; border: 2px solid #e4e7f2; border-radius: 18px; padding: 12px 14px; margin: 10px 0; color: var(--ink); }
+.sec:hover { border-color: var(--accent); }
+.sec .t { font-weight: 800; font-size: 1.08rem; }
+.sec .d { color: var(--muted); font-size: 0.88rem; }
+.bar { background: #ebedf5; height: 10px; border-radius: 10px; overflow: hidden; margin-top: 8px; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0; transition: width .3s; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.qmeta { color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.instr { font-weight: 800; margin: 6px 0 8px; }
+.prompt { font-size: 1.35rem; line-height: 1.5; margin: 8px 0 14px; overflow-wrap: anywhere; }
+.en { direction: ltr; text-align: left; unicode-bidi: isolate; }
+.en-inline { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.he-prompt { direction: rtl; text-align: right; font-size: 1.6rem; font-weight: 800; }
+.blank { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--accent); }
+.options { display: grid; gap: 10px; }
+.opt { width: 100%; text-align: center; min-height: 52px; border: 2px solid #e4e7f2; background: #f8f9fd; border-radius: 15px; padding: 10px 12px; font-size: 1.15rem; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.opt.he { direction: rtl; }
+.opt.ok, .ok-bg { background: var(--ok-bg) !important; border-color: var(--ok) !important; color: #145b40 !important; }
+.opt.bad, .bad-bg { background: var(--bad-bg) !important; border-color: var(--bad) !important; color: #7a2e1a !important; }
+.opt:disabled { opacity: 1; }
+input.ans { width: 100%; font: inherit; font-size: 1.25rem; direction: ltr; text-align: left; padding: 12px 14px; border: 2px solid #d9ddec; border-radius: 14px; min-height: 52px; }
+input.ans.ok { background: var(--ok-bg); border-color: var(--ok); }
+input.ans.bad { background: var(--bad-bg); border-color: var(--bad); }
+.feedback { margin-top: 14px; padding: 12px 14px; border-radius: 16px; line-height: 1.6; }
+.feedback.ok { background: var(--ok-bg); color: #145b40; }
+.feedback.bad { background: var(--bad-bg); color: #7a2e1a; }
+.feedback .en-line { direction: ltr; text-align: left; font-weight: 800; font-size: 1.1rem; }
+.next { margin-top: 12px; width: 100%; }
+.flash { perspective: 1000px; margin: 10px 0; }
+.flash .face { min-height: 190px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; border: 3px solid var(--accent); background: #fff; cursor: pointer; }
+.flash .face.back { background: #f6f3ff; }
+.flash .big { font-size: 2rem; font-weight: 800; }
+.flash .small { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+.passage { background: #f4f8ff; border: 2px solid #d5e2f7; border-radius: 16px; padding: 12px 14px; direction: ltr; text-align: left; font-size: 1.05rem; line-height: 1.7; }
+.passage h3 { margin-top: 0; text-align: center; }
+details.passage-box { margin-bottom: 12px; }
+details.passage-box summary { cursor: pointer; font-weight: 800; min-height: 44px; padding: 8px 0; }
+table.forms { width: 100%; border-collapse: collapse; direction: ltr; margin: 8px 0; font-size: 0.98rem; }
+table.forms th, table.forms td { border: 1px solid #e4e7f2; padding: 6px 8px; text-align: left; }
+table.forms th { background: #f6f3ff; }
+.tmpl { background: #fff; border: 2px dashed #d9ddec; border-radius: 14px; padding: 10px 12px; margin: 8px 0; }
+.tmpl .en-line { direction: ltr; text-align: left; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; }
+.chip { background: #f6f3ff; border-radius: 999px; padding: 4px 10px; font-weight: 700; font-size: 0.95rem; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #eef0f5; }
+.check input { width: 24px; height: 24px; margin-top: 4px; flex: 0 0 auto; accent-color: var(--accent); }
+textarea.draft { width: 100%; min-height: 190px; font: inherit; font-size: 1.1rem; direction: ltr; text-align: left; padding: 12px; border: 2px solid #d9ddec; border-radius: 14px; }
+.mistakes { margin: 10px 0; padding: 0; list-style: none; }
+.mistakes li { background: #fff7f4; border-radius: 12px; padding: 8px 10px; margin: 6px 0; font-size: 0.95rem; }
+.score-big { font-size: 2.4rem; font-weight: 800; color: var(--accent); text-align: center; }
+.hidden { display: none !important; }
+footer { color: var(--muted); font-size: 0.82rem; text-align: center; margin-top: 18px; }
+@media (max-width: 420px) { body { font-size: 17px; } .card { padding: 16px 12px 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="card hero">
+  <h1>שלום מיקה! 🌸</h1>
+  <p class="sub">תרגול אנגלית לקראת המבחן · יום רביעי 6.1.2027 · <span class="en-inline" dir="ltr">Think About It! Unit 2</span> · המורה: הילה סטבסקי</p>
+  <div class="stats">
+    <div class="stat"><b id="st-done">0</b><span>שאלות שענית</span></div>
+    <div class="stat"><b id="st-ok">0</b><span>תשובות נכונות</span></div>
+    <div class="stat"><b id="st-total">0</b><span>שאלות בסך הכול</span></div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="card">
+    <h2>מה מתרגלים כאן?</h2>
+    <p class="sub">לחצי על נושא כדי להתחיל. בכל נושא השאלות מופיעות בסדר אקראי, ויש משוב מיד אחרי כל תשובה. בסוף כל נושא תראי ציון. ההתקדמות נשמרת בטלפון הזה, רק בשבילך.</p>
+    <div id="sections"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn ghost small" id="reset-all">איפוס כל ההתקדמות</button></div>
+  </section>
+  <section class="card">
+    <h2>מה יהיה במבחן? (לפי דף המורה)</h2>
+    <ul>
+      <li>אוצר מילים: פירושי המילים שבעמוד 93 בספר. יהיו משימות של הקפת מילה או השלמת מילה חסרה במשפט.</li>
+      <li>כתיבת שם פרטי ושם משפחה, עם אות גדולה בתחילת כל שם, וכתיבת תאריך מלא עם היום ושם החודש.</li>
+      <li>דקדוק: <span class="en-inline" dir="ltr">Present Simple</span> בחיוב, בשלילה ובשאלה, ו־<span class="en-inline" dir="ltr">Possessives</span> (חוברת עבודה עמ' 73–75).</li>
+      <li>הבנת הנקרא: קריאת טקסט ומענה על שאלות. כדאי לחזור על מילות השאלה <span class="en-inline" dir="ltr">WH</span> ולהביא מרקרים.</li>
+      <li>כתיבה: <span class="en-inline" dir="ltr">A family day</span> או <span class="en-inline" dir="ltr">What do you do every week</span>, פסקה של 40–60 מילים. בונוס של 10 נקודות: 5 על הכתיבה ו־5 על <span class="en-inline" dir="ltr">Present Simple</span>.</li>
+    </ul>
+    <div class="tip"><b>שימי לב לאוצר המילים של יחידה 2:</b> בדף של המורה כתוב שצריך לדעת את פירושי המילים שבעמוד 93 בספר, אבל רשימת המילים עצמה לא מופיעה בדף. לכן כאן לא תמצאי את מילות היחידה. תרגלי אותן מהספר, עמ' 93. החלק של אוצר המילים כאן מתרגל את מה שכן כתוב בדף: מילות השאלה <span class="en-inline" dir="ltr">WH</span>, כתיבת שם פרטי ושם משפחה באות גדולה, וכתיבת תאריך מלא עם היום ושם החודש.</div>
+    <p class="sub">לחזרה: ספר עמ' 53–93, וחוברת עבודה עמ' 50–91.</p>
+  </section>
+</main>
+
+<main id="play" class="hidden">
+  <section class="card">
+    <div class="topbar">
+      <button type="button" class="btn ghost small" id="back">→ חזרה לנושאים</button>
+      <span class="qmeta" id="qmeta"></span>
+    </div>
+    <h2 id="sec-title"></h2>
+    <div class="bar"><i id="sec-bar"></i></div>
+    <div id="stage" tabindex="-1"></div>
+  </section>
+</main>
+
+<footer>התרגול נבנה לפי דף «חומר למבחן באנגלית ינואר 2027» של המורה. בהצלחה! 💪</footer>
+</div>
+
+<script>
+window.GIRL = {"id": "mika", "name": "מיקה", "emoji": "🌸", "accent": "#e35d6a", "accent2": "#f4a261"};
+window.DATA = {"sections": [{"id": "flash", "kind": "flash", "title": "1. כרטיסיות: מילות שאלה, ימים וחודשים", "desc": "הופכים כרטיסייה ורואים את הפירוש. אפשר מאנגלית לעברית או מעברית לאנגלית.", "intro": "לחצי על הכרטיסייה כדי להפוך אותה, ואז סמני «ידעתי» או «עוד לא ידעתי».", "cards": [{"en": "what", "he": "מה"}, {"en": "why", "he": "למה / מדוע"}, {"en": "where", "he": "איפה / היכן"}, {"en": "when", "he": "מתי"}, {"en": "who", "he": "מי"}, {"en": "which", "he": "איזה / איזו"}, {"en": "how", "he": "איך"}, {"en": "how many", "he": "כמה (עם דברים שאפשר לספור)"}, {"en": "how much", "he": "כמה (עם דברים שאי אפשר לספור, או מחיר)"}, {"en": "Sunday", "he": "יום ראשון"}, {"en": "Monday", "he": "יום שני"}, {"en": "Tuesday", "he": "יום שלישי"}, {"en": "Wednesday", "he": "יום רביעי"}, {"en": "Thursday", "he": "יום חמישי"}, {"en": "Friday", "he": "יום שישי"}, {"en": "Saturday", "he": "שבת"}, {"en": "January", "he": "ינואר"}, {"en": "February", "he": "פברואר"}, {"en": "March", "he": "מרץ"}, {"en": "April", "he": "אפריל"}, {"en": "May", "he": "מאי"}, {"en": "June", "he": "יוני"}, {"en": "July", "he": "יולי"}, {"en": "August", "he": "אוגוסט"}, {"en": "September", "he": "ספטמבר"}, {"en": "October", "he": "אוקטובר"}, {"en": "November", "he": "נובמבר"}, {"en": "December", "he": "דצמבר"}]}, {"id": "vocab", "kind": "quiz", "title": "2. מילות שאלה WH, ימים, חודשים, שמות ותאריכים", "desc": "49 שאלות: פירוש מאנגלית לעברית ומעברית לאנגלית, איות, בחירת מילת שאלה, אות גדולה בשמות ובתאריכים.", "items": [{"id": "v-eh-0", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "what", "options": ["מה", "למה / מדוע", "מתי", "איזה / איזו"], "answer": 0, "explain": "שואלים על דבר: [[What is your name?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-1", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "why", "options": ["למה / מדוע", "איפה / היכן", "מי", "איך"], "answer": 0, "explain": "שואלים על סיבה, והתשובה מתחילה ב־[[because]]: [[Why are you happy?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-2", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "where", "options": ["איפה / היכן", "מתי", "איזה / איזו", "כמה (עם דברים שאפשר לספור)"], "answer": 0, "explain": "שואלים על מקום: [[Where do you live?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-3", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "when", "options": ["מתי", "מי", "איך", "כמה (עם דברים שאי אפשר לספור, או מחיר)"], "answer": 0, "explain": "שואלים על זמן: [[When do you get up?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-4", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "who", "options": ["מי", "איזה / איזו", "כמה (עם דברים שאפשר לספור)", "מה"], "answer": 0, "explain": "שואלים על אדם: [[Who is your teacher?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-5", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "which", "options": ["איזה / איזו", "איך", "כמה (עם דברים שאי אפשר לספור, או מחיר)", "למה / מדוע"], "answer": 0, "explain": "שואלים כשבוחרים מתוך כמה אפשרויות: [[Which book do you like?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-6", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "how", "options": ["איך", "כמה (עם דברים שאפשר לספור)", "מה", "איפה / היכן"], "answer": 0, "explain": "שואלים על אופן: [[How do you go to school?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-7", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "how many", "options": ["כמה (עם דברים שאפשר לספור)", "כמה (עם דברים שאי אפשר לספור, או מחיר)", "למה / מדוע", "מתי"], "answer": 0, "explain": "שואלים על כמות של דברים שאפשר לספור: [[How many brothers do you have?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-eh-8", "type": "mc", "instr": "מה הפירוש של המילה?", "prompt": "how much", "options": ["כמה (עם דברים שאי אפשר לספור, או מחיר)", "מה", "איפה / היכן", "מי"], "answer": 0, "explain": "שואלים על כמות של דברים שאי אפשר לספור, או על מחיר: [[How much water do you drink?]]", "promptLang": "en", "optLang": "he"}, {"id": "v-he-0", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "מה", "options": ["what", "where", "who", "how many"], "answer": 0, "explain": "שואלים על דבר: [[What is your name?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-1", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "למה / מדוע", "options": ["why", "when", "which", "how much"], "answer": 0, "explain": "שואלים על סיבה, והתשובה מתחילה ב־[[because]]: [[Why are you happy?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-2", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "איפה / היכן", "options": ["where", "who", "how", "what"], "answer": 0, "explain": "שואלים על מקום: [[Where do you live?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-3", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "מתי", "options": ["when", "which", "how many", "why"], "answer": 0, "explain": "שואלים על זמן: [[When do you get up?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-4", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "מי", "options": ["who", "how", "how much", "where"], "answer": 0, "explain": "שואלים על אדם: [[Who is your teacher?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-5", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "איזה / איזו", "options": ["which", "how many", "what", "when"], "answer": 0, "explain": "שואלים כשבוחרים מתוך כמה אפשרויות: [[Which book do you like?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-6", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "איך", "options": ["how", "how much", "why", "who"], "answer": 0, "explain": "שואלים על אופן: [[How do you go to school?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-7", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "כמה (עם דברים שאפשר לספור)", "options": ["how many", "what", "where", "which"], "answer": 0, "explain": "שואלים על כמות של דברים שאפשר לספור: [[How many brothers do you have?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-he-8", "type": "mc", "instr": "איך אומרים באנגלית?", "prompt": "כמה (עם דברים שאי אפשר לספור, או מחיר)", "options": ["how much", "why", "when", "how"], "answer": 0, "explain": "שואלים על כמות של דברים שאי אפשר לספור, או על מחיר: [[How much water do you drink?]]", "promptLang": "he", "optLang": "en"}, {"id": "v-sp-0", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "מה", "answer": "what", "explain": "שואלים על דבר: [[What is your name?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-1", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "למה / מדוע", "answer": "why", "explain": "שואלים על סיבה, והתשובה מתחילה ב־[[because]]: [[Why are you happy?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-2", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "איפה / היכן", "answer": "where", "explain": "שואלים על מקום: [[Where do you live?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-3", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "מתי", "answer": "when", "explain": "שואלים על זמן: [[When do you get up?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-4", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "מי", "answer": "who", "explain": "שואלים על אדם: [[Who is your teacher?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-5", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "איזה / איזו", "answer": "which", "explain": "שואלים כשבוחרים מתוך כמה אפשרויות: [[Which book do you like?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-6", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "איך", "answer": "how", "explain": "שואלים על אופן: [[How do you go to school?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-7", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "כמה (עם דברים שאפשר לספור)", "answer": "how many", "explain": "שואלים על כמות של דברים שאפשר לספור: [[How many brothers do you have?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-sp-8", "type": "fill", "instr": "כתבי באנגלית את מילת השאלה:", "prompt": "כמה (עם דברים שאי אפשר לספור, או מחיר)", "answer": "how much", "explain": "שואלים על כמות של דברים שאי אפשר לספור, או על מחיר: [[How much water do you drink?]]", "promptLang": "he", "caseSensitive": false, "caps": false}, {"id": "v-use-0", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ is your name? – My name is Dana.", "options": ["What", "Where", "When"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-1", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ do you live? – I live in Israel.", "options": ["Where", "Who", "Why"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-2", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ do you get up? – At seven o'clock.", "options": ["When", "What", "Which"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-3", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ is your teacher? – Mrs. Levi.", "options": ["Who", "How", "Where"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-4", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ are you sad? – Because I am tired.", "options": ["Why", "When", "How"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-5", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ do you go to school? – By bus.", "options": ["How", "Who", "What"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-6", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ brothers do you have? – I have two brothers.", "options": ["How many", "How much", "How"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-7", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ is this shirt? – It is 50 shekels.", "options": ["How much", "How many", "Which"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-use-8", "type": "mc", "instr": "בחרי את מילת השאלה המתאימה לתשובה:", "prompt": "___ day do you like, Monday or Friday? – Friday.", "options": ["Which", "Who", "Why"], "answer": 0, "explain": "קוראים את התשובה כדי לדעת על מה שואלים: דבר, מקום, זמן, אדם, סיבה, אופן או כמות.", "promptLang": "en", "optLang": "en"}, {"id": "v-day-0", "type": "fill", "instr": "כתבי באנגלית את היום, עם אות גדולה בהתחלה:", "prompt": "יום ראשון", "answer": "Sunday", "explain": "שמות של ימים נכתבים תמיד באות גדולה.", "promptLang": "he", "caseSensitive": true, "caps": true}, {"id": "v-day-1", "type": "mc", "instr": "בחרי את הכתיבה הנכונה של היום:", "prompt": "יום שלישי", "options": ["Tuesday", "Wednesday", "Friday", "tuesday"], "answer": 0, "explain": "שמות של ימים נכתבים תמיד באות גדולה.", "promptLang": "he", "optLang": "en"}, {"id": "v-day-2", "type": "fill", "instr": "כתבי באנגלית את היום, עם אות גדולה בהתחלה:", "prompt": "יום רביעי", "answer": "Wednesday", "explain": "שמות של ימים נכתבים תמיד באות גדולה.", "promptLang": "he", "caseSensitive": true, "caps": true}, {"id": "v-day-3", "type": "mc", "instr": "בחרי את הכתיבה הנכונה של היום:", "prompt": "יום שישי", "options": ["Friday", "Saturday", "Monday", "friday"], "answer": 0, "explain": "שמות של ימים נכתבים תמיד באות גדולה.", "promptLang": "he", "optLang": "en"}, {"id": "v-mon-0", "type": "mc", "instr": "בחרי את הכתיבה הנכונה של החודש:", "prompt": "ינואר", "options": ["January", "March", "June", "january"], "answer": 0, "explain": "שמות של חודשים נכתבים תמיד באות גדולה.", "promptLang": "he", "optLang": "en"}, {"id": "v-mon-1", "type": "fill", "instr": "כתבי באנגלית את החודש, עם אות גדולה בהתחלה:", "prompt": "מאי", "answer": "May", "explain": "שמות של חודשים נכתבים תמיד באות גדולה.", "promptLang": "he", "caseSensitive": true, "caps": true}, {"id": "v-mon-2", "type": "mc", "instr": "בחרי את הכתיבה הנכונה של החודש:", "prompt": "ספטמבר", "options": ["September", "November", "February", "september"], "answer": 0, "explain": "שמות של חודשים נכתבים תמיד באות גדולה.", "promptLang": "he", "optLang": "en"}, {"id": "v-name-0", "type": "fill", "instr": "כתבי את השם נכון, עם אות גדולה בתחילת השם הפרטי ובתחילת שם המשפחה:", "prompt": "dana levi", "answer": "Dana Levi", "explain": "שם פרטי ושם משפחה נכתבים כל אחד באות גדולה.", "promptLang": "en", "caseSensitive": true, "caps": true}, {"id": "v-name-1", "type": "mc", "instr": "בחרי את הכתיבה הנכונה של השם הפרטי ושם המשפחה:", "prompt": "noa cohen", "options": ["Noa Cohen", "noa cohen", "Noa cohen", "noa Cohen"], "answer": 0, "explain": "שם פרטי ושם משפחה נכתבים כל אחד באות גדולה.", "promptLang": "en", "optLang": "en"}, {"id": "v-name-2", "type": "fill", "instr": "כתבי את השם נכון, עם אות גדולה בתחילת השם הפרטי ובתחילת שם המשפחה:", "prompt": "adam mizrahi", "answer": "Adam Mizrahi", "explain": "שם פרטי ושם משפחה נכתבים כל אחד באות גדולה.", "promptLang": "en", "caseSensitive": true, "caps": true}, {"id": "v-date-0", "type": "fill", "instr": "כתבי תאריך מלא: יום רביעי, 6 בינואר 2027", "prompt": "", "answer": "Wednesday, 6 January 2027", "explain": "כותבים את היום ואת שם החודש באות גדולה.", "promptLang": "he", "caseSensitive": true, "caps": true, "accept": ["Wednesday 6 January 2027", "Wednesday, January 6, 2027", "Wednesday, January 6 2027"], "commaOptional": true}, {"id": "v-date-1", "type": "fill", "instr": "כתבי תאריך מלא: יום ראשון, 3 במאי", "prompt": "", "answer": "Sunday, 3 May", "explain": "כותבים את היום ואת שם החודש באות גדולה.", "promptLang": "he", "caseSensitive": true, "caps": true, "accept": ["Sunday 3 May", "Sunday, May 3", "Sunday, May 3rd"], "commaOptional": true}, {"id": "v-date-mc", "type": "mc", "instr": "בחרי את התאריך שכתוב נכון:", "prompt": "יום שני, 1 ביוני", "options": ["Monday, 1 June", "monday, 1 june", "Monday, 1 june", "monday, 1 June"], "answer": 0, "explain": "גם היום וגם שם החודש נכתבים באות גדולה.", "promptLang": "he", "optLang": "en"}]}, {"id": "ps", "kind": "quiz", "title": "3. Present Simple – חיוב, שלילה ושאלות", "desc": "28 שאלות: ה־s בגוף שלישי, don't / doesn't, Do / Does ותשובות קצרות.", "items": [{"id": "ps-amc-0", "type": "mc", "instr": "בחרי את הצורה הנכונה (חיוב):", "prompt": "She ___ TV every evening.", "options": ["watches", "watch", "watching"], "answer": 0, "explain": "[[she]] – מוסיפים [[es]] כי הפועל מסתיים ב־[[ch]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-amc-1", "type": "mc", "instr": "בחרי את הצורה הנכונה (חיוב):", "prompt": "They ___ football on Friday.", "options": ["play", "plays", "playing"], "answer": 0, "explain": "[[they]] – הפועל נשאר בלי [[s]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-amc-2", "type": "mc", "instr": "בחרי את הצורה הנכונה (חיוב):", "prompt": "My brother ___ to school by bus.", "options": ["goes", "go", "gos"], "answer": 0, "explain": "[[My brother]] = [[he]], ולכן [[go]] → [[goes]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-amc-3", "type": "mc", "instr": "בחרי את הצורה הנכונה (חיוב):", "prompt": "I ___ my homework after school.", "options": ["do", "does", "doing"], "answer": 0, "explain": "[[I]] – הפועל נשאר [[do]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-amc-4", "type": "mc", "instr": "בחרי את הצורה הנכונה (חיוב):", "prompt": "He ___ a dog.", "options": ["has", "have", "haves"], "answer": 0, "explain": "[[have]] עם [[he / she / it]] הופך ל־[[has]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-amc-5", "type": "mc", "instr": "בחרי את הצורה הנכונה (חיוב):", "prompt": "We ___ dinner at seven o'clock.", "options": ["have", "has", "haves"], "answer": 0, "explain": "[[we]] – נשאר [[have]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-af-0", "type": "fill", "instr": "כתבי את הפועל בסוגריים בצורה הנכונה (חיוב):", "prompt": "My mother ___ (cook) dinner every day.", "answer": "cooks", "explain": "My mother = she.", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "ps-af-1", "type": "fill", "instr": "כתבי את הפועל בסוגריים בצורה הנכונה (חיוב):", "prompt": "The children ___ (play) in the park.", "answer": "play", "explain": "The children = they (רבים).", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "ps-af-2", "type": "fill", "instr": "כתבי את הפועל בסוגריים בצורה הנכונה (חיוב):", "prompt": "My father ___ (study) English.", "answer": "studies", "explain": "פועל שמסתיים ב־עיצור + [[y]]: מורידים [[y]] ומוסיפים [[ies]].", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "ps-af-3", "type": "fill", "instr": "כתבי את הפועל בסוגריים בצורה הנכונה (חיוב):", "prompt": "It ___ (rain) a lot in winter.", "answer": "rains", "explain": "[[it]] – מוסיפים [[s]].", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "ps-nmc-0", "type": "mc", "instr": "בחרי את הצורה הנכונה (שלילה):", "prompt": "I ___ like milk.", "options": ["don't", "doesn't", "not"], "answer": 0, "explain": "[[I / you / we / they]] → [[don't]] + פועל.", "promptLang": "en", "optLang": "en"}, {"id": "ps-nmc-1", "type": "mc", "instr": "בחרי את הצורה הנכונה (שלילה):", "prompt": "She ___ eat meat.", "options": ["doesn't", "don't", "isn't"], "answer": 0, "explain": "[[he / she / it]] → [[doesn't]] + פועל.", "promptLang": "en", "optLang": "en"}, {"id": "ps-nmc-2", "type": "mc", "instr": "בחרי את הצורה הנכונה (שלילה):", "prompt": "He doesn't ___ TV in the morning.", "options": ["watch", "watches", "watching"], "answer": 0, "explain": "אחרי [[doesn't]] הפועל חוזר לצורת הבסיס, בלי [[s]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-nmc-3", "type": "mc", "instr": "בחרי את הצורה הנכונה (שלילה):", "prompt": "They ___ go to school on Saturday.", "options": ["don't", "doesn't", "aren't"], "answer": 0, "explain": "[[they]] → [[don't]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-nf-0", "type": "fill", "instr": "כתבי את השלילה:", "prompt": "Tom ___ (not / like) vegetables.", "answer": "doesn't like", "explain": "[[Tom]] = [[he]] → [[doesn't]] + [[like]].", "promptLang": "en", "caseSensitive": false, "caps": false, "accept": ["does not like"]}, {"id": "ps-nf-1", "type": "fill", "instr": "כתבי את השלילה:", "prompt": "We ___ (not / watch) TV on Friday.", "answer": "don't watch", "explain": "[[we]] → [[don't]] + פועל.", "promptLang": "en", "caseSensitive": false, "caps": false, "accept": ["do not watch"]}, {"id": "ps-nf-2", "type": "fill", "instr": "כתבי את השלילה:", "prompt": "My cat ___ (not / sleep) at night.", "answer": "doesn't sleep", "explain": "[[My cat]] = [[it]] → [[doesn't]].", "promptLang": "en", "caseSensitive": false, "caps": false, "accept": ["does not sleep"]}, {"id": "ps-qmc-0", "type": "mc", "instr": "בחרי את הצורה הנכונה (שאלה):", "prompt": "___ you like pizza?", "options": ["Do", "Does", "Are"], "answer": 0, "explain": "שאלה עם [[you]] מתחילה ב־[[Do]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-qmc-1", "type": "mc", "instr": "בחרי את הצורה הנכונה (שאלה):", "prompt": "___ she live in Haifa?", "options": ["Does", "Do", "Is"], "answer": 0, "explain": "שאלה עם [[she]] מתחילה ב־[[Does]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-qmc-2", "type": "mc", "instr": "בחרי את הצורה הנכונה (שאלה):", "prompt": "Does he ___ football?", "options": ["play", "plays", "playing"], "answer": 0, "explain": "אחרי [[Does]] הפועל בצורת הבסיס, בלי [[s]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-qmc-3", "type": "mc", "instr": "בחרי את הצורה הנכונה (שאלה):", "prompt": "Where ___ they live?", "options": ["do", "does", "are"], "answer": 0, "explain": "[[they]] → [[do]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-qmc-4", "type": "mc", "instr": "בחרי את הצורה הנכונה (שאלה):", "prompt": "What time ___ your father get up?", "options": ["does", "do", "is"], "answer": 0, "explain": "[[your father]] = [[he]] → [[does]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-qmc-5", "type": "mc", "instr": "בחרי את הצורה הנכונה (שאלה):", "prompt": "___ your parents work on Sunday?", "options": ["Do", "Does", "Are"], "answer": 0, "explain": "[[your parents]] = [[they]] → [[Do]].", "promptLang": "en", "optLang": "en"}, {"id": "ps-qf-0", "type": "fill", "instr": "השלימי את השאלה או התשובה:", "prompt": "___ your brother like dogs? – Yes, he does.", "answer": "Does", "explain": "[[your brother]] = [[he]], והתשובה [[he does]], לכן [[Does]].", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "ps-qf-1", "type": "fill", "instr": "השלימי את השאלה או התשובה:", "prompt": "Do you like chocolate? – Yes, I ___.", "answer": "do", "explain": "תשובה קצרה: [[Yes, I do.]]", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "ps-qf-2", "type": "fill", "instr": "השלימי את השאלה או התשובה:", "prompt": "Does she read books? – No, she ___.", "answer": "doesn't", "explain": "תשובה קצרה בשלילה: [[No, she doesn't.]]", "promptLang": "en", "caseSensitive": false, "caps": false, "accept": ["does not"]}, {"id": "ps-fix-0", "type": "fill", "instr": "במשפט יש טעות. כתבי את המשפט המתוקן:", "prompt": "She go to school by bus.", "answer": "She goes to school by bus.", "explain": "[[She]] – צריך [[goes]].", "promptLang": "en", "caseSensitive": false, "caps": false, "placeholder": "כתבי את המשפט המתוקן"}, {"id": "ps-fix-1", "type": "fill", "instr": "במשפט יש טעות. כתבי את המשפט המתוקן:", "prompt": "He don't like fish.", "answer": "He doesn't like fish.", "explain": "[[He]] – בשלילה [[doesn't]].", "promptLang": "en", "caseSensitive": false, "caps": false, "placeholder": "כתבי את המשפט המתוקן"}]}, {"id": "poss", "kind": "quiz", "title": "4. Possessives – שייכות", "desc": "17 שאלות: my / your / his / her / its / our / their, ושייכות עם 's.", "items": [{"id": "po-mc-0", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "I have a dog. ___ dog is small.", "options": ["My", "Your", "His"], "answer": 0, "explain": "[[I]] → [[my]] (שלי).", "promptLang": "en", "optLang": "en"}, {"id": "po-mc-1", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "You have a new bag. Is this ___ bag?", "options": ["your", "my", "her"], "answer": 0, "explain": "[[you]] → [[your]] (שלך).", "promptLang": "en", "optLang": "en"}, {"id": "po-mc-2", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "Tom has a bike. ___ bike is red.", "options": ["His", "Her", "Its"], "answer": 0, "explain": "[[Tom]] = [[he]] → [[his]] (שלו).", "promptLang": "en", "optLang": "en"}, {"id": "po-mc-3", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "Dana loves her cat. ___ cat is white.", "options": ["Her", "His", "Their"], "answer": 0, "explain": "[[Dana]] = [[she]] → [[her]] (שלה).", "promptLang": "en", "optLang": "en"}, {"id": "po-mc-4", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "The dog has a ball. ___ ball is blue.", "options": ["Its", "It's", "His"], "answer": 0, "explain": "[[The dog]] = [[it]] → [[its]] (שלו, של חיה או חפץ). [[It's]] = [[it is]].", "promptLang": "en", "optLang": "en"}, {"id": "po-mc-5", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "We have a garden. ___ garden is big.", "options": ["Our", "Their", "Your"], "answer": 0, "explain": "[[we]] → [[our]] (שלנו).", "promptLang": "en", "optLang": "en"}, {"id": "po-mc-6", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "They have a car. ___ car is black.", "options": ["Their", "Our", "Its"], "answer": 0, "explain": "[[they]] → [[their]] (שלהם).", "promptLang": "en", "optLang": "en"}, {"id": "po-mc-7", "type": "mc", "instr": "בחרי את מילת השייכות הנכונה:", "prompt": "This is ___ room. I sleep here.", "options": ["my", "his", "their"], "answer": 0, "explain": "«אני ישנה כאן» → החדר שלי: [[my]].", "promptLang": "en", "optLang": "en"}, {"id": "po-f-0", "type": "fill", "instr": "כתבי את מילת השייכות של מילת הגוף שבסוגריים:", "prompt": "She has a sister. ___ sister is a teacher. (she)", "answer": "Her", "explain": "[[she]] → [[her]].", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "po-f-1", "type": "fill", "instr": "כתבי את מילת השייכות של מילת הגוף שבסוגריים:", "prompt": "He has a phone. ___ phone is new. (he)", "answer": "His", "explain": "[[he]] → [[his]].", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "po-f-2", "type": "fill", "instr": "כתבי את מילת השייכות של מילת הגוף שבסוגריים:", "prompt": "We have a dog. ___ dog likes to run. (we)", "answer": "Our", "explain": "[[we]] → [[our]].", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "po-f-3", "type": "fill", "instr": "כתבי את מילת השייכות של מילת הגוף שבסוגריים:", "prompt": "They have two children. ___ children are happy. (they)", "answer": "Their", "explain": "[[they]] → [[their]].", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "po-s-0", "type": "fill", "instr": "כתבי את הצירוף עם 's:", "prompt": "This is Tom___ bag.", "answer": "Tom's bag", "explain": "שייכות של אדם: מוסיפים לשם 's.", "promptLang": "en", "caseSensitive": false, "caps": false, "accept": ["Tom's"]}, {"id": "po-s-1", "type": "fill", "instr": "כתבי את המילה עם 's:", "prompt": "The ___ (girl) bike is new.", "answer": "girl's", "explain": "[[the girl's bike]] = האופניים של הילדה.", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "po-s-2", "type": "fill", "instr": "כתבי את המילה עם 's:", "prompt": "This is my ___ (sister) room.", "answer": "sister's", "explain": "[[my sister's room]] = החדר של אחותי.", "promptLang": "en", "caseSensitive": false, "caps": false}, {"id": "po-smc-0", "type": "mc", "instr": "בחרי את הצורה הנכונה:", "prompt": "This is my ___ ball. (dog)", "options": ["dog's", "dogs", "dog"], "answer": 0, "explain": "הכדור של הכלב: [[the dog's ball]].", "promptLang": "en", "optLang": "en"}, {"id": "po-smc-1", "type": "mc", "instr": "בחרי את הצורה הנכונה:", "prompt": "___ brother is tall. (שייך ל־she)", "options": ["Her", "His", "Hers"], "answer": 0, "explain": "לפני שם עצם משתמשים ב־[[her]]: [[her brother]].", "promptLang": "en", "optLang": "en"}]}, {"id": "read", "kind": "quiz", "title": "5. הבנת הנקרא", "desc": "טקסט קצר על משפחה, «A Day in the Levi Family», ו־10 שאלות הבנה.", "items": [{"id": "rd-0", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "How old is Noa?", "options": ["She is eleven.", "She is ten.", "She is twelve."], "answer": 0, "explain": "בטקסט: [[I am eleven years old.]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-1", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "Who is Max?", "options": ["The family dog", "Noa's brother", "Noa's friend"], "answer": 0, "explain": "[[our dog, Max]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-2", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "What time does Noa get up?", "options": ["At seven o'clock", "At eight o'clock", "At six o'clock"], "answer": 0, "explain": "[[I get up at seven o'clock.]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-3", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "What does Adam eat in the morning?", "options": ["Cereal", "Sandwiches", "Eggs"], "answer": 0, "explain": "[[Adam doesn't like sandwiches, so he eats cereal.]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-4", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "How does Adam go to school?", "options": ["By bus", "He walks", "By car"], "answer": 0, "explain": "[[Adam goes by bus.]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-5", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "What does Noa do after school?", "options": ["She does her homework and plays with Max.", "She plays football.", "She visits her grandmother."], "answer": 0, "explain": "[[After school I do my homework and play with Max.]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-6", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "Who washes the dishes?", "options": ["Noa's father", "Noa's mother", "Adam"], "answer": 0, "explain": "[[my father washes the dishes]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-7", "type": "mc", "instr": "קראי את הטקסט ובחרי את התשובה הנכונה:", "prompt": "When does the family visit their grandmother?", "options": ["On Friday", "On Saturday", "Every day"], "answer": 0, "explain": "[[On Friday we visit our grandmother.]]", "promptLang": "en", "optLang": "en"}, {"id": "rd-8", "type": "fill", "instr": "קראי את הטקסט ועני באנגלית, במילים מהטקסט:", "prompt": "Where does Noa play with Max?", "answer": "in the garden", "explain": "[[play with Max in the garden]]", "promptLang": "en", "caseSensitive": false, "caps": false, "accept": ["the garden", "garden"]}, {"id": "rd-9", "type": "fill", "instr": "קראי את הטקסט ועני באנגלית, במילים מהטקסט:", "prompt": "Who cooks a big dinner on Friday?", "answer": "their grandmother", "explain": "[[She cooks a big dinner for us.]] – הסבתא.", "promptLang": "en", "caseSensitive": false, "caps": false, "accept": ["grandmother", "the grandmother", "Noa's grandmother", "her grandmother"]}], "passage": {"title": "A Day in the Levi Family", "paras": ["My name is Noa Levi. I am eleven years old. I live with my family: my mother, my father, my brother Adam and our dog, Max.", "Every morning I get up at seven o'clock. I wash my face and eat breakfast with my family. My mother drinks coffee and my father makes sandwiches. Adam doesn't like sandwiches, so he eats cereal.", "At eight o'clock we go to school. I walk to school with my friend, but Adam goes by bus. After school I do my homework and play with Max in the garden. Adam plays football with his friends.", "In the evening we eat dinner together. After dinner my father washes the dishes and my mother reads a book. On Friday we visit our grandmother. She cooks a big dinner for us. I love Fridays!"]}}, {"id": "write", "kind": "write", "title": "6. הכנה לכתיבה: יום בחיי המשפחה / השבוע שלי", "desc": "תבנית לפסקה, ביטויי זמן, פעלים ב־Present Simple, טיוטה ורשימת בדיקה."}], "writing": {"intro": "במבחן תכתבי פסקה תיאורית של 40–60 מילים: [[A family day]] או [[What do you do every week]]. כאן אין ציון, רק הכנה: תבנית, ביטויים שימושיים ומקום לטיוטה.", "task": "לפי המורה, בכתיבה צריך להשתמש ב־[[to be]], ב־[[Present Simple]] וב־[[have / has]], ולשמור על כללי הכתיבה: אות גדולה בתחילת משפט, נקודה בסוף משפט, איות נכון ומבנה משפט תקין. יש בונוס של 10 נקודות: 5 על הכתיבה ו־5 על [[Present Simple]].", "template": [{"part": "1. פתיחה – מי אני ומי במשפחה שלי", "lines": ["My name is ___.", "I am ___ years old.", "I live with my family: my mother, my father, my ___ and my ___."]}, {"part": "2. בוקר", "lines": ["Every morning I get up at ___ o'clock.", "I eat breakfast with my family.", "My mother drinks coffee and my father makes sandwiches."]}, {"part": "3. בית הספר ואחר הצהריים", "lines": ["I go to school at ___.", "After school I do my homework.", "My brother plays football with his friends."]}, {"part": "4. ערב", "lines": ["In the evening we eat dinner together.", "After dinner I read a book / watch TV.", "I go to bed at ___ o'clock."]}, {"part": "5. השבוע / סוף השבוע וסיום", "lines": ["On Monday I have ___ class.", "On Friday we visit my grandmother.", "On Saturday we go to the park.", "I love my family and our week!"]}], "time": ["every day", "every morning", "every week", "in the morning", "in the afternoon", "in the evening", "at seven o'clock", "on Sunday", "on Friday", "after school", "before dinner", "then"], "phrases": ["I get up", "I eat breakfast", "I go to school", "I do my homework", "I play with my friends", "I help my mother", "she cooks dinner", "he washes the dishes", "we eat together", "we visit our grandparents", "I have a dog", "she has a cat", "my brother doesn't like...", "we don't go to school on Saturday"], "linkers": ["and", "but", "so", "because", "then", "after that", "also"], "checklist": ["כתבתי 40–60 מילים.", "כל משפט מתחיל באות גדולה ונגמר בנקודה.", "השם הפרטי ושם המשפחה כתובים באות גדולה, וגם הימים ([[Friday]], [[Sunday]]).", "עם [[he / she / it]] הוספתי [[s]] לפועל: [[she cooks]], [[he plays]].", "השתמשתי נכון ב־[[have / has]] וב־[[am / is / are]].", "השתמשתי נכון במילות שייכות: [[my]], [[his]], [[her]], [[our]].", "השתמשתי בביטויי זמן, כמו [[every morning]] ו־[[on Friday]].", "בדקתי את האיות של המילים."]}};
+</script>
+<script>
+(function () {
+  "use strict";
+  var G = window.GIRL, D = window.DATA;
+  var KEY = "kodkod-" + G.id + "-english-unit2-6-1";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  // Renders text: [[english]] becomes an LTR span. "___" becomes a blank line.
+  function fmt(s) {
+    var out = esc(s).replace(/\[\[(.+?)\]\]/g, '<span class="en-inline" dir="ltr">$1</span>');
+    return out.replace(/___/g, '<span class="blank">&nbsp;</span>');
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function norm(s, caseSensitive) {
+    s = String(s == null ? "" : s).replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'").replace(/\s+/g, " ").trim();
+    s = s.replace(/[.!?]+$/, "").trim();
+    return caseSensitive ? s : s.toLowerCase();
+  }
+
+  var state = load();
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.v === 1) return s; } catch (e) {}
+    return { v: 1, sec: {}, flash: {}, checks: {}, draft: "" };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function secState(id) { if (!state.sec[id]) state.sec[id] = { order: null, pos: 0, answers: {}, best: null, runs: 0 }; return state.sec[id]; }
+
+  var SECTIONS = D.sections;
+  function itemsOf(sec) { return sec.items; }
+  function findItem(sec, id) { for (var i = 0; i < sec.items.length; i++) if (sec.items[i].id === id) return sec.items[i]; return null; }
+
+  // ---------- Home ----------
+  function renderHome() {
+    $("#home").classList.remove("hidden"); $("#play").classList.add("hidden");
+    var html = "", totDone = 0, totOk = 0, tot = 0;
+    SECTIONS.forEach(function (sec) {
+      var line = "", pct = 0;
+      if (sec.kind === "quiz") {
+        var st = secState(sec.id), n = sec.items.length, answered = Object.keys(st.answers).length;
+        var ok = 0; Object.keys(st.answers).forEach(function (k) { if (st.answers[k].ok) ok++; });
+        tot += n; totDone += answered; totOk += ok; pct = Math.round(answered / n * 100);
+        if (answered === 0) line = n + " שאלות · עוד לא התחלת";
+        else if (answered < n) line = "ענית על " + answered + " מתוך " + n + " · נכונות: " + ok;
+        else line = "סיימת! ציון אחרון: \u200e" + ok + "/" + n + (st.best != null ? " · הכי טוב: \u200e" + st.best + "/" + n : "");
+      } else if (sec.kind === "flash") {
+        var known = 0; sec.cards.forEach(function (c, i) { if (state.flash[i]) known++; });
+        pct = Math.round(known / sec.cards.length * 100);
+        line = sec.cards.length + " כרטיסיות · ידעתי: " + known;
+      } else {
+        var ch = 0; D.writing.checklist.forEach(function (c, i) { if (state.checks[i]) ch++; });
+        pct = Math.round(ch / D.writing.checklist.length * 100);
+        line = "תבנית, ביטויים ורשימת בדיקה · סימנת " + ch + "/" + D.writing.checklist.length;
+      }
+      html += '<button type="button" class="sec" data-open="' + sec.id + '"><div class="t">' + esc(sec.title) + '</div><div class="d">' + esc(sec.desc) + '</div><div class="d">' + esc(line) + '</div><div class="bar"><i style="width:' + pct + '%"></i></div></button>';
+    });
+    $("#sections").innerHTML = html;
+    updateHeader();
+  }
+
+  function updateHeader() {
+    var totDone = 0, totOk = 0, tot = 0;
+    SECTIONS.forEach(function (sec) {
+      if (sec.kind !== "quiz") return;
+      var st = secState(sec.id);
+      tot += sec.items.length; totDone += Object.keys(st.answers).length;
+      Object.keys(st.answers).forEach(function (k) { if (st.answers[k].ok) totOk++; });
+    });
+    $("#st-done").textContent = totDone; $("#st-ok").textContent = totOk; $("#st-total").textContent = tot;
+  }
+
+  // ---------- Section player ----------
+  var cur = null;
+  function openSection(id) {
+    cur = SECTIONS.filter(function (s) { return s.id === id; })[0];
+    if (!cur) return;
+    $("#home").classList.add("hidden"); $("#play").classList.remove("hidden");
+    $("#sec-title").textContent = cur.title;
+    if (cur.kind === "quiz") {
+      var st = secState(cur.id);
+      if (!st.order || st.order.length !== cur.items.length) startRun(cur, false);
+      renderQuiz();
+    } else if (cur.kind === "flash") { renderFlash(0, "en"); }
+    else renderWriting();
+    window.scrollTo(0, 0);
+  }
+  function startRun(sec, reshuffle) {
+    var st = secState(sec.id);
+    st.order = shuffle(sec.items.map(function (it) { return it.id; }));
+    st.pos = 0; st.answers = {}; st.optOrder = {};
+    save();
+    updateHeader();
+  }
+
+  function renderQuiz() {
+    var st = secState(cur.id), n = cur.items.length;
+    // move pos to first unanswered in order if current already answered? keep pos.
+    if (st.pos >= n) { renderSummary(); return; }
+    var it = findItem(cur, st.order[st.pos]);
+    $("#qmeta").textContent = "שאלה " + (st.pos + 1) + " מתוך " + n;
+    $("#sec-bar").style.width = Math.round(Object.keys(st.answers).length / n * 100) + "%";
+    var h = "";
+    if (cur.passage) {
+      h += '<details class="passage-box"' + (st.pos === 0 ? " open" : "") + '><summary>📖 הטקסט (לחצי כדי לפתוח או לסגור)</summary><div class="passage"><h3>' + esc(cur.passage.title) + '</h3>' + cur.passage.paras.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</div></details>';
+    }
+    h += '<div class="instr">' + fmt(it.instr) + '</div>';
+    var promptCls = it.promptLang === "he" ? "prompt he-prompt" : "prompt en";
+    h += '<div class="' + promptCls + '">' + (it.promptLang === "he" ? esc(it.prompt) : esc(it.prompt).replace(/___/g, '<span class="blank">&nbsp;</span>')) + '</div>';
+    if (it.hint) h += '<p class="sub">' + fmt(it.hint) + '</p>';
+    if (it.type === "mc") {
+      if (!st.optOrder) st.optOrder = {};
+      if (!st.optOrder[it.id]) { st.optOrder[it.id] = shuffle(it.options.map(function (_, i) { return i; })); save(); }
+      h += '<div class="options">' + st.optOrder[it.id].map(function (oi) {
+        var o = it.options[oi];
+        return '<button type="button" class="opt' + (it.optLang === "he" ? " he" : " en") + '" data-opt="' + oi + '">' + esc(o) + '</button>';
+      }).join("") + '</div>';
+    } else {
+      h += '<form id="fill-form" autocomplete="off"><input class="ans" id="fill-in" type="text" inputmode="text" autocapitalize="' + (it.caps ? "sentences" : "off") + '" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="' + esc(it.placeholder || "כתבי באנגלית") + '"><div class="row" style="margin-top:10px"><button type="submit" class="btn" id="fill-check">בדיקה</button></div></form>';
+    }
+    h += '<div id="fb"></div>';
+    $("#stage").innerHTML = h;
+    var prev = st.answers[it.id];
+    if (prev) showResult(it, prev.given, prev.ok, true);
+    else if (it.type === "fill") { var inp = $("#fill-in"); if (inp && window.innerWidth > 900) inp.focus(); }
+  }
+
+  function checkAnswer(it, given) {
+    if (it.type === "mc") return given === it.answer;
+    var g = norm(given, it.caseSensitive);
+    if (!g) return false;
+    var acc = [it.answer].concat(it.accept || []);
+    return acc.some(function (a) {
+      if (norm(a, it.caseSensitive) === g) return true;
+      if (it.caseSensitive && it.commaOptional) {
+        return norm(a, true).replace(/,/g, "") === g.replace(/,/g, "");
+      }
+      return false;
+    });
+  }
+  function correctText(it) { return it.type === "mc" ? it.options[it.answer] : it.answer; }
+
+  function answer(given) {
+    var st = secState(cur.id), it = findItem(cur, st.order[st.pos]);
+    if (st.answers[it.id]) return;
+    var ok = checkAnswer(it, given);
+    st.answers[it.id] = { given: given, ok: ok };
+    if (Object.keys(st.answers).length === cur.items.length) {
+      var score = 0; Object.keys(st.answers).forEach(function (k) { if (st.answers[k].ok) score++; });
+      st.last = score; st.best = st.best == null ? score : Math.max(st.best, score); st.runs = (st.runs || 0) + 1;
+    }
+    save();
+    updateHeader();
+    showResult(it, given, ok, false);
+  }
+
+  function showResult(it, given, ok, restored) {
+    var st = secState(cur.id), n = cur.items.length;
+    if (it.type === "mc") {
+      $$(".opt").forEach(function (b) {
+        b.disabled = true;
+        var oi = Number(b.getAttribute("data-opt"));
+        if (oi === it.answer) b.classList.add("ok");
+        else if (oi === given) b.classList.add("bad");
+      });
+    } else {
+      var inp = $("#fill-in");
+      if (inp) { inp.value = given; inp.disabled = true; inp.classList.add(ok ? "ok" : "bad"); }
+      var btn = $("#fill-check"); if (btn) btn.disabled = true;
+    }
+    var h = '<div class="feedback ' + (ok ? "ok" : "bad") + '">';
+    h += ok ? "<b>נכון! 🎉</b>" : "<b>לא בדיוק.</b>";
+    if (!ok && it.type === "fill" && String(given).trim()) h += ' כתבת: <span class="en-inline" dir="ltr">' + esc(given) + '</span>';
+    if (!ok || it.type === "fill") {
+      var ct = correctText(it);
+      h += '<div class="en-line">✔ ' + esc(it.full || ct) + '</div>';
+      if (it.type === "fill" && it.accept && it.accept.length) h += '<div>גם נכון: <span class="en-inline" dir="ltr">' + it.accept.map(esc).join(" / ") + '</span></div>';
+    }
+    if (it.explain) h += '<div>' + fmt(it.explain) + '</div>';
+    h += '</div>';
+    var last = st.pos === n - 1;
+    var allDone = Object.keys(st.answers).length === n;
+    h += '<button type="button" class="btn next" id="next">' + (allDone ? "לציון של הנושא ←" : "השאלה הבאה ←") + '</button>';
+    $("#fb").innerHTML = h;
+    $("#sec-bar").style.width = Math.round(Object.keys(st.answers).length / n * 100) + "%";
+    if (!restored) { var nx = $("#next"); if (nx) nx.focus({ preventScroll: true }); }
+  }
+
+  function nextQ() {
+    var st = secState(cur.id), n = cur.items.length;
+    if (Object.keys(st.answers).length === n) { st.pos = n; save(); renderSummary(); return; }
+    // go to next unanswered in order (wrapping)
+    for (var k = 1; k <= n; k++) {
+      var p = (st.pos + k) % n;
+      if (!st.answers[st.order[p]]) { st.pos = p; break; }
+    }
+    save(); renderQuiz(); window.scrollTo(0, 0);
+  }
+
+  function renderSummary() {
+    var st = secState(cur.id), n = cur.items.length, ok = 0, wrong = [];
+    st.order.forEach(function (id) { var a = st.answers[id]; if (a && a.ok) ok++; else wrong.push(id); });
+    $("#qmeta").textContent = "סיכום";
+    $("#sec-bar").style.width = "100%";
+    var pct = Math.round(ok / n * 100);
+    var msg = pct === 100 ? "מושלם! כל הכבוד! 🌟" : pct >= 80 ? "יפה מאוד! 👏" : pct >= 60 ? "טוב! כדאי לעבור על הטעויות ולנסות שוב." : "כדאי לחזור על ההסבר ולתרגל שוב. את תשתפרי! 💪";
+    var h = '<div class="score-big" dir="ltr">' + ok + " / " + n + '</div><p style="text-align:center;font-weight:800">' + msg + '</p>';
+    if (st.best != null) h += '<p class="sub" style="text-align:center">הציון הכי טוב בנושא הזה: <bdi dir="ltr">' + st.best + "/" + n + '</bdi></p>';
+    if (wrong.length) {
+      h += '<h3>שאלות שכדאי לחזור עליהן:</h3><ul class="mistakes">';
+      wrong.forEach(function (id) {
+        var it = findItem(cur, id), a = st.answers[id] || {};
+        var given = it.type === "mc" ? (a.given != null ? it.options[a.given] : "") : a.given;
+        h += '<li><div>' + fmt(it.instr) + '</div><div class="en-inline" dir="ltr">' + esc(it.prompt) + '</div>' +
+          (given ? '<div>התשובה שלך: <span class="en-inline" dir="ltr">' + esc(given) + '</span></div>' : "") +
+          '<div>התשובה הנכונה: <span class="en-inline" dir="ltr"><b>' + esc(it.full || correctText(it)) + '</b></span></div>' +
+          (it.explain ? '<div>' + fmt(it.explain) + '</div>' : "") + '</li>';
+      });
+      h += '</ul>';
+    }
+    h += '<div class="row" style="margin-top:12px"><button type="button" class="btn" id="again">תרגול חדש של הנושא (סדר אקראי)</button><button type="button" class="btn ghost" id="tohome">חזרה לנושאים</button></div>';
+    $("#stage").innerHTML = h;
+  }
+
+  // ---------- Flashcards ----------
+  var flashOrder = null, flashDir = "en";
+  function renderFlash(i, dir) {
+    var cards = cur.cards;
+    if (!flashOrder) flashOrder = cards.map(function (_, k) { return k; });
+    flashDir = dir || flashDir;
+    if (i >= cards.length) i = 0;
+    var ci = flashOrder[i], c = cards[ci];
+    $("#qmeta").textContent = "כרטיסייה " + (i + 1) + " מתוך " + cards.length;
+    var known = 0; cards.forEach(function (_, k) { if (state.flash[k]) known++; });
+    $("#sec-bar").style.width = Math.round(known / cards.length * 100) + "%";
+    var front = flashDir === "en" ? c.en : c.he, back = flashDir === "en" ? c.he : c.en;
+    var h = '<p class="sub">' + fmt(cur.intro) + '</p>';
+    h += '<div class="row"><button type="button" class="btn small ' + (flashDir === "en" ? "" : "ghost") + '" data-dir="en">אנגלית ← עברית</button><button type="button" class="btn small ' + (flashDir === "he" ? "" : "ghost") + '" data-dir="he">עברית ← אנגלית</button><button type="button" class="btn small ghost" id="flash-shuffle">ערבוב</button></div>';
+    h += '<div class="flash" id="flash" data-i="' + i + '" data-flipped="0"><div class="face"><div class="big ' + (flashDir === "en" ? "en" : "") + '" style="text-align:center">' + esc(front) + '</div><div class="small">לחצי על הכרטיסייה כדי לראות את הצד השני</div></div></div>';
+    h += '<div class="row" id="flash-mark" style="justify-content:center"><button type="button" class="btn" data-know="1">ידעתי ✔</button><button type="button" class="btn ghost" data-know="0">עוד לא ידעתי</button></div>';
+    h += '<div class="row" style="justify-content:space-between;margin-top:12px"><button type="button" class="btn ghost" id="flash-prev">הקודמת</button><span class="qmeta">ידעתי: ' + known + "/" + cards.length + '</span><button type="button" class="btn ghost" id="flash-next">הבאה</button></div>';
+    h += '<p class="sub" style="margin-top:10px">' + (state.flash[ci] ? "סימנת את הכרטיסייה הזאת כ«ידעתי»." : "") + '</p>';
+    $("#stage").innerHTML = h;
+    $("#stage").setAttribute("data-front", front); $("#stage").setAttribute("data-back", back);
+  }
+  function flipFlash() {
+    var f = $("#flash"); if (!f) return;
+    var flipped = f.getAttribute("data-flipped") === "1";
+    var txt = flipped ? $("#stage").getAttribute("data-front") : $("#stage").getAttribute("data-back");
+    var lang = flipped ? flashDir : (flashDir === "en" ? "he" : "en");
+    f.setAttribute("data-flipped", flipped ? "0" : "1");
+    f.innerHTML = '<div class="face' + (flipped ? "" : " back") + '"><div class="big ' + (lang === "en" ? "en" : "") + '" style="text-align:center">' + esc(txt) + '</div><div class="small">לחצי שוב כדי להפוך</div></div>';
+  }
+
+  // ---------- Writing ----------
+  function renderWriting() {
+    var w = D.writing;
+    $("#qmeta").textContent = "";
+    var h = '<p>' + fmt(w.intro) + '</p>';
+    h += '<div class="note">' + fmt(w.task) + '</div>';
+    h += '<h3>תבנית לפסקה</h3>';
+    w.template.forEach(function (t) { h += '<div class="tmpl"><b>' + fmt(t.part) + '</b><div class="en-line">' + t.lines.map(esc).join("<br>") + '</div></div>'; });
+    h += '<h3>ביטויי זמן שימושיים</h3><div class="chips">' + w.time.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join("") + '</div>';
+    h += '<h3>פעלים וביטויים ב־Present Simple</h3><div class="chips">' + w.phrases.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join("") + '</div>';
+    h += '<h3>מילות חיבור</h3><div class="chips">' + w.linkers.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join("") + '</div>';
+    h += '<h3>טיוטה (נשמרת בטלפון)</h3><textarea class="draft" id="draft" placeholder="Write your paragraph here..." autocapitalize="sentences" spellcheck="false"></textarea>';
+    h += '<p class="sub" id="wc"></p>';
+    h += '<h3>רשימת בדיקה לפני שמגישים</h3><div id="checks">';
+    w.checklist.forEach(function (c, i) { h += '<label class="check"><input type="checkbox" data-chk="' + i + '"' + (state.checks[i] ? " checked" : "") + '><span>' + fmt(c) + '</span></label>'; });
+    h += '</div><div class="row" style="margin-top:12px"><button type="button" class="btn ghost" id="tohome2">חזרה לנושאים</button></div>';
+    $("#stage").innerHTML = h;
+    var ta = $("#draft"); ta.value = state.draft || ""; updateWC();
+    var ch = 0; w.checklist.forEach(function (c, i) { if (state.checks[i]) ch++; });
+    $("#sec-bar").style.width = Math.round(ch / w.checklist.length * 100) + "%";
+  }
+  function updateWC() {
+    var ta = $("#draft"); if (!ta) return;
+    var words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    var m = words === 0 ? "" : words < 40 ? " · עוד קצת, צריך 40–60 מילים" : words <= 60 ? " · בדיוק בטווח! ✔" : " · יותר מ־60 מילים, אפשר לקצר";
+    $("#wc").textContent = "מילים: " + words + m;
+  }
+
+  // ---------- Events ----------
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("button, #flash"); if (!t) return;
+    if (t.hasAttribute("data-open")) { openSection(t.getAttribute("data-open")); return; }
+    if (t.id === "back" || t.id === "tohome" || t.id === "tohome2") { renderHome(); window.scrollTo(0, 0); return; }
+    if (t.id === "reset-all") { if (confirm("למחוק את כל ההתקדמות בדף הזה?")) { state = { v: 1, sec: {}, flash: {}, checks: {}, draft: "" }; save(); renderHome(); updateHeader(); } return; }
+    if (!cur) return;
+    if (t.classList.contains("opt")) { answer(Number(t.getAttribute("data-opt"))); return; }
+    if (t.id === "next") { nextQ(); return; }
+    if (t.id === "again") { startRun(cur, true); renderQuiz(); window.scrollTo(0, 0); return; }
+    if (t.id === "flash") { flipFlash(); return; }
+    if (t.hasAttribute("data-dir")) { renderFlash(Number($("#flash").getAttribute("data-i")), t.getAttribute("data-dir")); return; }
+    if (t.id === "flash-shuffle") { flashOrder = shuffle(cur.cards.map(function (_, k) { return k; })); renderFlash(0); return; }
+    if (t.id === "flash-next" || t.id === "flash-prev") {
+      var i = Number($("#flash").getAttribute("data-i")), n = cur.cards.length;
+      i = t.id === "flash-next" ? (i + 1) % n : (i - 1 + n) % n; renderFlash(i); return;
+    }
+    if (t.hasAttribute("data-know")) {
+      var fi = Number($("#flash").getAttribute("data-i")), ci = flashOrder[fi];
+      state.flash[ci] = t.getAttribute("data-know") === "1"; save();
+      renderFlash((fi + 1) % cur.cards.length); return;
+    }
+  });
+  document.addEventListener("submit", function (ev) {
+    if (ev.target.id !== "fill-form") return;
+    ev.preventDefault();
+    var v = $("#fill-in").value;
+    if (!v.trim()) { $("#fill-in").focus(); return; }
+    answer(v);
+  });
+  document.addEventListener("input", function (ev) {
+    if (ev.target.id === "draft") { state.draft = ev.target.value; save(); updateWC(); }
+  });
+  document.addEventListener("change", function (ev) {
+    if (ev.target.hasAttribute && ev.target.hasAttribute("data-chk")) {
+      state.checks[ev.target.getAttribute("data-chk")] = ev.target.checked; save();
+      var ch = 0; D.writing.checklist.forEach(function (c, i) { if (state.checks[i]) ch++; });
+      $("#sec-bar").style.width = Math.round(ch / D.writing.checklist.length * 100) + "%";
+    }
+  });
+
+  renderHome();
+  window.__unit2 = { state: function () { return state; }, key: KEY, checkAnswer: checkAnswer, open: openSection };
+})();
+</script>
+</body>
+</html>
